@@ -1,0 +1,49 @@
+DUKAAN WALI BAATEIN — Episode 1 narration (Anjali, Hindi) — WITH EMOTION TAGS
+Settings: Language Hindi, Voice Anjali, speed normal (1.0)
+Generate each part separately and save as part1.mp3 ... part6.mp3
+Copy each part exactly as written, tags included (the <tags> are not spoken).
+
+===== PART 1 — Hook (curious, building suspense) =====
+<curious> एक ही गली… एक ही समोसा… एक ही दाम।
+<calm> फिर भी छह महीने बाद, एक दुकान पे लंबी लाइन थी…
+<sad> और दूसरी पे ताला लगने वाला था।
+<curious> क्यों?
+<calm> छह महीने पहले, यहाँ आमने-सामने दो दुकानें खुलीं… पप्पू की, और मुन्ना की।
+
+===== PART 2 — Pappu's excuses (light, teasing) =====
+<cheerful> पप्पू के पास हर बात का एक ही जवाब था… बस नई मशीन आ जाए, फिर देखना।
+<curious> प्लेट गंदी? <cheerful> मशीन आने दो।
+<curious> ग्राहक कम? <cheerful> मशीन आने दो।
+<soft giggle> और ग्राहक के इंतज़ार में, पप्पू दिन भर फ़ोन पे रील्स देखता रहता।
+
+===== PART 3 — Munna's small changes (warm, rising energy) =====
+<calm> मुन्ना के पास न मशीन थी, न पैसे।
+<cheerful> उसका बस एक नियम था… रोज़ कुछ ऐसा सुधारो, जिसमें पैसा न लगे।
+<excited> पहले, चमचमाती प्लेटें। फिर, थोड़ी और तीखी चटनी। फिर, हर ग्राहक का नाम याद।
+<laughs> शर्मा जी को अब बोलना ही नहीं पड़ता… दो समोसे, एक्स्ट्रा चटनी।
+<cheerful> और दुकान रोज़ पंद्रह मिनट पहले खुलने लगी।
+
+===== PART 4 — The low point (sad, quiet, then warm) =====
+<sad> छह महीने बाद… मशीन तो नहीं आई, पर तीन महीने का किराया बाकी हो गया।
+<sad> उस शाम पप्पू ने शटर आधा गिराया… और पहली बार मुन्ना की दुकान पे गया।
+<whisper> धीरे से पूछा… कौनसा जादू किया है तूने?
+<calm> मुन्ना ने समोसा आगे बढ़ाया…
+<cheerful> जादू नहीं, पप्पू भाई। रोज़ बस एक प्रतिशत बेहतर।
+
+===== PART 5 — The math (calm, then excited, then serious) =====
+<calm> एक दिन में एक प्रतिशत कुछ नहीं लगता।
+<excited> पर रोज़ एक प्रतिशत बेहतर, तो साल भर में लगभग सैंतीस गुना।
+<sad> और रोज़ एक प्रतिशत पीछे… तो लगभग ज़ीरो।
+<calm> पप्पू सही वक़्त का इंतज़ार करता रहा… और मुन्ना हर दिन आगे बढ़ता रहा।
+
+===== PART 6 — New start + mirror + question (hopeful, playful, warm) =====
+<cheerful> अगली सुबह, पप्पू ने फ़ोन जेब में रखा… और काउंटर चमका दिया।
+<soft giggle> सच कहूँ तो, हम सब के अंदर एक पप्पू है…
+<cheerful> जिम सोमवार से, पढ़ाई नए साल से, बिज़नेस मशीन के बाद।
+<calm> यही है एटॉमिक हैबिट्स का सबक… आज बस एक छोटी चीज़ बेहतर कीजिए।
+<curious> कमेंट में बताइए… क्या आपने भी कभी ऐसा कुछ ट्राई किया है?
+
+TIPS
+- Generate PART 1 first and listen. If Anjali reads a tag out loud or ignores it, tell me and I'll adjust the tags.
+- If a line sounds too dramatic, just delete its tag; plain text sounds natural too.
+- "…" makes a small pause; keep them.
