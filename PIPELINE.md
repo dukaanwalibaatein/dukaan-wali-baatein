@@ -62,11 +62,13 @@ Save to `media/epNN/cover.jpg`.
 1. Copy `render2/video_bed.mp4` → `media/epNN/video_bed.mp4`; commit + push (main).
 2. Creative Claw `add_audio_to_video`: video_url = raw.githubusercontent.com/.../media/epNN/video_bed.mp4,
    audio_url = narration URL, audio_mode "mix", original_volume 1, added_volume 1. check_job → final URL.
-3. Metricool `createScheduledPost` (blogId 8435500) at the slot, providers youtube + instagram + facebook,
+3. Metricool `createScheduledPost` (blogId 8435500) at the slot **with `"draft": true`** (the OWNER APPROVES every video + cover
+   before it goes live; never publish without approval), providers youtube + instagram + facebook,
    media = final URL, videoThumbnailUrl = raw GitHub cover URL, youtubeData type "short", category EDUCATION,
    madeForKids false; instagramData type REEL, isAiGenerated true; facebookData type REEL only if the video is <= 89 s, otherwise type POST
    (Facebook Reels reject videos over 90 s).
    Caption: 2-line story hook, the lesson + book, "💬 Comment kijiye… kya aapne bhi kabhi aisa kuch try kiya hai?",
    "🔔 Aisi aur dukaan wali baatein ke liye follow karein.", 8 hashtags incl. #DukaanWaliBaatein #Shorts.
 4. Update `IDEAS.md` (move idea to Done) and commit.
-5. Notify the owner: title, slot, Metricool planner link.
+5. Notify the owner for APPROVAL: title, slot, final video URL, cover URL (raw GitHub), caption, Metricool planner link,
+   and the instruction: "Approve: open Metricool → Planner → this draft → Schedule. If not approved, it will not post."
