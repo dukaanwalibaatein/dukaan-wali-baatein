@@ -64,7 +64,8 @@ Save to `media/epNN/cover.jpg`.
    audio_url = narration URL, audio_mode "mix", original_volume 1, added_volume 1. check_job → final URL.
 3. Metricool `createScheduledPost` (blogId 8435500) at the slot, providers youtube + instagram + facebook,
    media = final URL, videoThumbnailUrl = raw GitHub cover URL, youtubeData type "short", category EDUCATION,
-   madeForKids false; instagramData type REEL, isAiGenerated true; facebookData type REEL.
+   madeForKids false; instagramData type REEL, isAiGenerated true; facebookData type REEL only if the video is <= 89 s, otherwise type POST
+   (Facebook Reels reject videos over 90 s).
    Caption: 2-line story hook, the lesson + book, "💬 Comment kijiye… kya aapne bhi kabhi aisa kuch try kiya hai?",
    "🔔 Aisi aur dukaan wali baatein ke liye follow karein.", 8 hashtags incl. #DukaanWaliBaatein #Shorts.
 4. Update `IDEAS.md` (move idea to Done) and commit.
