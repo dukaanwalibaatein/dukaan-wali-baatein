@@ -23,7 +23,9 @@ character B's smarter way (show it step by step, visual moments) → result with
 book lesson: "Yahi baat <Author> ki kitaab <Title> kehti hai…" → END EXACTLY WITH:
 "Comment kijiye… kya aapne bhi kabhi aisa kuch try kiya hai?"
 ElevenLabs v4 tags at line starts: [curious] [sighs] [playful] [tired] [thoughtful] [excited] [warm].
-Write numbers in words in the spoken text (pandrah hazaar), digits in captions (₹15,000). Book titles in words
+Write numbers in words in the spoken text (pandrah hazaar), digits in captions (₹15,000). AVOID numbers that sound
+like other words: 60 'saath' is heard as 7 'saat' or 'with'. Write 'sixty', or rephrase. Same care with 70 'sattar' vs 17 'satrah'.
+After transcribe, compare the transcript with the script: if a number or name was misheard, fix the script and regenerate. Book titles in words
 (Hundred Million Dollar Offers). Save to `episodes/epNN/script.txt`.
 
 ## 4. Narration (Creative Claw: audio ONLY)
