@@ -34,23 +34,32 @@ Then `transcribe` (audio_url, language_code "hi") → read duration + sentence t
 "Word timestamps JSON" URL asking for start times of the first word of each caption phrase and end times of sentence ends.
 (The sandbox cannot download from cdn.creativeclaw.co; the narration audio never enters the sandbox.)
 
-## 5. Animation (our own code: NO Creative Claw images/video)
-Copy `episodes/ep02/story.py` as the template → `episodes/epNN/story.py`:
-- `P` caption phrases with real timings, `TALK` windows for quoted lines, `CUTS` (new scene every 4–8 s), `PUNCH` key words.
-- New sets in `engine/world.py` when the business needs them (full backgrounds: sky, buildings, interior details).
-  Reuse `street()`, `studio()`, `wedding()`, `plain_bg()` patterns; add a new interior function per business.
-- New cast in `engine/rig.py` CHARS (skin, shirt, pants, hair fn, extras: beard, bindi, strap, jacket, dupatta, glasses).
-- Every scene needs motion: idle sway, talking mouths, walkers (side view), pop-in cards, stamps, icons, punch-ins.
-- QA: `python3 story.py <t1> <t2> ...` renders stills to `render/prev_*.jpg`; check 15–20 stills (every scene)
-  for overlaps, cut-off text, clipped limbs, unreadable cards. Fix, then full render:
-  `python3 story.py` → `render/video_bed.mp4` (music + SFX ducked under speech, no narration).
+## 5. Animation (our own code: NO Creative Claw images/video). STYLE v2 (approved by owner)
+Look = **DukaanDidi-style characters + Chaipter-style backgrounds/camera in DukaanDidi colours.**
+Template: `episodes/ep02/story2.py` (copy to `episodes/epNN/story2.py`; it imports inserts from story.py: copy what you need).
+- Characters: `engine/char2.py`. Waist-up, big heads, lidded almond eyes, detailed clothes. Add new people to `PEOPLE`
+  (skin, hair: bun/pony/spiky/side/short/bald, hcol, top, trim, kind: saree/kurta/kurti/shirt/sweater, extras: beard,
+  mustache, bindi, earrings, necklace, glasses, vest, apron, strap, body). Behaviour via `C.act(name, t, gesture, mood,
+  talking)`; gestures: rest counter explain point phone think shrug wave cross hold show cheer facepalm type write;
+  moods: neutral happy bored tired sad shock smug angry worried. Props: phone camera pen cup plate file money.
+  `back=True` renders the back view for over-the-shoulder shots.
+- Sets: `engine/world2.py`: `room()` one-point-perspective shop interior with converging stocked shelves (stock
+  "frames"/"boxes"; add new stock painters for new businesses), `room_with_board()`, `storefront_bg()` + `facade_frame()`
+  exterior with neighbours, `venue()`, `plain()`, `counter_fg()`. Palette `PAL` (soft beige, lavender, teal, terracotta, mustard).
+- Shot grammar (vary every 4–8 s): establishing storefront → over-the-shoulder (customer back in foreground, keeper
+  behind counter) → close-ups with blurred background → infographic cards on `plain()` → reaction close-ups.
+  Every shot has a camera move: SHOTS entries (start, fn, z0, z1, x0, x1, y0, y1) = slow push-in/pull-out + pan,
+  plus handheld micro-sway; snap-zoom on cuts and punch-ins on key words.
+- Talking characters get lip movement from TALK windows; everyone breathes, blinks and sways.
+- QA: `python3 story2.py <t1> <t2> ...` renders stills to `render2/prev_*.jpg`; check one still per shot for overlaps,
+  cut-off text, tags covering faces. Then the full render: `python3 story2.py` → `render2/video_bed.mp4`.
 
 ## 6. Cover
 `thumbnail/thumbnail.py`: episode N colours switch every 3 episodes (Patta green / Chandan cream), Bricolage font.
 Save to `media/epNN/cover.jpg`.
 
 ## 7. Publish
-1. Copy `render/video_bed.mp4` → `media/epNN/video_bed.mp4`; commit + push (main).
+1. Copy `render2/video_bed.mp4` → `media/epNN/video_bed.mp4`; commit + push (main).
 2. Creative Claw `add_audio_to_video`: video_url = raw.githubusercontent.com/.../media/epNN/video_bed.mp4,
    audio_url = narration URL, audio_mode "mix", original_volume 1, added_volume 1. check_job → final URL.
 3. Metricool `createScheduledPost` (blogId 8435500) at the slot, providers youtube + instagram + facebook,

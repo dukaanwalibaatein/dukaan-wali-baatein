@@ -1,0 +1,301 @@
+"""Character rig v2: DukaanDidi-style (big rounded heads, thin outlines, lidded almond eyes,
+detailed clothes, expressive hands). Upper-body framing by default (waist up), plus a back view
+for over-the-shoulder shots.
+
+Canvas: 800 x 1000, head centre ~ (400, 300), waist at y=900. Scale freely when compositing.
+"""
+import io, math
+from functools import lru_cache
+import cairosvg
+from PIL import Image
+
+OL = "#3B2A22"; SW = 3.2
+
+def _q(v, step=1.0): return round(v / step) * step
+
+# --------------------------------------------------------------------- people
+PEOPLE = {
+    # name: skin, hair style, hair col, top colour, top trim, extras
+    "rohit": dict(skin="#C98652", hair="spiky", hcol="#2A1E1A", top="#6C8FD6", trim="#4A6CB8", kind="shirt", strap=True),
+    "kabir": dict(skin="#B47447", hair="side", hcol="#231916", top="#3E7A72", trim="#2E5E58", kind="kurta", beard=True, vest="#D2A85C"),
+    "aunty": dict(skin="#D08C5C", hair="bun", hcol="#2A1E1A", top="#B5477A", trim="#E9B44C", kind="saree", bindi=True, earrings=True, necklace=True, body=1.15),
+    "pappu": dict(skin="#C07A4C", hair="short", hcol="#241A17", top="#E07B45", trim="#B85A2C", kind="kurta", mustache=True, body=1.12),
+    "munna": dict(skin="#CF9462", hair="side", hcol="#2A1E1A", top="#4FA39A", trim="#3A827A", kind="shirt", apron=True),
+    "sharma": dict(skin="#C68A5E", hair="bald", hcol="#BDB6AE", top="#F1ECE2", trim="#C9A979", kind="sweater", glasses=True, mustache=True, grey=True),
+    "neha": dict(skin="#D29A6A", hair="pony", hcol="#2A1E1A", top="#8E7CC3", trim="#6E5BA8", kind="kurti", earrings=True, bindi=True),
+    "cust1": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#D9774B", trim="#B85A2C", kind="shirt"),
+    "cust2": dict(skin="#D49B6B", hair="bun", hcol="#2A1E1A", top="#7FB8B0", trim="#5E9A92", kind="kurti", earrings=True),
+    "cust3": dict(skin="#A8683F", hair="side", hcol="#231916", top="#E9B44C", trim="#C99530", kind="shirt"),
+}
+
+def _dark(h, k=0.82):
+    h = h.lstrip("#"); r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % (int(r * k), int(g * k), int(b * k))
+
+# --------------------------------------------------------------------- face parts
+def eyes(lid=0.15, look=0.0, mood="neutral", blink=False, glasses=False):
+    s = ""
+    for cx in (342, 458):
+        cy = 312
+        if blink or lid >= 0.95:
+            s += f'<path d="M{cx-26},{cy} Q{cx},{cy+9} {cx+26},{cy}" stroke="{OL}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            continue
+        if mood == "happy_closed":
+            s += f'<path d="M{cx-24},{cy+4} Q{cx},{cy-16} {cx+24},{cy+4}" stroke="{OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+            continue
+        # almond white (big, DukaanDidi-like)
+        A, T, B = 34, 32, 26
+        s += (f'<path d="M{cx-A},{cy} Q{cx},{cy-T} {cx+A},{cy} Q{cx},{cy+B} {cx-A},{cy} Z" fill="#FFFDF8" stroke="{OL}" stroke-width="{SW}"/>'
+              f'<clipPath id="e{cx}"><path d="M{cx-A},{cy} Q{cx},{cy-T} {cx+A},{cy} Q{cx},{cy+B} {cx-A},{cy} Z"/></clipPath>'
+              f'<g clip-path="url(#e{cx})"><circle cx="{cx+look}" cy="{cy+1}" r="17" fill="#3A2418"/><circle cx="{cx+look}" cy="{cy+1}" r="8" fill="#120B08"/>'
+              f'<circle cx="{cx+look+5}" cy="{cy-5}" r="4.5" fill="#FFFFFF"/>')
+        if lid > 0:
+            yl = cy - T + 2 * T * lid
+            s += f'<rect x="{cx-40}" y="{cy-40}" width="80" height="{max(0, yl-(cy-40))}" fill="SKIN"/>'
+        s += '</g>'
+        yl = cy - T / 2 + T * lid
+        s += f'<path d="M{cx-A-2},{cy+1} Q{cx},{yl-14 if lid < 0.3 else yl-4} {cx+A+2},{cy+1}" stroke="{OL}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        s += f'<path d="M{cx+A-2},{cy-3} l10,-8" stroke="{OL}" stroke-width="4" stroke-linecap="round"/>' if cx > 400 else f'<path d="M{cx-A+2},{cy-3} l-10,-8" stroke="{OL}" stroke-width="4" stroke-linecap="round"/>'
+    if glasses:
+        s += (f'<rect x="306" y="286" width="72" height="54" rx="22" fill="none" stroke="#3A2D25" stroke-width="5"/>'
+              f'<rect x="422" y="286" width="72" height="54" rx="22" fill="none" stroke="#3A2D25" stroke-width="5"/>'
+              f'<path d="M378,308 Q400,298 422,308" stroke="#3A2D25" stroke-width="5" fill="none"/>')
+    return s
+
+BROWS = {"neutral": ((318, 272, 342, 264, 366, 270), (434, 270, 458, 264, 482, 272)),
+         "happy": ((318, 270, 342, 258, 366, 266), (434, 266, 458, 258, 482, 270)),
+         "sad": ((318, 270, 342, 268, 366, 258), (434, 258, 458, 268, 482, 270)),
+         "angry": ((318, 260, 342, 266, 366, 276), (434, 276, 458, 266, 482, 260)),
+         "up": ((318, 258, 342, 246, 366, 254), (434, 254, 458, 246, 482, 258)),
+         "flat": ((318, 270, 342, 268, 366, 270), (434, 270, 458, 268, 482, 270))}
+def brows(kind, col):
+    s = ""
+    for (a, b, c, d, e, f) in BROWS[kind]:
+        s += f'<path d="M{a},{b} Q{c},{d} {e},{f}" stroke="{col}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    return s
+
+def mouth(kind):
+    m = {
+        "smile": '<path d="M378,384 Q400,400 422,384" stroke="#5A2A22" stroke-width="5" fill="none" stroke-linecap="round"/>',
+        "grin": '<path d="M370,378 Q400,416 430,378 Z" fill="#7A2E2A" stroke="#5A2A22" stroke-width="4"/><path d="M376,380 Q400,390 424,380 L422,386 Q400,394 378,386 Z" fill="#FFFFFF"/>',
+        "flat": '<path d="M382,390 L418,390" stroke="#5A2A22" stroke-width="5" stroke-linecap="round"/>',
+        "sad": '<path d="M380,396 Q400,382 420,396" stroke="#5A2A22" stroke-width="5" fill="none" stroke-linecap="round"/>',
+        "o": '<ellipse cx="400" cy="390" rx="12" ry="15" fill="#7A2E2A" stroke="#5A2A22" stroke-width="4"/>',
+        "smirk": '<path d="M384,390 Q404,396 422,382" stroke="#5A2A22" stroke-width="5" fill="none" stroke-linecap="round"/>',
+        "talk1": '<path d="M380,382 Q400,402 420,382 Z" fill="#7A2E2A" stroke="#5A2A22" stroke-width="4"/>',
+        "talk2": '<ellipse cx="400" cy="390" rx="19" ry="14" fill="#7A2E2A" stroke="#5A2A22" stroke-width="4"/><path d="M386,398 Q400,404 414,398" fill="#E8706A"/>',
+        "talk3": '<path d="M376,380 Q400,414 424,380 Z" fill="#7A2E2A" stroke="#5A2A22" stroke-width="4"/><path d="M384,382 L416,382 L414,388 L386,388 Z" fill="#FFFFFF"/>',
+    }
+    return m.get(kind, m["smile"])
+
+def hair_front(style, col):
+    if style == "bun":
+        return (f'<circle cx="400" cy="160" r="52" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M272,330 Q262,190 400,182 Q538,190 528,330 Q516,236 452,222 Q400,250 348,222 Q284,236 272,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M400,184 L400,232" stroke="#C8323A" stroke-width="7"/>')
+    if style == "pony":
+        return (f'<path d="M272,330 Q260,186 400,178 Q540,186 528,330 Q520,236 450,214 Q380,246 326,232 Q284,250 272,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M520,250 Q586,330 556,470 Q540,420 520,380 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+    if style == "spiky":
+        return (f'<path d="M272,320 Q262,210 320,186 L322,150 L352,176 L376,140 L398,172 L428,140 L444,176 L476,154 L478,190 Q540,214 528,320 Q512,240 400,232 Q288,240 272,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
+    if style == "side":
+        return (f'<path d="M272,322 Q258,186 396,176 Q536,176 530,300 Q518,224 440,214 Q380,212 330,250 Q290,276 272,322 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M330,196 Q440,170 516,236 Q450,206 372,218 Z" fill="{_dark(col, 1.4) if False else col}" opacity="0.6"/>')
+    if style == "short":
+        return (f'<path d="M272,318 Q262,190 400,182 Q538,190 528,318 Q520,236 470,226 Q440,214 400,226 Q360,214 330,226 Q280,236 272,318 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+    if style == "bald":
+        return (f'<path d="M272,350 Q262,270 290,240 L306,252 Q290,290 292,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M528,350 Q538,270 510,240 L494,252 Q510,290 508,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+    return ""
+
+def hair_back(style, col):
+    """Hair as seen from behind (over-the-shoulder shots)."""
+    base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    if style == "bun": base += f'<circle cx="400" cy="300" r="56" fill="{_dark(col, 0.85)}" stroke="{OL}" stroke-width="{SW}"/><path d="M380,250 Q400,240 420,250" stroke="#C8323A" stroke-width="6" fill="none"/>'
+    if style == "pony": base += f'<path d="M370,380 Q400,520 430,380 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    if style == "bald": base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="SKIN" stroke="{OL}" stroke-width="{SW}"/><path d="M270,320 Q300,420 400,430 Q500,420 530,320 Q500,380 400,388 Q300,380 270,320 Z" fill="{col}"/>'
+    return base
+
+# --------------------------------------------------------------------- arms / hands
+def arm(side, target, skin, sleeve, trim, prop, body=1.0, long_sleeve=True):
+    """Two-bone IK arm. side=-1 screen-left, +1 screen-right. target=(x,y) hand position in canvas coords.
+    The elbow always bends outward/downward like a natural arm."""
+    sx = 400 + side * 132 * body; sy = 548
+    L1, L2 = 185, 170
+    tx, ty = target
+    dx, dy = tx - sx, ty - sy; d = max(20.0, min(L1 + L2 - 2, math.hypot(dx, dy)))
+    base = math.atan2(dy, dx)
+    off = math.acos(max(-1, min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
+    cands = [base + off, base - off]
+    # elbow away from body centre (outward), and lower when possible
+    def score(a):
+        ex_, ey_ = sx + L1 * math.cos(a), sy + L1 * math.sin(a)
+        return side * (ex_ - 400) * 1.0 + ey_ * 0.35
+    a = max(cands, key=score)
+    ex, ey = sx + L1 * math.cos(a), sy + L1 * math.sin(a)
+    hx, hy = sx + dx / math.hypot(dx, dy) * d if math.hypot(dx, dy) > 0 else tx, 0
+    # place hand exactly where reachable
+    ang2 = math.atan2(ty - ey, tx - ex); hx, hy = ex + L2 * math.cos(ang2), ey + L2 * math.sin(ang2)
+    w = 62
+    up = f'<path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{OL}" stroke-width="{w+2*SW}" stroke-linecap="round"/><path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{sleeve}" stroke-width="{w}" stroke-linecap="round"/>'
+    fore_col = sleeve if long_sleeve else skin
+    lo = f'<path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{OL}" stroke-width="{w-6+2*SW}" stroke-linecap="round"/><path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{fore_col}" stroke-width="{w-6}" stroke-linecap="round"/>'
+    cuff = ""
+    if long_sleeve:
+        cx_ = ex + (hx - ex) * 0.8; cy_ = ey + (hy - ey) * 0.8
+        ang = math.degrees(math.atan2(hy - ey, hx - ex))
+        cuff = f'<g transform="translate({cx_:.1f},{cy_:.1f}) rotate({ang:.1f})"><rect x="-10" y="-30" width="20" height="60" rx="6" fill="{trim}" stroke="{OL}" stroke-width="2.5"/></g>'
+    hand = (f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<ellipse cx="{hx - side * 20:.1f}" cy="{hy - 14:.1f}" rx="11" ry="17" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
+    p = PROPS.get(prop, "")
+    if p: hand += f'<g transform="translate({hx:.1f},{hy:.1f})">{p}</g>'
+    return up + lo + cuff + hand, (hx, hy)
+
+PROPS = {
+    "phone": '<rect x="-20" y="-70" width="40" height="72" rx="8" fill="#2B2B33" stroke="#3B2A22" stroke-width="3"/><rect x="-15" y="-64" width="30" height="58" rx="4" fill="#8FD3FF"/>',
+    "camera": ('<rect x="-56" y="-46" width="112" height="72" rx="12" fill="#2E2E33" stroke="#3B2A22" stroke-width="3.5"/>'
+               '<rect x="-40" y="-60" width="30" height="16" rx="3" fill="#2E2E33" stroke="#3B2A22" stroke-width="3"/>'
+               '<circle cx="6" cy="-10" r="26" fill="#55595F" stroke="#3B2A22" stroke-width="3.5"/><circle cx="6" cy="-10" r="13" fill="#7FC4E8"/>'
+               '<circle cx="42" cy="-30" r="5" fill="#D8423A"/>'),
+    "pen": '<path d="M-6,-60 L6,-60 L6,10 L0,24 L-6,10 Z" fill="#3E6FD0" stroke="#3B2A22" stroke-width="3"/>',
+    "cup": '<path d="M-26,-44 L26,-44 L20,10 L-20,10 Z" fill="#F4F1EA" stroke="#3B2A22" stroke-width="3"/><path d="M26,-30 Q46,-24 26,-6" stroke="#3B2A22" stroke-width="4" fill="none"/>',
+    "plate": '<ellipse cx="0" cy="-12" rx="62" ry="16" fill="#D7DEE4" stroke="#3B2A22" stroke-width="3.5"/><path d="M-30,-18 L-8,-56 L14,-18 Z" fill="#E0A646" stroke="#3B2A22" stroke-width="3.5"/><path d="M2,-18 L24,-52 L44,-18 Z" fill="#D99A3A" stroke="#3B2A22" stroke-width="3.5"/>',
+    "file": '<rect x="-44" y="-96" width="88" height="110" rx="6" fill="#F4F1EA" stroke="#3B2A22" stroke-width="3.5"/><path d="M-28,-70 H28 M-28,-48 H28 M-28,-26 H14" stroke="#9AA3A8" stroke-width="4"/>',
+    "money": '<rect x="-52" y="-40" width="104" height="56" rx="6" fill="#8FCB8A" stroke="#3B2A22" stroke-width="3"/><circle cx="0" cy="-12" r="14" fill="#6BAF66" stroke="#3B2A22" stroke-width="2"/>',
+}
+
+# --------------------------------------------------------------------- body
+def torso(c, body):
+    w = 150 * body
+    top, trim = c["top"], c["trim"]
+    s = (f'<path d="M{400-w},600 Q{400-w},520 {400-w+40},505 Q400,470 {400+w-40},505 Q{400+w},520 {400+w},600 '
+         f'L{400+w+14},1000 L{400-w-14},1000 Z" fill="{top}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
+    kind = c["kind"]
+    if kind == "saree":
+        s += (f'<path d="M{400+w-30},505 Q{400+20},640 {400-w+10},760 L{400-w+10},840 Q{400+40},700 {400+w},560 Z" fill="{trim}" stroke="{OL}" stroke-width="{SW}"/>'
+              f'<path d="M{400+w-30},505 Q{400+20},640 {400-w+10},760" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.6"/>')
+        for k in range(6):
+            s += f'<circle cx="{400-w+40+k*42}" cy="{770-k*48}" r="5" fill="#FFF3C8"/>'
+    elif kind in ("kurta", "kurti"):
+        s += (f'<path d="M400,470 L400,640" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M370,478 L400,540 L430,478" fill="none" stroke="{trim}" stroke-width="10"/>')
+        for y in (570, 610): s += f'<circle cx="400" cy="{y}" r="6" fill="{trim}" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "shirt":
+        s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M400,530 V1000" stroke="{trim}" stroke-width="4"/>')
+        for y in (580, 660, 740): s += f'<circle cx="412" cy="{y}" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "sweater":
+        s += (f'<path d="M352,488 L400,600 L448,488" fill="#F7F3EC" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M{400-w},960 H{400+w}" stroke="{trim}" stroke-width="14"/>')
+    if c.get("vest"):
+        s += (f'<path d="M{400-w+10},540 Q{400-w+30},505 380,490 L388,1000 L{400-w-4},1000 Z" fill="{c["vest"]}" stroke="{OL}" stroke-width="{SW}"/>'
+              f'<path d="M{400+w-10},540 Q{400+w-30},505 420,490 L412,1000 L{400+w+4},1000 Z" fill="{c["vest"]}" stroke="{OL}" stroke-width="{SW}"/>')
+    if c.get("apron"):
+        s += f'<path d="M330,640 L470,640 L486,1000 L314,1000 Z" fill="#FBF7EE" stroke="{OL}" stroke-width="{SW}"/><path d="M336,640 L360,500 M464,640 L440,500" stroke="#FBF7EE" stroke-width="10"/>'
+    if c.get("strap"):
+        s += (f'<path d="M{400-w+40},512 L{400+w-30},820" stroke="#2B2B2E" stroke-width="13" stroke-linecap="round"/>')
+    if c.get("necklace"):
+        s += '<path d="M352,486 Q400,548 448,486" stroke="#E9B44C" stroke-width="7" fill="none"/><circle cx="400" cy="532" r="9" fill="#C8323A" stroke="#E9B44C" stroke-width="3"/>'
+    return s
+
+def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
+    skin = c["skin"]
+    s = (f'<rect x="364" y="420" width="72" height="80" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+         f'<path d="M364,470 Q400,492 436,470" fill="{_dark(skin, 0.86)}"/>')
+    # ears + earrings
+    s += (f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+          f'<ellipse cx="532" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
+    if c.get("earrings"):
+        s += '<circle cx="266" cy="360" r="10" fill="#E9B44C" stroke="#3B2A22" stroke-width="2.5"/><circle cx="534" cy="360" r="10" fill="#E9B44C" stroke="#3B2A22" stroke-width="2.5"/>'
+    # head shape: big rounded
+    s += f'<path d="M272,300 Q268,180 400,176 Q532,180 528,300 Q534,402 470,438 Q400,470 330,438 Q266,402 272,300 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+    if c.get("beard"):
+        s += f'<path d="M282,340 Q292,446 400,470 Q508,446 518,340 Q500,410 452,404 Q426,392 400,400 Q374,392 348,404 Q300,410 282,340 Z" fill="{c["hcol"]}" stroke="{OL}" stroke-width="2.5"/>'
+    s += hair_front(c["hair"], c["hcol"])
+    s += ('<ellipse cx="320" cy="364" rx="24" ry="12" fill="#E98A7A" opacity="0.4"/>'
+          '<ellipse cx="480" cy="364" rx="24" ry="12" fill="#E98A7A" opacity="0.4"/>')
+    s += eyes(lid, look, eye_mood, blink, c.get("glasses", False)).replace("SKIN", skin)
+    s += brows(mood_brow, c["hcol"] if c["hair"] != "bald" else "#8A847E")
+    s += f'<path d="M398,322 Q388,350 404,354" stroke="{OL}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    if c.get("bindi"): s += '<circle cx="400" cy="262" r="7" fill="#C8323A"/>'
+    if c.get("mustache"):
+        s += f'<path d="M362,372 Q382,360 400,368 Q418,360 438,372 Q430,384 400,378 Q370,384 362,372 Z" fill="{c["hcol"] if not c.get("grey") else "#CFCAC4"}" stroke="{OL}" stroke-width="2.5"/>'
+        s += f'<g transform="translate(0,10)">{mouth(mouth_kind)}</g>'
+    else:
+        s += mouth(mouth_kind)
+    return f'<g transform="rotate({tilt:.1f} 400 460)">{s}</g>'
+
+def person_svg(name, la=(8, 10), ra=(8, 10), lprop="", rprop="", lid=0.15, look=0.0, brow="neutral",
+               mth="smile", blink=False, tilt=0.0, lean=0.0, breathe=0.0, eye_mood="neutral", back=False):
+    c = PEOPLE[name]; body = c.get("body", 1.0); skin = c["skin"]
+    if back:
+        s = torso(dict(c, kind="plain", vest=None, apron=False, strap=False, necklace=False), body)
+        s += f'<rect x="364" y="420" width="72" height="80" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+        s += f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/><ellipse cx="532" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+        s += hair_back(c["hair"], c["hcol"]).replace("SKIN", skin)
+        return f'<g transform="translate(0,{breathe:.1f})">{s}</g>'
+    ls = c["kind"] != "saree"
+    arm_l, _ = arm(-1, la, skin, c["top"], c["trim"], lprop, body, ls)
+    arm_r, _ = arm(1, ra, skin, c["top"], c["trim"], rprop, body, ls)
+    s = torso(c, body)
+    s += head(c, lid, look, brow, mth, blink, tilt, eye_mood)
+    s += arm_l + arm_r
+    return f'<g transform="rotate({lean:.1f} 400 1000) translate(0,{breathe:.1f})">{s}</g>'
+
+@lru_cache(maxsize=400)
+def _render(name, scale, key):
+    kw = dict(key)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{int(800*scale)}" height="{int(1000*scale)}" viewBox="0 0 800 1000">'
+           f'{person_svg(name, **kw)}</svg>')
+    return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")
+
+def render(name, scale=1.0, **kw):
+    for k in ("tilt", "lean", "look"):
+        if k in kw: kw[k] = _q(kw[k], 1.0)
+    if "breathe" in kw: kw["breathe"] = _q(kw["breathe"], 1.5)
+    for k in ("la", "ra"):
+        if k in kw: kw[k] = (_q(kw[k][0], 4.0), _q(kw[k][1], 4.0))
+    if "lid" in kw: kw["lid"] = round(kw["lid"] * 10) / 10
+    return _render(name, round(scale, 3), tuple(sorted(kw.items())))
+
+# --------------------------------------------------------------------- behaviour
+def blink_at(t, off=0.0):
+    return ((t + off) % 3.4) < 0.12
+
+def _m(x, y): return (800 - x, y)
+S = math.sin
+GESTURES = {
+    # each returns (left_hand_xy, right_hand_xy)
+    "rest": lambda t: (_m(560, 900), (560, 900)),
+    "counter": lambda t: (_m(500, 860), (500, 860)),
+    "explain": lambda t: (_m(520 + 20 * S(t * 4), 760 + 30 * S(t * 5)), (600 + 30 * S(t * 4 + 1), 700 + 40 * S(t * 6))),
+    "point": lambda t: (_m(500, 860), (790, 560 + 6 * S(t * 3))),
+    "phone": lambda t: (_m(500, 860), (548, 330)),
+    "think": lambda t: (_m(470, 760), (450, 440)),
+    "shrug": lambda t: (_m(660, 600 + 10 * S(t * 3)), (660, 600 + 10 * S(t * 3))),
+    "wave": lambda t: (_m(500, 860), (690 + 30 * S(t * 9), 260)),
+    "cross": lambda t: (_m(310, 700), (310, 700)),
+    "hold": lambda t: (_m(500, 860), (520, 760)),
+    "show": lambda t: (_m(500, 860), (640, 640 + 8 * S(t * 3))),
+    "cheer": lambda t: (_m(620, 200 + 20 * S(t * 8)), (620, 200 + 20 * S(t * 8 + 1))),
+    "facepalm": lambda t: (_m(500, 860), (430, 250)),
+    "type": lambda t: (_m(460 + 14 * S(t * 18), 880), (460 + 14 * S(t * 18 + 2), 880)),
+    "write": lambda t: (_m(480, 880), (470 + 30 * S(t * 7), 870 + 6 * S(t * 14))),
+}
+
+def act(name, t, gesture="rest", mood="neutral", talking=False, seed=0.0, lprop="", rprop="", look=None):
+    """Return kwargs for render(): idle breathing, blinks, head bob while talking, mood face."""
+    L, R = GESTURES[gesture](t + seed)
+    L = (round(L[0] / 4) * 4, round(L[1] / 4) * 4); R = (round(R[0] / 4) * 4, round(R[1] / 4) * 4)
+    faces = {"neutral": (0.15, "neutral", "smile"), "happy": (0.05, "happy", "grin"), "bored": (0.55, "flat", "flat"),
+             "tired": (0.5, "sad", "sad"), "sad": (0.3, "sad", "sad"), "shock": (0.0, "up", "o"),
+             "smug": (0.35, "happy", "smirk"), "angry": (0.25, "angry", "flat"), "worried": (0.2, "sad", "flat")}
+    lid, br, m = faces[mood]
+    if talking:
+        k = int(t * 30)
+        m = ["talk1", "talk2", "talk3", "talk2", "talk1", "smile"][(k // 2 + int(4 * math.sin(k * 0.7))) % 6]
+    return dict(la=L, ra=R, lprop=lprop, rprop=rprop, lid=lid, brow=br, mth=m,
+                blink=blink_at(t, seed), look=(look if look is not None else 3 * math.sin(t * 0.7 + seed)),
+                tilt=(3 * math.sin(t * 6) if talking else 2 * math.sin(t * 1.1 + seed)),
+                breathe=4 * math.sin(t * 2.2 + seed), lean=1.2 * math.sin(t * 0.9 + seed),
+                eye_mood="happy_closed" if mood == "happy" and (t + seed) % 4 < 1.2 else "neutral")
