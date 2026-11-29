@@ -110,6 +110,12 @@ PROPS = {
               '<path d="M2,-26 L24,-62 L44,-26 Z" fill="#D99A3A" stroke="#2B211C" stroke-width="4" stroke-linejoin="round"/>'),
     "rag": ('<path d="M-30,-10 Q0,-30 30,-8 L26,34 Q0,20 -28,30 Z" fill="#E8EEF2" stroke="#2B211C" stroke-width="4"/>'
             '<path d="M-18,4 L18,6 M-16,18 L16,20" stroke="#9FB3C2" stroke-width="4"/>'),
+    "camera": ('<rect x="-44" y="-6" width="88" height="56" rx="10" fill="#2B2B2E" stroke="#2B211C" stroke-width="4"/>'
+               '<rect x="-30" y="-18" width="26" height="14" rx="3" fill="#2B2B2E" stroke="#2B211C" stroke-width="3"/>'
+               '<circle cx="6" cy="22" r="20" fill="#55595F" stroke="#2B211C" stroke-width="4"/><circle cx="6" cy="22" r="10" fill="#8FD3FF"/>'
+               '<circle cx="34" cy="6" r="4" fill="#D8423A"/>'),
+    "file": ('<rect x="-40" y="-60" width="80" height="100" rx="6" fill="#F4F1EA" stroke="#2B211C" stroke-width="4"/>'
+             '<path d="M-26,-36 H26 M-26,-16 H26 M-26,4 H14" stroke="#9AA3A8" stroke-width="4"/>'),
     "bag": ('<path d="M-30,0 L30,0 L36,80 L-36,80 Z" fill="#C88A4A" stroke="#2B211C" stroke-width="4"/>'
             '<path d="M-18,0 Q0,-36 18,0" stroke="#2B211C" stroke-width="5" fill="none"/>'),
 }
@@ -137,6 +143,15 @@ def hair_bun():
             '<path d="M102,250 Q92,120 200,112 Q308,120 298,250 Q288,170 200,156 Q112,170 102,250 Z" fill="#1E1919" stroke="#2B211C" stroke-width="5"/>'
             '<path d="M200,114 L200,160" stroke="#3A3030" stroke-width="4"/>')
 
+def hair_side():
+    return ('<path d="M104,236 Q90,120 196,106 Q296,100 300,214 Q290,150 230,140 Q170,150 140,190 Q118,206 104,236 Z" fill="#1A1414" stroke="#2B211C" stroke-width="5" stroke-linejoin="round"/>'
+            '<path d="M150,120 Q230,96 290,150 Q240,124 180,140 Z" fill="#2E2626"/>')
+def hair_aunty():
+    return ('<circle cx="296" cy="200" r="44" fill="#231C1C" stroke="#2B211C" stroke-width="5"/>'
+            '<path d="M102,256 Q90,118 200,108 Q310,118 298,256 Q292,176 236,152 Q200,170 164,152 Q108,176 102,256 Z" fill="#231C1C" stroke="#2B211C" stroke-width="5"/>'
+            '<path d="M200,110 L200,152" stroke="#C8323A" stroke-width="6"/>')
+def beard():
+    return '<path d="M118,250 Q128,330 200,346 Q272,330 282,250 Q270,300 238,300 Q220,286 200,292 Q180,286 162,300 Q130,300 118,250 Z" fill="#1A1414" stroke="#2B211C" stroke-width="3"/>'
 def must_pappu():
     return '<path d="M156,272 Q178,258 200,268 Q222,258 244,272 Q256,282 262,272 Q254,292 234,284 Q216,278 200,282 Q184,278 166,284 Q146,292 138,272 Q144,282 156,272 Z" fill="#1E1919" stroke="#2B211C" stroke-width="3"/>'
 def must_sharma():
@@ -148,6 +163,9 @@ CHARS = {
     "munna":  dict(skin="#D79C6C", shirt="#2E9E96", pants="#2C3550", shoes="#3A2A20", w=1.0, hair=hair_munna, bcol="#231C1C", apron=True),
     "sharma": dict(skin="#C98E66", shirt="#F4F1EA", pants="#7A5C43", shoes="#2E241D", w=1.02, hair=hair_sharma, bcol="#9C9690",
                    glasses=True, must=must_sharma, sweater="#C9A979", long_sleeve=True),
+    "rohit":  dict(skin="#C98A5E", shirt="#5B7FD8", pants="#3B3A44", shoes="#2E241D", w=0.98, hair=hair_spiky, bcol="#1E1919", strap=True),
+    "kabir":  dict(skin="#B97A52", shirt="#1F4D45", pants="#E8DCC4", shoes="#5A3A26", w=1.02, hair=hair_side, bcol="#1A1414", beard=True, jacket="#C8A15A"),
+    "aunty":  dict(skin="#D29A70", shirt="#C2185B", pants="#9E1247", shoes="#7A3B2E", w=1.14, hair=hair_aunty, bcol="#231C1C", woman=True, bindi=True, dupatta="#F2C230"),
     "x_red":    dict(skin="#B8774E", shirt="#E0453A", pants="#2C3550", shoes="#3A2A20", w=1.0, hair=hair_spiky, bcol="#1E1919"),
     "x_green":  dict(skin="#8E5B3C", shirt="#3FA34D", pants="#3D3A3A", shoes="#3A2A20", w=1.0, hair=hair_curly, bcol="#1E1919"),
     "x_yellow": dict(skin="#D9A57A", shirt="#F2C230", pants="#6E5A40", shoes="#3A2A20", w=1.0, hair=hair_munna, bcol="#231C1C", glasses=True),
@@ -182,6 +200,14 @@ def character_svg(name, la1=6, la2=0, ra1=6, ra2=0, lprop="", rprop="", lift_l=0
     elif not c.get("kurta") and not c.get("woman"):
         s += (f'<rect x="{200-104*w}" y="626" width="{208*w}" height="22" fill="#3A2E2A" stroke="{OL}" stroke-width="3"/>'
               f'<rect x="188" y="624" width="24" height="26" rx="4" fill="#C9A44A" stroke="{OL}" stroke-width="3"/>')
+    if c.get("jacket"):
+        s += (f'<path d="M{200-104*w},410 L{200-60*w},366 L{200-20*w},470 L{200-30*w},648 L{200-104*w},648 Z" fill="{c["jacket"]}" stroke="{OL}" stroke-width="4"/>'
+              f'<path d="M{200+104*w},410 L{200+60*w},366 L{200+20*w},470 L{200+30*w},648 L{200+104*w},648 Z" fill="{c["jacket"]}" stroke="{OL}" stroke-width="4"/>')
+    if c.get("strap"):
+        s += (f'<path d="M{200-70*w},372 L{200+60*w},560" stroke="#2B2B2E" stroke-width="12"/>'
+              f'<rect x="{200+30*w}" y="540" width="70" height="46" rx="8" fill="#2B2B2E" stroke="{OL}" stroke-width="3"/><circle cx="{200+66*w}" cy="563" r="14" fill="#55595F" stroke="{OL}" stroke-width="3"/>')
+    if c.get("dupatta"):
+        s += f'<path d="M{200+40*w},372 Q{200+130*w},420 {200+96*w},740 L{200+60*w},740 Q{200+90*w},480 {200+20*w},380 Z" fill="{c["dupatta"]}" stroke="{OL}" stroke-width="4"/>'
     if pocket_phone:
         s += f'<rect x="{200+40*w}" y="440" width="34" height="50" rx="6" fill="#26262E" stroke="{OL}" stroke-width="3"/>'
     if c.get("gamchha"):
@@ -208,6 +234,8 @@ def character_svg(name, la1=6, la2=0, ra1=6, ra2=0, lprop="", rprop="", lift_l=0
     hd = (f'<ellipse cx="104" cy="230" rx="16" ry="24" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
           f'<ellipse cx="296" cy="230" rx="16" ry="24" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
           f'<path d="M106,214 Q104,104 200,104 Q296,104 294,214 Q296,300 246,322 Q200,340 154,322 Q104,300 106,214 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
+    if c.get("beard"):
+        hd += beard()
     if c.get("stubble"):
         hd += '<path d="M120,262 Q140,318 200,328 Q260,318 280,262 Q262,300 200,306 Q138,300 120,262 Z" fill="#8A5A3A" opacity="0.28"/>'
     if shade:
@@ -220,6 +248,8 @@ def character_svg(name, la1=6, la2=0, ra1=6, ra2=0, lprop="", rprop="", lift_l=0
     hd += ('<ellipse cx="146" cy="262" rx="20" ry="11" fill="#EE8778" opacity="0.55"/>'
            '<ellipse cx="254" cy="262" rx="20" ry="11" fill="#EE8778" opacity="0.55"/>')
     hd += eyes(eye, look, c.get("glasses", False)) + brows(brow, c["bcol"])
+    if c.get("bindi"):
+        hd += '<circle cx="200" cy="196" r="7" fill="#C8323A"/>'
     hd += '<path d="M197,236 Q188,258 202,260" stroke="#2B211C" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
     hd += (f'<g transform="translate(0,16)">{mouth(mth)}</g>' if c.get("must") else mouth(mth))
     if c.get("must"): hd += c["must"]()

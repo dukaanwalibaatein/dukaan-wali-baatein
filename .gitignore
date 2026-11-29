@@ -1,0 +1,5 @@
+episodes/*/render/
+__pycache__/
+*.pyc
+requests/
+.github/

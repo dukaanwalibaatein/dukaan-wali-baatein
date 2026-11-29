@@ -80,6 +80,7 @@ ICONS = {
  "target": '<circle cx="120" cy="120" r="90"/><circle cx="120" cy="120" r="55"/><circle cx="120" cy="120" r="18"/><path d="M120 120 L205 35 M175 35 H205 V65"/>',
  "chat": '<path d="M30 50 H210 V160 H110 L70 200 V160 H30 Z"/><path d="M70 95 H170 M70 125 H140"/>',
  "lock": '<rect x="45" y="105" width="150" height="110" rx="14"/><path d="M80 105 V75 a40 40 0 0 1 80 0 V105"/><circle cx="120" cy="160" r="12"/>',
+ "camera": '<rect x="25" y="75" width="190" height="130" rx="18"/><path d="M80 75 L95 45 H145 L160 75"/><circle cx="120" cy="140" r="40"/><circle cx="120" cy="140" r="16"/><circle cx="185" cy="100" r="6"/>',
  "arrow": '<path d="M30 120 H200 M150 70 L200 120 L150 170"/>',
  "loop": '<path d="M60 120 a60 60 0 1 1 30 52"/><path d="M60 175 L90 172 L84 142"/>',
 }
