@@ -75,6 +75,16 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     ix = 0.18
                     s += quad([(lerp(x0, x1, ix), lerp(ty0, ty1, ix) + 8), (lerp(x0, x1, 1 - ix), lerp(ty0, ty1, 1 - ix) + 6),
                                (lerp(x0, x1, 1 - ix), lerp(bot0, bot1, 1 - ix) - 8), (lerp(x0, x1, ix), lerp(bot0, bot1, ix) - 8)], col, sw=0)
+                elif stock == "jars":  # kitchen: steel dabbas + glass masala jars with coloured lids
+                    if j % 2 == 0:
+                        s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, bot1 - 2), (x0, bot0 - 2)], "#C9CED3", sw=2)
+                        s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, ty1 + 14), (x0, ty0 + 16)], "#9EA6AD", sw=1.5)
+                        s += f'<path d="M{lerp(x0, x1, 0.25):.1f},{lerp(ty0, bot0, 0.3):.1f} L{lerp(x0, x1, 0.25):.1f},{lerp(ty0, bot0, 0.85):.1f}" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>'
+                    else:
+                        spice = rng.choice(["#E9B44C", "#D9774B", "#B5452E", "#8DB27C", "#F2D28A", "#7A4A2E"])
+                        s += quad([(x0, ty0 + 14), (x1, ty1 + 12), (x1, bot1 - 2), (x0, bot0 - 2)], "#EAF2F2", sw=2, op=0.95)
+                        s += quad([(x0 + 3, lerp(ty0, bot0, 0.45)), (x1 - 3, lerp(ty1, bot1, 0.45)), (x1 - 3, bot1 - 5), (x0 + 3, bot0 - 5)], spice, sw=0)
+                        s += quad([(x0 - 2, ty0 + 2), (x1 + 2, ty1), (x1 + 2, ty1 + 14), (x0 - 2, ty0 + 16)], col, sw=2)
                 else:  # boxes / folded cloth
                     s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                     for q in (0.33, 0.66):
@@ -102,6 +112,30 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                   f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" fill="{col}"/>'
                   f'<circle cx="{x+w*0.4}" cy="{y+h*0.45}" r="{h*0.13}" fill="#C98E66"/><circle cx="{x+w*0.6}" cy="{y+h*0.45}" r="{h*0.13}" fill="#B9825E"/>'
                   f'<path d="M{x+w*0.25},{y+h-10} q{w*0.15},-{h*0.35} {w*0.3},0 Z" fill="#B5477A"/><path d="M{x+w*0.47},{y+h-10} q{w*0.14},-{h*0.35} {w*0.28},0 Z" fill="#E9B44C"/>')
+    if back_items == "kitchen":
+        # window with curtains, hanging ladles, tiffin stack + calendar
+        s += (f'<rect x="{BX0+170}" y="{BY0+190}" width="240" height="190" rx="8" fill="#BFE0E6" stroke="{OL}" stroke-width="5"/>'
+              f'<path d="M{BX0+290},{BY0+190} V{BY0+380} M{BX0+170},{BY0+285} H{BX0+410}" stroke="{OL}" stroke-width="4"/>'
+              f'<path d="M{BX0+160},{BY0+180} Q{BX0+210},{BY0+290} {BX0+176},{BY0+390} L{BX0+150},{BY0+390} Z" fill="{PAL["pink"]}" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX0+420},{BY0+180} Q{BX0+370},{BY0+290} {BX0+404},{BY0+390} L{BX0+430},{BY0+390} Z" fill="{PAL["pink"]}" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{BX0+140}" y="{BY0+172}" width="300" height="12" rx="6" fill="{PAL["wood2"]}"/>')
+        s += f'<rect x="{BX0+30}" y="{BY0+200}" width="90" height="10" rx="5" fill="{PAL["wood2"]}" stroke="{OL}" stroke-width="2"/>'
+        for k in range(3):
+            hx = BX0 + 46 + k * 28
+            s += (f'<path d="M{hx},{BY0+210} V{BY0+300}" stroke="#8C949B" stroke-width="6" stroke-linecap="round"/>'
+                  f'<ellipse cx="{hx}" cy="{BY0+306}" rx="12" ry="9" fill="#B9C0C6" stroke="{OL}" stroke-width="2"/>')
+        s += (f'<rect x="{BX1-130}" y="{BY0+190}" width="90" height="120" rx="6" fill="#FFFFFF" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{BX1-130}" y="{BY0+190}" width="90" height="30" rx="6" fill="{PAL["terra"]}" stroke="{OL}" stroke-width="3"/>')
+        for r in range(3):
+            for c in range(3): s += f'<rect x="{BX1-120+c*28}" y="{BY0+232+r*24}" width="18" height="14" fill="#E6D8C1"/>'
+        # back worktop with steel tiffin stacks
+        s += (f'<rect x="{BX0}" y="{BY0+460}" width="{BX1-BX0}" height="40" fill="#B98556" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{BX0}" y="{BY0+500}" width="{BX1-BX0}" height="{BY1-BY0-500}" fill="#9C6B45" stroke="{OL}" stroke-width="3"/>')
+        for k in range(5):
+            tx = BX0 + 50 + k * 104
+            for j in range(3):
+                s += f'<rect x="{tx}" y="{BY0+404-j*34}" width="64" height="32" rx="6" fill="#C9CED3" stroke="{OL}" stroke-width="2.5"/>'
+            s += f'<path d="M{tx+8},{BY0+336} Q{tx+32},{BY0+300} {tx+56},{BY0+336}" stroke="#8C949B" stroke-width="5" fill="none"/>'
     # ceiling fan + tube light
     s += (f'<path d="M540,0 V150" stroke="{OL}" stroke-width="5"/><ellipse cx="540" cy="160" rx="30" ry="14" fill="#B9AFA4" stroke="{OL}" stroke-width="3"/>'
           f'<path d="M540,160 L330,190 L330,204 L540,174 Z" fill="#D9D1C6" stroke="{OL}" stroke-width="3"/>'
@@ -261,4 +295,75 @@ def venue(mode="night"):
     s += ('<defs><radialGradient id="vg2" cx="0.5" cy="0.45" r="0.8"><stop offset="0.55" stop-color="#000" stop-opacity="0"/>'
           '<stop offset="1" stop-color="#2A1A20" stop-opacity="0.35"/></radialGradient></defs>'
           f'<rect width="{W}" height="{H}" fill="url(#vg2)"/>')
+    return svg(s)
+
+
+def kitchen_fg(top=1300, busy=True):
+    """Foreground kitchen platform: granite slab, gas stove with kadhai + cooker, steel tiffins, veggies."""
+    s = (f'<rect x="-10" y="{top}" width="1100" height="46" fill="#5E5A57" stroke="{OL}" stroke-width="4"/>'
+         f'<path d="M60,{top+14} l40,6 M300,{top+26} l30,-4 M620,{top+12} l50,8 M900,{top+30} l26,-6" stroke="#8A8580" stroke-width="3"/>'
+         f'<rect x="-10" y="{top+46}" width="1100" height="{1920-top}" fill="#9C6B45" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+46}" width="1100" height="14" fill="#87593A"/>')
+    for k in range(4):
+        s += f'<rect x="{30+k*270}" y="{top+92}" width="240" height="{1920-top-130}" rx="10" fill="none" stroke="#87593A" stroke-width="5"/>'
+        s += f'<rect x="{130+k*270}" y="{top+120}" width="40" height="12" rx="6" fill="#D9C2A0" stroke="{OL}" stroke-width="2"/>'
+    if busy:
+        # stove
+        s += (f'<rect x="560" y="{top-40}" width="420" height="44" rx="8" fill="#2F3238" stroke="{OL}" stroke-width="4"/>'
+              f'<circle cx="600" cy="{top-18}" r="8" fill="#B9C0C6"/><circle cx="940" cy="{top-18}" r="8" fill="#B9C0C6"/>')
+        # kadhai with sabzi
+        s += (f'<path d="M600,{top-60} Q680,{top-2} 760,{top-60} Z" fill="#3A3A40" stroke="{OL}" stroke-width="4"/>'
+              f'<ellipse cx="680" cy="{top-60}" rx="80" ry="16" fill="#E9A23B" stroke="{OL}" stroke-width="3"/>'
+              f'<circle cx="660" cy="{top-62}" r="7" fill="#8DB27C"/><circle cx="700" cy="{top-58}" r="6" fill="#D9774B"/><circle cx="684" cy="{top-66}" r="5" fill="#8DB27C"/>'
+              f'<path d="M760,{top-58} l40,-10" stroke="{OL}" stroke-width="6" stroke-linecap="round"/>')
+        # pressure cooker
+        s += (f'<rect x="820" y="{top-130}" width="120" height="92" rx="16" fill="#C9CED3" stroke="{OL}" stroke-width="4"/>'
+              f'<ellipse cx="880" cy="{top-130}" rx="62" ry="14" fill="#B0B7BD" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="870" y="{top-162}" width="20" height="30" rx="5" fill="#2F3238" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M940,{top-120} h70" stroke="#2F3238" stroke-width="14" stroke-linecap="round"/>')
+        # steel tiffin stack + veggies on the left
+        for j in range(3):
+            s += f'<rect x="80" y="{top-40-j*42}" width="110" height="40" rx="8" fill="#C9CED3" stroke="{OL}" stroke-width="3"/>'
+        s += f'<path d="M94,{top-166} Q135,{top-220} 176,{top-166}" stroke="#8C949B" stroke-width="7" fill="none"/>'
+        s += (f'<ellipse cx="300" cy="{top-22}" rx="70" ry="24" fill="#D7B98C" stroke="{OL}" stroke-width="3"/>'
+              f'<circle cx="275" cy="{top-38}" r="22" fill="#D9453B" stroke="{OL}" stroke-width="3"/><circle cx="318" cy="{top-40}" r="20" fill="#C98E4C" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M340,{top-46} q30,-40 60,-30" stroke="#5E9A4E" stroke-width="10" fill="none" stroke-linecap="round"/>')
+    return svg(s)
+
+def living_room(mode="evening"):
+    """Evening living room: wall, window, framed photos, TV on a cabinet, sofa back (foreground drawn separately)."""
+    P = PAL
+    s = (f'<rect width="{W}" height="{H}" fill="#EBDDC6"/><rect y="1380" width="{W}" height="540" fill="#D3BE9F"/>'
+         f'<rect y="1370" width="{W}" height="16" fill="#B99E7C"/>')
+    s += (f'<rect x="80" y="420" width="300" height="360" rx="10" fill="#F2B48E" stroke="{OL}" stroke-width="5"/>'
+          f'<path d="M230,420 V780 M80,600 H380" stroke="{OL}" stroke-width="4"/>'
+          f'<path d="M60,400 Q140,600 90,800 L50,800 Z M400,400 Q320,600 370,800 L410,800 Z" fill="{P["teal"]}" stroke="{OL}" stroke-width="3"/>'
+          f'<circle cx="300" cy="500" r="26" fill="#FFF3C8" opacity="0.9"/>')
+    for k, (x, y, w, h) in enumerate([(470, 360, 150, 120), (650, 340, 120, 150), (800, 380, 160, 110)]):
+        s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{P["wood2"]}" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" fill="{P[STOCK[k+1]]}"/>'
+              f'<circle cx="{x+w/2}" cy="{y+h*0.45}" r="{h*0.16}" fill="#C98E66"/><path d="M{x+w*0.3},{y+h-10} q{w*0.2},-{h*0.35} {w*0.4},0 Z" fill="#B5477A"/>')
+    # TV on cabinet (right side)
+    s += (f'<rect x="560" y="1100" width="460" height="280" rx="10" fill="{P["wood"]}" stroke="{OL}" stroke-width="4"/>'
+          f'<path d="M790,1110 V1370" stroke="{OL}" stroke-width="3"/>'
+          f'<rect x="600" y="760" width="380" height="250" rx="14" fill="#2B2B33" stroke="{OL}" stroke-width="5"/>'
+          f'<rect x="618" y="778" width="344" height="214" rx="6" fill="#E59AA8"/>'
+          f'<circle cx="720" cy="870" r="34" fill="#C98E66"/><path d="M680,992 q40,-80 80,0 Z" fill="#B5477A"/>'
+          f'<circle cx="860" cy="860" r="32" fill="#B9825E"/><path d="M820,992 q40,-80 80,0 Z" fill="#3E7A72"/>'
+          f'<rect x="770" y="1010" width="40" height="90" fill="#2B2B33"/>')
+    s += f'<rect x="80" y="1180" width="60" height="200" rx="8" fill="{P["terra"]}" stroke="{OL}" stroke-width="3"/><path d="M110,1180 q-60,-120 0,-220 q60,100 0,220" fill="{P["green"]}" stroke="{OL}" stroke-width="3"/>'
+    s += ('<defs><radialGradient id="tvg" cx="0.75" cy="0.47" r="0.5"><stop offset="0" stop-color="#FFE2C8" stop-opacity="0.35"/>'
+          '<stop offset="1" stop-color="#FFE2C8" stop-opacity="0"/></radialGradient>'
+          '<radialGradient id="vg" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/>'
+          '<stop offset="1" stop-color="#3A2A20" stop-opacity="0.3"/></radialGradient></defs>'
+          f'<rect width="{W}" height="{H}" fill="url(#tvg)"/><rect width="{W}" height="{H}" fill="url(#vg)"/>')
+    img = svg(s)
+    if mode == "evening": img.alpha_composite(Image.new("RGBA", img.size, (255, 150, 80, 22)))
+    return img
+
+def sofa_fg(top=1500):
+    s = (f'<rect x="-20" y="{top}" width="700" height="140" rx="40" fill="#8E7CC3" stroke="{OL}" stroke-width="5"/>'
+         f'<rect x="-20" y="{top+110}" width="700" height="{1920-top}" fill="#7A69AE" stroke="{OL}" stroke-width="5"/>'
+         f'<rect x="560" y="{top-20}" width="140" height="460" rx="40" fill="#8E7CC3" stroke="{OL}" stroke-width="5"/>'
+         f'<rect x="60" y="{top+150}" width="220" height="120" rx="30" fill="#E9B44C" stroke="{OL}" stroke-width="4"/>')
     return svg(s)

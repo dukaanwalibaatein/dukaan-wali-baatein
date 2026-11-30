@@ -23,6 +23,9 @@ PEOPLE = {
     "munna": dict(skin="#CF9462", hair="side", hcol="#2A1E1A", top="#4FA39A", trim="#3A827A", kind="shirt", apron=True),
     "sharma": dict(skin="#C68A5E", hair="bald", hcol="#BDB6AE", top="#F1ECE2", trim="#C9A979", kind="sweater", glasses=True, mustache=True, grey=True),
     "neha": dict(skin="#D29A6A", hair="pony", hcol="#2A1E1A", top="#8E7CC3", trim="#6E5BA8", kind="kurti", earrings=True, bindi=True),
+    "sunita": dict(skin="#CB8A58", hair="bun", hcol="#2A1E1A", top="#D9774B", trim="#E9B44C", kind="saree", bindi=True, earrings=True, necklace=True, apron=False, body=1.1),
+    "pinky": dict(skin="#D49A68", hair="pony", hcol="#241A17", top="#7FB8B0", trim="#4E8F87", kind="kurti", earrings=True, glasses=True),
+    "cust4": dict(skin="#B47447", hair="short", hcol="#241A17", top="#8E7CC3", trim="#6E5BA8", kind="shirt", mustache=True),
     "cust1": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#D9774B", trim="#B85A2C", kind="shirt"),
     "cust2": dict(skin="#D49B6B", hair="bun", hcol="#2A1E1A", top="#7FB8B0", trim="#5E9A92", kind="kurti", earrings=True),
     "cust3": dict(skin="#A8683F", hair="side", hcol="#231916", top="#E9B44C", trim="#C99530", kind="shirt"),
@@ -161,6 +164,8 @@ PROPS = {
     "cup": '<path d="M-26,-44 L26,-44 L20,10 L-20,10 Z" fill="#F4F1EA" stroke="#3B2A22" stroke-width="3"/><path d="M26,-30 Q46,-24 26,-6" stroke="#3B2A22" stroke-width="4" fill="none"/>',
     "plate": '<ellipse cx="0" cy="-12" rx="62" ry="16" fill="#D7DEE4" stroke="#3B2A22" stroke-width="3.5"/><path d="M-30,-18 L-8,-56 L14,-18 Z" fill="#E0A646" stroke="#3B2A22" stroke-width="3.5"/><path d="M2,-18 L24,-52 L44,-18 Z" fill="#D99A3A" stroke="#3B2A22" stroke-width="3.5"/>',
     "file": '<rect x="-44" y="-96" width="88" height="110" rx="6" fill="#F4F1EA" stroke="#3B2A22" stroke-width="3.5"/><path d="M-28,-70 H28 M-28,-48 H28 M-28,-26 H14" stroke="#9AA3A8" stroke-width="4"/>',
+    "ladle": '<path d="M0,-90 L0,10" stroke="#8C949B" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="18" rx="22" ry="14" fill="#B9C0C6" stroke="#3B2A22" stroke-width="3"/>',
+    "tiffin": '<rect x="-40" y="-92" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><rect x="-40" y="-60" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><rect x="-40" y="-28" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><path d="M-30,-92 Q0,-130 30,-92" stroke="#8C949B" stroke-width="6" fill="none"/>',
     "money": '<rect x="-52" y="-40" width="104" height="56" rx="6" fill="#8FCB8A" stroke="#3B2A22" stroke-width="3"/><circle cx="0" cy="-12" r="14" fill="#6BAF66" stroke="#3B2A22" stroke-width="2"/>',
 }
 
@@ -280,6 +285,7 @@ GESTURES = {
     "cheer": lambda t: (_m(620, 200 + 20 * S(t * 8)), (620, 200 + 20 * S(t * 8 + 1))),
     "facepalm": lambda t: (_m(500, 860), (430, 250)),
     "type": lambda t: (_m(460 + 14 * S(t * 18), 880), (460 + 14 * S(t * 18 + 2), 880)),
+    "stir": lambda t: (_m(500, 860), (600 + 40 * S(t * 5), 820 + 18 * S(t * 5 + 1.6))),
     "write": lambda t: (_m(480, 880), (470 + 30 * S(t * 7), 870 + 6 * S(t * 14))),
 }
 
