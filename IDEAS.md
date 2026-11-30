@@ -10,9 +10,9 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 |----|----------|------------|------|-------|
 | 01 | Samosa stall | Pappu, Munna, Sharma ji | Atomic Habits (James Clear) | 1% better daily |
 | 02 | Wedding photographer | Rohit, Kabir, Mehta aunty | $100M Offers (Alex Hormozi) | Value, not discounts; tiered packages |
+| 03 | Home tiffin service | Sunita aunty, Pinky | Essentialism (Greg McKeown) | 40-dish menu to 5 + Wednesday special |
 
 ## Next up (pick the first unused, mark it Done when published)
-1. Home tiffin service: Sunita aunty and daughter Pinky. 40-dish menu to 5 dishes plus a Wednesday special. *Essentialism* (Greg McKeown).
 2. Coaching class: Verma sir and student Riya. A free 60-second maths trick every day fills the batch. *Show Your Work!* (Austin Kleon).
 3. Mithai shop before Diwali: Gupta ji vs Neha. A free taste piece doubles sales. *Influence* (Robert Cialdini), reciprocity.
 4. Kirana credit (udhaar): Lalit bhai. ₹40,000 stuck in the khata, fixed with a limit, a due date and a WhatsApp reminder. *Profit First* (Mike Michalowicz).
