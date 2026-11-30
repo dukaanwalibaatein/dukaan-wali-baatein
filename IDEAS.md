@@ -16,8 +16,8 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 05 | Mithai shop | Gupta ji, Neha | Influence (Robert Cialdini) | Free taste piece, reciprocity | beige/tiles/oak (mithai) |
 
 ## Next up (pick the first unused, mark it Done when published)
-1. Coaching class: Verma sir and student Riya. A free one-minute maths trick video every day fills the batch. *Show Your Work!* (Austin Kleon).
-2. Two friends open a cafe, no written roles, fight in 6 months; second pair writes a 1-page agreement. *The E-Myth Revisited* (Michael Gerber).
+1. Coaching class: Verma sir and student Riya. A free one-minute maths trick video every day fills the batch. *Show Your Work!* (Austin Kleon). **Script ready: `episodes/ep06/script.txt` (owner-requested for 2 Dec 11:00, use as-is).**
+2. Two friends open a cafe, no written roles, fight in 6 months; second pair writes a 1-page agreement. *The E-Myth Revisited* (Michael Gerber). **Script ready: `episodes/ep07/script.txt` (owner-requested for 2 Dec 19:00, use as-is; characters Aman, Sahil, Zoya, Meher).**
 3. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 4. Boutique owner Simran copies trends vs Anjali who sells one signature style. *Purple Cow* (Seth Godin).
 5. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
