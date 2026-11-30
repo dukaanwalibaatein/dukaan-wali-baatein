@@ -330,8 +330,8 @@ def finish(img, t, cut_t=None, punch_times=()):
 
 # ------------------------------------------------------------ audio bed (music + sfx, ducked under speech)
 SR = 44100
-def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98, music_gain=1.0, sfx_gain=1.0):
-    """music_gain=0 -> no background music; sfx_gain scales pops/whooshes (0.5 = 50% quieter)."""
+def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98, music_gain=0.0, sfx_gain=0.5):
+    """Owner rule: NO background music (music_gain=0) and SFX at half volume (sfx_gain=0.5) by default."""
     N = int((total + 0.3) * SR); rng = np.random.default_rng(seed); t = np.arange(N) / SR
     music = np.zeros(N); sfx = np.zeros(N)
     def add(buf, sig, t0, g):

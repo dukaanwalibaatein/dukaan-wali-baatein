@@ -33,9 +33,27 @@ def side_point(x_edge, y_edge, t):
     """Point on the line from a frame-edge point towards the matching back-wall corner (t=0 edge, 1 back wall)."""
     return (lerp(x_edge, VP[0] + (x_edge - VP[0]) * 0.0, 0), 0)
 
-def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", back_items="frames"):
+# Set looks: every episode must use a different wall theme + floor + shelf wood combination (see PIPELINE.md).
+THEMES = {
+    "beige":  dict(wall="#EFE5D3", side="#E6D8C1", side2="#DCCCB2", ceil="#F4ECDD"),
+    "mint":   dict(wall="#E2F0E6", side="#D3E6DA", side2="#C6DCCD", ceil="#F0F7F2"),
+    "peach":  dict(wall="#F8E2D3", side="#F0D3C1", side2="#E7C5B0", ceil="#FBEEE4"),
+    "sky":    dict(wall="#DDEAF3", side="#CFDFEA", side2="#C2D4E1", ceil="#EEF4F8"),
+    "lilac":  dict(wall="#ECE3F4", side="#E0D4EC", side2="#D4C6E3", ceil="#F6F1FA"),
+    "butter": dict(wall="#F7ECC9", side="#EEDFB5", side2="#E5D3A3", ceil="#FBF5DF"),
+    "rose":   dict(wall="#F6DDE2", side="#EDCDD4", side2="#E3BFC8", ceil="#FBEEF0"),
+    "sage":   dict(wall="#E5E9D6", side="#D8DEC5", side2="#CBD3B6", ceil="#F2F4EA"),
+}
+FLOORS = {"tiles": ("#D8C6AC", "#CDB99D"), "checker": ("#E8DDCB", "#B9A487"), "planks": ("#C99D72", "#A97D55"),
+          "terrazzo": ("#DCD3C6", "#C4B8A6"), "redoxide": ("#C46A55", "#A9533F")}
+WOODS = {"oak": ("#A8744B", "#8E5F3C"), "walnut": ("#7A5236", "#5E3E28"), "light": ("#C9A27A", "#A8825C"),
+         "teal": ("#5E9A92", "#4A7F78"), "white": ("#E9E2D6", "#C9BFAF"), "red": ("#B5513E", "#943F2F")}
+
+def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", back_items="frames", theme="beige", floor="tiles", wood="oak"):
     rng = random.Random(seed)
-    P = PAL
+    P = dict(PAL, **THEMES[theme])
+    P["floor"], P["floor2"] = FLOORS[floor]
+    P["wood"], P["wood2"] = WOODS[wood]
     s = ""
     # ceiling, floor, side walls (polygons between frame corners and back wall corners)
     s += quad([(0, 0), (W, 0), (BX1, BY0), (BX0, BY0)], P["ceil"], sw=0)
@@ -44,7 +62,19 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
     s += quad([(W, 0), (BX1, BY0), (BX1, BY1), (W, H)], P["side2"], sw=0)
     s += f'<rect x="{BX0}" y="{BY0}" width="{BX1-BX0}" height="{BY1-BY0}" fill="{P["wall"]}"/>'
     # floor tiles (converging lines + horizontal bands with perspective spacing)
-    for k in range(-8, 9):
+    if floor == "checker":
+        rows = [lerp(BY1, H, ((k) / 8) ** 1.8) for k in range(9)]
+        for r in range(8):
+            for c in range(-8, 8):
+                if (r + c) % 2: continue
+                xa0 = lerp(BX0, BX1, (c + 8) / 16); xa1 = lerp(BX0, BX1, (c + 9) / 16)
+                f0 = 1 + 2.2 * ((rows[r] - BY1) / (H - BY1)); f1 = 1 + 2.2 * ((rows[r + 1] - BY1) / (H - BY1))
+                s += quad([(540 + (xa0 - 540) * f0, rows[r]), (540 + (xa1 - 540) * f0, rows[r]), (540 + (xa1 - 540) * f1, rows[r + 1]), (540 + (xa0 - 540) * f1, rows[r + 1])], P["floor2"], sw=0)
+    if floor == "terrazzo":
+        for k in range(140):
+            fx = rng.uniform(0, W); fy = rng.uniform(BY1 + 10, H)
+            s += f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="{rng.choice([3, 4, 6])}" fill="{rng.choice(["#9E8F7C", "#B5A48C", "#7FB8B0", "#D9774B"])}" opacity="0.55"/>'
+    for k in range(-8, 9) if floor != "checker" else []:
         xb = lerp(BX0, BX1, (k + 8) / 16)
         xf = 540 + (xb - 540) * 3.2
         s += f'<path d="M{xb:.1f},{BY1} L{xf:.1f},{H}" stroke="{P["floor2"]}" stroke-width="3"/>'
@@ -263,10 +293,15 @@ def facade_frame(awning=("#8E7CC3", "#FBF6EC"), garland=True, step=True):
           f'<rect x="{x0+12}" y="{y0+60}" width="{x1-x0-24}" height="14" rx="7" fill="#FFFFFF" stroke="{OL}" stroke-width="3"/>')
     return svg(s)
 
-def storefront_bg(sign, sign_col, sub, stock="frames", mode="day", seed=3, **nb):
+def storefront_bg(sign, sign_col, sub, stock="frames", mode="day", seed=3, theme="beige", floor="tiles", wood="oak", back_items="frames", **nb):
     base = facade(sign, sign_col, sub, seed, mode, **nb)
+    if theme != "beige":
+        tint = Image.new("RGBA", base.size, THEMES[theme]["side"] + "00")
+        tint = Image.new("RGBA", base.size, tuple(int(THEMES[theme]["wall"][i:i + 2], 16) for i in (1, 3, 5)) + (70,))
+        mask = Image.new("L", base.size, 0); mask.paste(70, (40, 440, 1040, 1520))
+        tint.putalpha(mask); base.alpha_composite(tint)
     x0, y0, x1, y1 = OPEN
-    inner = room(sign, sign_col, stock, seed, mode).resize((x1 - x0, int((x1 - x0) * 1920 / 1080)))
+    inner = room(sign, sign_col, stock, seed, mode, back_items=back_items, theme=theme, floor=floor, wood=wood).resize((x1 - x0, int((x1 - x0) * 1920 / 1080)))
     inner = inner.crop((0, int(inner.height * 0.12), inner.width, int(inner.height * 0.12) + (y1 - y0)))
     base.alpha_composite(inner, (x0, y0))
     return base

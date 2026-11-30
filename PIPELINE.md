@@ -2,6 +2,24 @@
 
 Slots: **11:00 IST** and **19:00 IST**, every day. Each run makes ONE episode for the next empty slot.
 
+
+## Owner rules (always apply; added 30 Nov 2026)
+1. **No background music.** `dwb.audio_bed` defaults to `music_gain=0.0`; never raise it.
+2. **SFX at half volume.** `sfx_gain=0.5` is the default; keep it.
+3. **No brand / app names anywhere in the video** (narration, captions, on-screen text, phone UIs): no WhatsApp, Instagram,
+   Facebook, YouTube, Google, Paytm, PhonePe, Amazon, Swiggy, Zomato, etc. Use generic words: "phone pe message",
+   "chat group", "society group", "video", "online", "UPI", "delivery app". Phone screens use invented, unbranded UIs.
+   (Platform names are allowed only in the Metricool post settings and the #Shorts hashtag.)
+4. **Every episode must look different.** Pick a new combination for `world2.room()` / `storefront_bg()`:
+   `theme` (beige, mint, peach, sky, lilac, butter, rose, sage), `floor` (tiles, checker, planks, terrazzo, redoxide),
+   `wood` (oak, walnut, light, teal, white, red), plus a new stock painter / back-wall items / foreground counter for the
+   business. Do not reuse a theme or floor used in the previous 4 episodes; record the combo in the IDEAS.md "Set look" column.
+5. **Character quality check.** Before the full render, render a QA sheet of every character + gesture used in the
+   episode (char2.render at scale 0.5) and look for: hands cut off at the canvas edge, forearms crossing the face,
+   arms bending backwards, props floating away from the hand, tags/cards over faces, characters cut by the frame edge
+   in close-ups. Fix the gesture target or framing before rendering.
+6. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
+
 ## 0. Setup
 ```
 git clone https://github.com/dukaanwalibaatein/dukaan-wali-baatein && cd dukaan-wali-baatein
@@ -22,7 +40,7 @@ Structure: hook question (0–3 s) → character A's mistake with 2–3 concrete
 character B's smarter way (show it step by step, visual moments) → result with numbers → one-line dialogue →
 book lesson: "Yahi baat <Author> ki kitaab <Title> kehti hai…" → END EXACTLY WITH:
 "Comment kijiye… kya aapne bhi kabhi aisa kuch try kiya hai?"
-ElevenLabs v4 tags at line starts: [curious] [sighs] [playful] [tired] [thoughtful] [excited] [warm].
+No brand/app names in the script (see Owner rules). ElevenLabs v4 tags at line starts: [curious] [sighs] [playful] [tired] [thoughtful] [excited] [warm].
 Write numbers in words in the spoken text (pandrah hazaar), digits in captions (₹15,000). AVOID numbers that sound
 like other words: 60 'saath' is heard as 7 'saat' or 'with'. Write 'sixty', or rephrase. Same care with 70 'sattar' vs 17 'satrah'.
 After transcribe, compare the transcript with the script: if a number or name was misheard, fix the script and regenerate. Book titles in words

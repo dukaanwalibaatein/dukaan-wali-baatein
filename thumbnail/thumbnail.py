@@ -214,7 +214,7 @@ def make(spec, out):
     # ---- outside 4:5 zone (visible on YouTube / full-screen): quiet branding ----
     fw = F("InterDisplay-Black.otf", 40)
     d.text((W / 2, 150), "Dukaan ki kahani  •  Kitaab ka sabak", font=F("Inter-SemiBold.otf", 32), fill=P["muted"], anchor="mm")
-    d.text((W / 2, H - 150), f"EP {ep:02d}", font=fw, fill=P["text"], anchor="mm")
+    # no episode number on the cover (owner request)
     img.convert("RGB").save(out, quality=95)
     return out
 

@@ -3,19 +3,20 @@
 Rules: every episode gets a NEW business type, NEW character names and a NEW book. Never repeat a business
 or book that appears in the "Done" list. Mix topics: pricing, marketing, customer psychology, money/cash flow,
 habits, partnerships, service business, family business, festivals, scams/consumer awareness.
+No brand/app names in stories (use 'phone pe message', 'society group', 'video').
 Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: make our own version.
 
 ## Done
-| Ep | Business | Characters | Book | Topic |
-|----|----------|------------|------|-------|
-| 01 | Samosa stall | Pappu, Munna, Sharma ji | Atomic Habits (James Clear) | 1% better daily |
-| 02 | Wedding photographer | Rohit, Kabir, Mehta aunty | $100M Offers (Alex Hormozi) | Value, not discounts; tiered packages |
-| 03 | Home tiffin service | Sunita aunty, Pinky | Essentialism (Greg McKeown) | 40-dish menu to 5 + Wednesday special |
-| 04 | Kirana store (udhaar) | Lalit bhai, Bittu | Profit First (Mike Michalowicz) | Udhaar limit, due date, WhatsApp reminder, 10% gullak |
-| 05 | Mithai shop | Gupta ji, Neha | Influence (Robert Cialdini) | Free taste piece, reciprocity |
+| Ep | Business | Characters | Book | Topic | Set look (theme/floor/wood) |
+|----|----------|------------|------|-------|------|
+| 01 | Samosa stall | Pappu, Munna, Sharma ji | Atomic Habits (James Clear) | 1% better daily | old v1 sets |
+| 02 | Wedding photographer | Rohit, Kabir, Mehta aunty | $100M Offers (Alex Hormozi) | Value, not discounts; tiered packages | beige/tiles/oak |
+| 03 | Home tiffin service | Sunita aunty, Pinky | Essentialism (Greg McKeown) | 40-dish menu to 5 + Wednesday special | beige/tiles/oak (kitchen) |
+| 04 | Kirana store (udhaar) | Lalit bhai, Bittu | Profit First (Mike Michalowicz) | Udhaar limit, due date, WhatsApp reminder, 10% gullak | beige/tiles/oak (kirana) |
+| 05 | Mithai shop | Gupta ji, Neha | Influence (Robert Cialdini) | Free taste piece, reciprocity | beige/tiles/oak (mithai) |
 
 ## Next up (pick the first unused, mark it Done when published)
-1. Coaching class: Verma sir and student Riya. A free 60-second maths trick every day fills the batch. *Show Your Work!* (Austin Kleon).
+1. Coaching class: Verma sir and student Riya. A free one-minute maths trick video every day fills the batch. *Show Your Work!* (Austin Kleon).
 2. Two friends open a cafe, no written roles, fight in 6 months; second pair writes a 1-page agreement. *The E-Myth Revisited* (Michael Gerber).
 3. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 4. Boutique owner Simran copies trends vs Anjali who sells one signature style. *Purple Cow* (Seth Godin).

@@ -120,6 +120,8 @@ def hair_back(style, col):
     base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
     if style == "bun": base += f'<circle cx="400" cy="300" r="56" fill="{_dark(col, 0.85)}" stroke="{OL}" stroke-width="{SW}"/><path d="M380,250 Q400,240 420,250" stroke="#C8323A" stroke-width="6" fill="none"/>'
     if style == "pony": base += f'<path d="M370,380 Q400,520 430,380 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    base += (f'<path d="M300,250 Q400,196 500,250" stroke="{_dark(col, 1.6) if False else "#FFFFFF"}" stroke-width="6" fill="none" opacity="0.18" stroke-linecap="round"/>'
+             f'<path d="M330,330 Q360,400 350,430 M400,300 Q410,390 400,438 M470,330 Q440,400 450,430" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
     if style == "bald": base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="SKIN" stroke="{OL}" stroke-width="{SW}"/><path d="M270,320 Q300,420 400,430 Q500,420 530,320 Q500,380 400,388 Q300,380 270,320 Z" fill="{col}"/>'
     return base
 
@@ -137,23 +139,31 @@ def arm(side, target, skin, sleeve, trim, prop, body=1.0, long_sleeve=True):
     # elbow away from body centre (outward), and lower when possible
     def score(a):
         ex_, ey_ = sx + L1 * math.cos(a), sy + L1 * math.sin(a)
-        return side * (ex_ - 400) * 1.0 + ey_ * 0.35
+        return side * (ex_ - 400) * 0.6 + ey_ * 1.0
     a = max(cands, key=score)
     ex, ey = sx + L1 * math.cos(a), sy + L1 * math.sin(a)
     hx, hy = sx + dx / math.hypot(dx, dy) * d if math.hypot(dx, dy) > 0 else tx, 0
     # place hand exactly where reachable
     ang2 = math.atan2(ty - ey, tx - ex); hx, hy = ex + L2 * math.cos(ang2), ey + L2 * math.sin(ang2)
     w = 62
-    up = f'<path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{OL}" stroke-width="{w+2*SW}" stroke-linecap="round"/><path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{sleeve}" stroke-width="{w}" stroke-linecap="round"/>'
     fore_col = sleeve if long_sleeve else skin
-    lo = f'<path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{OL}" stroke-width="{w-6+2*SW}" stroke-linecap="round"/><path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{fore_col}" stroke-width="{w-6}" stroke-linecap="round"/>'
+    w2 = w - 10
+    up = (f'<path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{OL}" stroke-width="{w+2*SW}" stroke-linecap="round"/>'
+          f'<path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{OL}" stroke-width="{w2+2*SW}" stroke-linecap="round"/>')
+    lo = (f'<path d="M{ex:.1f},{ey:.1f} L{hx:.1f},{hy:.1f}" stroke="{fore_col}" stroke-width="{w2}" stroke-linecap="round"/>'
+          f'<path d="M{sx},{sy} L{ex:.1f},{ey:.1f}" stroke="{sleeve}" stroke-width="{w}" stroke-linecap="round"/>'
+          f'<path d="M{ex + (sx - ex) * 0.12:.1f},{ey + (sy - ey) * 0.12:.1f} Q{ex:.1f},{ey:.1f} {ex + (hx - ex) * 0.12:.1f},{ey + (hy - ey) * 0.12:.1f}" stroke="{_dark(sleeve, 0.8)}" stroke-width="3" fill="none" opacity="0.6"/>')
     cuff = ""
     if long_sleeve:
         cx_ = ex + (hx - ex) * 0.8; cy_ = ey + (hy - ey) * 0.8
         ang = math.degrees(math.atan2(hy - ey, hx - ex))
         cuff = f'<g transform="translate({cx_:.1f},{cy_:.1f}) rotate({ang:.1f})"><rect x="-10" y="-30" width="20" height="60" rx="6" fill="{trim}" stroke="{OL}" stroke-width="2.5"/></g>'
-    hand = (f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
-            f'<ellipse cx="{hx - side * 20:.1f}" cy="{hy - 14:.1f}" rx="11" ry="17" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
+    fa = math.degrees(math.atan2(hy - ey, hx - ex))
+    hand = (f'<g transform="translate({hx:.1f},{hy:.1f}) rotate({fa:.1f})">'
+            f'<ellipse cx="{-6 * 0}" cy="{-side * 22}" rx="15" ry="10" transform="rotate({-side * 35} 0 {-side * 22})" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<path d="M-14,-24 Q14,-30 30,-14 Q38,0 30,14 Q14,30 -14,24 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+            f'<path d="M14,-12 Q24,-10 30,-6 M14,0 Q26,0 32,2 M14,12 Q24,12 29,10" stroke="{_dark(skin, 0.75)}" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+            f'</g>')
     p = PROPS.get(prop, "")
     if p: hand += f'<g transform="translate({hx:.1f},{hy:.1f})">{p}</g>'
     return up + lo + cuff + hand, (hx, hy)
@@ -212,8 +222,8 @@ def torso(c, body):
 
 def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
     skin = c["skin"]
-    s = (f'<rect x="364" y="420" width="72" height="80" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
-         f'<path d="M364,470 Q400,492 436,470" fill="{_dark(skin, 0.86)}"/>')
+    s = (f'<path d="M372,420 L372,486 Q400,500 428,486 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+         f'<path d="M373,456 Q400,476 427,456 L427,470 Q400,488 373,470 Z" fill="{_dark(skin, 0.86)}"/>')
     # ears + earrings
     s += (f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
           f'<ellipse cx="532" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
@@ -242,7 +252,8 @@ def person_svg(name, la=(8, 10), ra=(8, 10), lprop="", rprop="", lid=0.15, look=
     c = PEOPLE[name]; body = c.get("body", 1.0); skin = c["skin"]
     if back:
         s = torso(dict(c, kind="plain", vest=None, apron=False, strap=False, necklace=False), body)
-        s += f'<rect x="364" y="420" width="72" height="80" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+        s += f'<path d="M372,420 L372,500 L428,500 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+        s += f'<path d="M352,492 Q400,520 448,492" stroke="{_dark(c["top"], 0.8)}" stroke-width="10" fill="none" stroke-linecap="round"/>'
         s += f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/><ellipse cx="532" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
         s += hair_back(c["hair"], c["hcol"]).replace("SKIN", skin)
         return f'<g transform="translate(0,{breathe:.1f})">{s}</g>'
@@ -280,8 +291,8 @@ GESTURES = {
     # each returns (left_hand_xy, right_hand_xy)
     "rest": lambda t: (_m(560, 900), (560, 900)),
     "counter": lambda t: (_m(500, 860), (500, 860)),
-    "explain": lambda t: (_m(520 + 20 * S(t * 4), 760 + 30 * S(t * 5)), (600 + 30 * S(t * 4 + 1), 700 + 40 * S(t * 6))),
-    "point": lambda t: (_m(500, 860), (790, 560 + 6 * S(t * 3))),
+    "explain": lambda t: (_m(620 + 20 * S(t * 4), 740 + 25 * S(t * 5)), (650 + 25 * S(t * 4 + 1), 680 + 35 * S(t * 6))),
+    "point": lambda t: (_m(500, 860), (735, 600 + 6 * S(t * 3))),
     "phone": lambda t: (_m(500, 860), (548, 330)),
     "think": lambda t: (_m(470, 760), (450, 440)),
     "shrug": lambda t: (_m(660, 600 + 10 * S(t * 3)), (660, 600 + 10 * S(t * 3))),
@@ -290,7 +301,7 @@ GESTURES = {
     "hold": lambda t: (_m(500, 860), (520, 760)),
     "show": lambda t: (_m(500, 860), (640, 640 + 8 * S(t * 3))),
     "cheer": lambda t: (_m(620, 200 + 20 * S(t * 8)), (620, 200 + 20 * S(t * 8 + 1))),
-    "facepalm": lambda t: (_m(500, 860), (430, 250)),
+    "facepalm": lambda t: (_m(500, 860), (520, 250)),
     "type": lambda t: (_m(460 + 14 * S(t * 18), 880), (460 + 14 * S(t * 18 + 2), 880)),
     "stir": lambda t: (_m(500, 860), (600 + 40 * S(t * 5), 820 + 18 * S(t * 5 + 1.6))),
     "write": lambda t: (_m(480, 880), (470 + 30 * S(t * 7), 870 + 6 * S(t * 14))),
