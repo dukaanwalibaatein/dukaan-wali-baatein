@@ -163,6 +163,8 @@ def hair_back(style, col):
     base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
     if style == "bun": base += f'<circle cx="400" cy="300" r="56" fill="{_dark(col, 0.85)}" stroke="{OL}" stroke-width="{SW}"/><path d="M380,250 Q400,240 420,250" stroke="#C8323A" stroke-width="6" fill="none"/>'
     if style == "pony": base += f'<path d="M370,380 Q400,520 430,380 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    if style == "long": base = (f'<path d="M268,300 Q262,160 400,158 Q538,160 532,300 Q548,460 540,590 L260,590 Q252,460 268,300 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                                f'<path d="M330,330 Q320,460 316,580 M400,320 Q404,460 400,585 M470,330 Q480,460 484,580" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
     base += (f'<path d="M300,250 Q400,196 500,250" stroke="{_dark(col, 1.6) if False else "#FFFFFF"}" stroke-width="6" fill="none" opacity="0.18" stroke-linecap="round"/>'
              f'<path d="M330,330 Q360,400 350,430 M400,300 Q410,390 400,438 M470,330 Q440,400 450,430" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
     if style == "bald": base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="SKIN" stroke="{OL}" stroke-width="{SW}"/><path d="M270,320 Q300,420 400,430 Q500,420 530,320 Q500,380 400,388 Q300,380 270,320 Z" fill="{col}"/>'
@@ -337,7 +339,7 @@ GESTURES = {
     # each returns (left_hand_xy, right_hand_xy)
     "rest": lambda t: (_m(560, 900), (560, 900)),
     "counter": lambda t: (_m(500, 860), (500, 860)),
-    "explain": lambda t: (_m(620 + 20 * S(t * 4), 740 + 25 * S(t * 5)), (650 + 25 * S(t * 4 + 1), 680 + 35 * S(t * 6))),
+    "explain": lambda t: (_m(560, 900), (680 + 18 * S(t * 4 + 1), 700 + 24 * S(t * 5))),
     "point": lambda t: (_m(500, 860), (735, 600 + 6 * S(t * 3))),
     "phone": lambda t: (_m(500, 860), (548, 330)),
     "think": lambda t: (_m(470, 760), (450, 440)),

@@ -23,7 +23,18 @@ Slots: **11:00 IST** and **19:00 IST**, every day. Each run makes ONE episode fo
    (no snapping hands); hand positions quantised to 2 px. Keep using these; never go back to flat cap-hair.
 7. **No dead air:** every shot must have something moving or appearing in its first second (an insert, label or
    character action). Never show an empty background while the narrator introduces the next idea.
-8. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
+8. **Character sheet first (owner request 1 Dec).** Before any rendering run
+   `python3 engine/charsheet.py episodes/epNN/charsheet.jpg <all characters> <all gestures used> <all moods used>`,
+   open the image and check every cell: hair (front + back view), hands (red border = hand cut off at the canvas edge),
+   props in hand, arms not crossing the face, elbows natural. Fix char2.py and re-run until clean. Commit the sheet.
+9. **Check the final video twice, then ask for approval.** After the full render run
+   `python3 engine/videoqa.py episodes/epNN/render2/video_bed.mp4 episodes/epNN/qa1 <CUTS comma-separated>`:
+   pass 1 = look at EVERY frame in the qa1/sheet_*.jpg contact sheets (1 frame per second); pass 2 = qa.json
+   (frozen picture > 1.5 s, sudden jumps inside a shot, duration, size, audio). Fix every issue, re-render, and run it
+   again into qa2/. Only when qa2 is clean (no issues, every contact-sheet frame looked at) create the Metricool draft and
+   send the approval request. Mention in the approval message that both QA passes were clean.
+10. **Every shot moves.** No shot may have z0 == z1 and x0 == x1 and y0 == y1 in SHOTS; book cards sway (built in).
+11. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
 
 ## 0. Setup
 ```

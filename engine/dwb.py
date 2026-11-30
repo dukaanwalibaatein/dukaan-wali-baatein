@@ -237,8 +237,8 @@ def book_card(img, t, t0, line1, line2, author, points, c1="#D9653B", c2="#2F8F8
     for i, (l, wgt) in enumerate(points):
         la = ease((t - t0 - 0.6 - i * 0.45) / 0.3)
         if la > 0 and l: cd.text((442, 630 + i * 78), l, font=F(48, wgt), fill=(43, 33, 28, int(255 * la)), anchor="mm")
-    c = c.rotate(-1.5, expand=True, resample=Image.BICUBIC)
-    img.alpha_composite(c, (int(540 - c.width / 2), int(y - c.height / 2 + (1 - a) * 320)))
+    c = c.rotate(-1.5 + 0.8 * math.sin(t * 1.1), expand=True, resample=Image.BICUBIC)   # gentle sway: never a frozen card
+    img.alpha_composite(c, (int(540 - c.width / 2), int(y - c.height / 2 + (1 - a) * 320 + 8 * math.sin(t * 1.6))))
 
 def comment_card(img, t, t0, y=560):
     a = pop(t, t0, 0.45)
