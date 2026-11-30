@@ -18,9 +18,9 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 05 | Mithai shop | Gupta ji, Neha | Influence (Robert Cialdini) | Free taste piece, reciprocity | beige/tiles/oak (mithai) |
 
 ## Next up (pick the first unused, mark it Done when published)
-1. Two friends open a cafe, no written roles, fight in 6 months; second pair writes a 1-page agreement. *The E-Myth Revisited* (Michael Gerber). **Script ready: `episodes/ep07/script.txt` (owner-requested for 2 Dec 19:00, use as-is; characters Aman, Sahil, Zoya, Meher).**
-2. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
-3. Boutique owner Simran copies trends vs Anjali who sells one signature style. *Purple Cow* (Seth Godin).
+1. Two friends open a cafe, no written roles, fight in 6 months; second pair writes a 1-page agreement. *The E-Myth Revisited* (Michael Gerber). **Script ready: `episodes/ep06/script.txt` (owner-requested for 2 Dec 11:00, use as-is; characters Aman, Sahil, Zoya, Meher).**
+2. Boutique owner Simran copies trends vs Anjali who sells one signature style. *Purple Cow* (Seth Godin). **Script ready: `episodes/ep07/script.txt` (owner-requested for 2 Dec 19:00, use as-is; Anjali's signature = block-print kurta with a small peacock).**
+3. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 4. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
 5. Tailor Iqbal promises "Diwali tak pakka" to everyone and misses deadlines; Meena books only what she can deliver. *The Effective Executive* (Peter Drucker).
 6. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
