@@ -17,6 +17,7 @@ PAL = dict(wall="#EFE5D3", side="#E6D8C1", side2="#DCCCB2", ceil="#F4ECDD", floo
 STOCK = ["lav", "teal", "terra", "mustard", "pink", "blue", "green", "cream"]
 
 def svg(body, w=W, h=H):
+    body = body.replace(" & ", " &amp; ")
     s = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>'
     return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=s.encode()))).convert("RGBA")
 
@@ -133,6 +134,27 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     s += quad([(lerp(x0, x1, 0.42), lerp(ty0, ty1, 0.42) + 7), (lerp(x0, x1, 0.58), lerp(ty0, ty1, 0.58) + 7),
                                (lerp(x0, x1, 0.58), lerp(bot0, bot1, 0.58) - 2), (lerp(x0, x1, 0.42), lerp(bot0, bot1, 0.42) - 2)], "#C8323A", sw=0)
                     s += f'<path d="M{x0:.1f},{lerp(ty0, bot0, 0.5):.1f} L{x1:.1f},{lerp(ty1, bot1, 0.5):.1f}" stroke="#E9B44C" stroke-width="2"/>'
+                elif stock == "cloth":  # folded fabric stacks with borders / prints
+                    n_f = 3
+                    for q in range(n_f):
+                        fa = q / n_f; fb = (q + 1) / n_f
+                        c2 = P[rng.choice(STOCK)]
+                        y0a, y0b = lerp(ty0, bot0, fa), lerp(ty1, bot1, fa); y1a, y1b = lerp(ty0, bot0, fb), lerp(ty1, bot1, fb)
+                        s += quad([(x0, y0a), (x1, y0b), (x1, y1b - 1), (x0, y1a - 1)], c2, sw=1.5)
+                        s += f'<path d="M{x0:.1f},{lerp(y0a, y1a, 0.75):.1f} L{x1:.1f},{lerp(y0b, y1b, 0.75):.1f}" stroke="#E9B44C" stroke-width="2"/>'
+                elif stock == "cafe":  # cookie jars, mugs, coffee packets
+                    kind = (j + r) % 3
+                    if kind == 0:
+                        s += quad([(x0 + 3, ty0 + 10), (x1 - 3, ty1 + 8), (x1 - 3, bot1 - 2), (x0 + 3, bot0 - 2)], "#EAF6F6", sw=2, op=0.95)
+                        for qq in (0.45, 0.7):
+                            s += f'<circle cx="{lerp(x0, x1, 0.5):.1f}" cy="{lerp(lerp(ty0, bot0, qq), lerp(ty1, bot1, qq), 0.5):.1f}" r="{max(2, (x1 - x0) * 0.22):.1f}" fill="#C98E4C"/>'
+                        s += quad([(x0, ty0 + 2), (x1, ty1), (x1, ty1 + 12), (x0, ty0 + 14)], "#8E5F3C", sw=1.5)
+                    elif kind == 1:
+                        s += quad([(x0 + 4, lerp(ty0, bot0, 0.4)), (x1 - 4, lerp(ty1, bot1, 0.4)), (x1 - 4, bot1 - 2), (x0 + 4, bot0 - 2)], col, sw=2)
+                        s += quad([(x0 + 6, lerp(ty0, bot0, 0.6)), (x1 - 6, lerp(ty1, bot1, 0.6)), (x1 - 6, lerp(ty1, bot1, 0.72)), (x0 + 6, lerp(ty0, bot0, 0.72))], "#FFFFFF", sw=0, op=0.7)
+                    else:
+                        s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, bot1 - 2), (x0, bot0 - 2)], "#6B4630", sw=2)
+                        s += quad([(x0 + 2, lerp(ty0, bot0, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.62)), (x0 + 2, lerp(ty0, bot0, 0.62))], col, sw=0)
                 else:  # boxes / folded cloth
                     s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                     for q in (0.33, 0.66):
@@ -144,7 +166,7 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
             s += f'<path d="M{xp:.1f},{y_top:.1f} L{xp:.1f},{y_bot:.1f}" stroke="{P["wood2"]}" stroke-width="{lerp(16, 6, tpost):.1f}"/>'
     # back wall content
     s += (f'<rect x="{BX0+70}" y="{BY0+40}" width="{BX1-BX0-140}" height="110" rx="12" fill="{sign_col}" stroke="{OL}" stroke-width="4"/>'
-          f'<text x="540" y="{BY0+112}" font-family="{FONT}" font-weight="800" font-size="56" fill="#FFFFFF" text-anchor="middle">{sign}</text>')
+          f'<text x="540" y="{BY0+112}" font-family="{FONT}" font-weight="800" font-size="{min(56, int((BX1 - BX0 - 170) / (0.62 * max(1, len(sign)))))}" fill="#FFFFFF" text-anchor="middle">{sign}</text>')
     for dx in (BX0 + 36, BX1 - 36):  # small diyas instead of text
         s += (f'<path d="M{dx-22},{BY0+96} Q{dx},{BY0+122} {dx+22},{BY0+96} Z" fill="#D9774B" stroke="{OL}" stroke-width="3"/>'
               f'<path d="M{dx},{BY0+94} Q{dx-9},{BY0+76} {dx},{BY0+62} Q{dx+9},{BY0+76} {dx},{BY0+94} Z" fill="#F6C445" stroke="#E07B2A" stroke-width="2"/>')
@@ -160,6 +182,23 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                   f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" fill="{col}"/>'
                   f'<circle cx="{x+w*0.4}" cy="{y+h*0.45}" r="{h*0.13}" fill="#C98E66"/><circle cx="{x+w*0.6}" cy="{y+h*0.45}" r="{h*0.13}" fill="#B9825E"/>'
                   f'<path d="M{x+w*0.25},{y+h-10} q{w*0.15},-{h*0.35} {w*0.3},0 Z" fill="#B5477A"/><path d="M{x+w*0.47},{y+h-10} q{w*0.14},-{h*0.35} {w*0.28},0 Z" fill="#E9B44C"/>')
+    if back_items == "rail":  # rail of hanging kurtas
+        s += f'<path d="M{BX0+40},{BY0+200} H{BX1-40}" stroke="#8C949B" stroke-width="8" stroke-linecap="round"/>'
+        for k in range(7):
+            kx = BX0 + 75 + k * 72; kc = PAL[STOCK[(k * 3 + seed) % len(STOCK)]]
+            s += (f'<path d="M{kx},{BY0+200} q-8,-14 0,-20" stroke="#8C949B" stroke-width="3" fill="none"/>'
+                  f'<path d="M{kx-24},{BY0+206} L{kx+24},{BY0+206} L{kx+30},{BY0+232} L{kx+22},{BY0+234} L{kx+26},{BY0+330} L{kx-26},{BY0+330} L{kx-22},{BY0+234} L{kx-30},{BY0+232} Z" fill="{kc}" stroke="{OL}" stroke-width="2.5"/>'
+                  f'<path d="M{kx-24},{BY0+316} H{kx+24}" stroke="#E9B44C" stroke-width="4"/>')
+        # mannequin on the back wall right
+        s += (f'<circle cx="{BX1-70}" cy="{BY0+370}" r="20" fill="#E8DCCB" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX1-110},{BY0+400} Q{BX1-70},{BY0+385} {BX1-30},{BY0+400} L{BX1-40},{BY0+520} L{BX1-100},{BY0+520} Z" fill="{PAL["pink"]}" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX1-70},{BY0+520} V{BY0+600} M{BX1-95},{BY0+600} H{BX1-45}" stroke="#6B4630" stroke-width="5"/>')
+    if back_items == "menu":  # chalkboard menu
+        s += (f'<rect x="{BX0+90}" y="{BY0+180}" width="{BX1-BX0-180}" height="300" rx="12" fill="#2F3B36" stroke="#8E5F3C" stroke-width="12"/>'
+              f'<text x="540" y="{BY0+232}" font-family="{FONT}" font-weight="800" font-size="36" fill="#FFF3C8" text-anchor="middle">MENU</text>')
+        for k, (a_, b_) in enumerate([("Kadak chai", "20"), ("Coffee", "40"), ("Bun maska", "30"), ("Sandwich", "50")]):
+            s += (f'<text x="{BX0+120}" y="{BY0+285+k*48}" font-family="{FONT}" font-weight="700" font-size="28" fill="#FFFFFF">{a_}</text>'
+                  f'<text x="{BX1-120}" y="{BY0+285+k*48}" font-family="{FONT}" font-weight="700" font-size="28" fill="#E9B44C" text-anchor="end">₹{b_}</text>')
     if back_items == "kitchen":
         # window with curtains, hanging ladles, tiffin stack + calendar
         s += (f'<rect x="{BX0+170}" y="{BY0+190}" width="240" height="190" rx="8" fill="#BFE0E6" stroke="{OL}" stroke-width="5"/>'
@@ -487,4 +526,45 @@ def wall_board(text, sub="", col="#D8423A"):
          f'<rect x="{BX0+60}" y="{BY0+180}" width="{BX1-BX0-120}" height="{150 if sub else 110}" rx="12" fill="#FBF6EC" stroke="{col}" stroke-width="8"/>'
          f'<text x="540" y="{BY0+252}" font-family="{FONT}" font-weight="800" font-size="50" fill="{col}" text-anchor="middle">{text}</text>')
     if sub: s += f'<text x="540" y="{BY0+305}" font-family="{FONT}" font-weight="700" font-size="30" fill="#4A3A30" text-anchor="middle">{sub}</text>'
+    return svg(s)
+
+
+def boutique_fg(top=1300, wood="white", sale=False):
+    """Boutique counter: fabric bolts, measuring tape, scissors; optional SALE tags."""
+    wa, wb = WOODS[wood]
+    s = (f'<rect x="-10" y="{top}" width="1100" height="40" fill="{wa}" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+40}" width="1100" height="{1920-top}" fill="{wb}" stroke="{OL}" stroke-width="4"/>')
+    for k in range(4):
+        s += f'<rect x="{30+k*270}" y="{top+90}" width="240" height="{1920-top-130}" rx="10" fill="none" stroke="{OL}" stroke-width="3" opacity="0.35"/>'
+    for k, col in enumerate(["#B5477A", "#3E7A72", "#E9B44C"]):  # fabric bolts lying on the counter
+        x = 70 + k * 140
+        s += (f'<rect x="{x}" y="{top-56}" width="120" height="56" rx="10" fill="{col}" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{x+10},{top-40} H{x+110} M{x+10},{top-20} H{x+110}" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>')
+    s += (f'<path d="M640,{top-6} q80,-30 160,0 q80,30 160,0" stroke="#F2C230" stroke-width="16" fill="none"/>'
+          f'<path d="M650,{top-6} q80,-30 160,0" stroke="{OL}" stroke-width="2" fill="none" stroke-dasharray="4 10"/>'
+          f'<circle cx="820" cy="{top-40}" r="16" fill="none" stroke="#8C949B" stroke-width="6"/><circle cx="850" cy="{top-40}" r="16" fill="none" stroke="#8C949B" stroke-width="6"/>')
+    if sale:
+        s += (f'<rect x="420" y="{top+120}" width="240" height="120" rx="14" fill="#D8423A" stroke="{OL}" stroke-width="4" transform="rotate(-6 540 {top+180})"/>'
+              f'<text x="540" y="{top+200}" font-family="{FONT}" font-weight="800" font-size="62" fill="#FFFFFF" text-anchor="middle" transform="rotate(-6 540 {top+180})">50% OFF</text>')
+    return svg(s)
+
+def cafe_fg(top=1300, wood="walnut"):
+    """Cafe counter: chai kettle on a stove, glass cups, cake stand, cash box."""
+    wa, wb = WOODS[wood]
+    s = (f'<rect x="-10" y="{top}" width="1100" height="40" fill="{wa}" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+40}" width="1100" height="{1920-top}" fill="{wb}" stroke="{OL}" stroke-width="4"/>')
+    for k in range(9):
+        s += f'<path d="M{k*125},{top+40} V1920" stroke="{OL}" stroke-width="3" opacity="0.25"/>'
+    s += (f'<path d="M80,{top-110} Q80,{top-150} 150,{top-150} Q220,{top-150} 220,{top-110} L210,{top} L90,{top} Z" fill="#C9CED3" stroke="{OL}" stroke-width="4"/>'
+          f'<path d="M220,{top-90} q50,-10 70,-50" stroke="{OL}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+          f'<path d="M110,{top-170} q10,-20 0,-40 M150,{top-170} q10,-20 0,-40" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.8"/>')
+    for k in range(4):
+        x = 330 + k * 60
+        s += (f'<path d="M{x},{top-70} L{x+40},{top-70} L{x+34},{top} L{x+6},{top} Z" fill="#F4E7CF" stroke="{OL}" stroke-width="3" opacity="0.95"/>'
+              f'<rect x="{x+6}" y="{top-46}" width="28" height="44" fill="#C98E4C" opacity="0.85"/>')
+    s += (f'<ellipse cx="800" cy="{top-6}" rx="120" ry="18" fill="#E8E2D8" stroke="{OL}" stroke-width="3"/>'
+          f'<rect x="794" y="{top-60}" width="12" height="54" fill="#C9CED3" stroke="{OL}" stroke-width="2"/>'
+          f'<ellipse cx="800" cy="{top-64}" rx="100" ry="16" fill="#E8E2D8" stroke="{OL}" stroke-width="3"/>'
+          f'<path d="M730,{top-70} Q760,{top-130} 800,{top-130} Q840,{top-130} 870,{top-70} Z" fill="#E59AA8" stroke="{OL}" stroke-width="3"/>'
+          f'<path d="M730,{top-90} Q800,{top-104} 870,{top-90}" stroke="#FFFFFF" stroke-width="6" fill="none"/>')
     return svg(s)
