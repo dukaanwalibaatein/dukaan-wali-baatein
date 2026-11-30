@@ -30,7 +30,7 @@ PEOPLE = {
     "bittu": dict(skin="#C98652", hair="spiky", hcol="#231916", top="#4FA39A", trim="#3A827A", kind="shirt"),
     "gupta": dict(skin="#C68A5E", hair="bald", hcol="#9E968E", top="#F1ECE2", trim="#C9A979", kind="kurta", mustache=True, grey=True, vest="#8E2F5C", body=1.15),
     "cust5": dict(skin="#D08C5C", hair="bun", hcol="#2A1E1A", top="#7EA6D8", trim="#E9B44C", kind="saree", bindi=True, earrings=True, body=1.1),
-    "simran": dict(skin="#D49A68", hair="side", hcol="#3A2418", top="#E59AA8", trim="#C2185B", kind="kurti", earrings=True, glasses=False),
+    "simran": dict(skin="#D49A68", hair="long", hcol="#3A2418", top="#E59AA8", trim="#C2185B", kind="kurti", earrings=True, glasses=False),
     "anjali": dict(skin="#B9784A", hair="bun", hcol="#241A17", top="#3E7A72", trim="#E9B44C", kind="kurti", earrings=True, bindi=True, necklace=True),
     "aman": dict(skin="#C98652", hair="spiky", hcol="#2A1E1A", top="#E07B45", trim="#B85A2C", kind="shirt", apron=True),
     "sahil": dict(skin="#B47447", hair="short", hcol="#231916", top="#5B7FD8", trim="#3F5FB0", kind="shirt", beard=True),
@@ -104,24 +104,58 @@ def mouth(kind):
     }
     return m.get(kind, m["smile"])
 
-def hair_front(style, col):
+def _hl(col, k=1.35):
+    h = col.lstrip("#"); r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % (min(255, int(r * k + 28)), min(255, int(g * k + 22)), min(255, int(b * k + 18)))
+
+def hair_behind(style, col):
+    """Hair mass drawn BEHIND the head (gives volume, long hair, bun, ponytail)."""
+    dk = _dark(col, 0.8)
     if style == "bun":
-        return (f'<circle cx="400" cy="160" r="52" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
-                f'<path d="M272,330 Q262,190 400,182 Q538,190 528,330 Q516,236 452,222 Q400,250 348,222 Q284,236 272,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
-                f'<path d="M400,184 L400,232" stroke="#C8323A" stroke-width="7"/>')
+        return (f'<path d="M262,330 Q246,170 400,150 Q554,170 538,330 Q540,380 520,400 L280,400 Q260,380 262,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<circle cx="400" cy="132" r="62" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M352,120 Q400,96 448,120 M346,146 Q400,124 454,146" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<path d="M370,100 Q400,86 428,98" stroke="{_hl(col)}" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>')
     if style == "pony":
-        return (f'<path d="M272,330 Q260,186 400,178 Q540,186 528,330 Q520,236 450,214 Q380,246 326,232 Q284,250 272,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
-                f'<path d="M520,250 Q586,330 556,470 Q540,420 520,380 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+        return (f'<path d="M262,330 Q246,170 400,152 Q554,170 538,330 Q540,380 520,400 L280,400 Q260,380 262,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M500,220 Q600,250 588,400 Q580,500 540,570 Q556,470 538,400 Q528,330 496,290 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M548,300 Q572,380 556,480" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<rect x="498" y="232" width="34" height="22" rx="8" fill="#C8323A" stroke="{OL}" stroke-width="2.5" transform="rotate(35 515 243)"/>')
+    if style == "long":
+        return (f'<path d="M258,330 Q240,166 400,150 Q560,166 542,330 Q556,470 566,580 Q500,600 470,560 L330,560 Q300,600 234,580 Q244,470 258,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M270,400 Q262,480 256,560 M530,400 Q538,480 544,560" stroke="{dk}" stroke-width="4" fill="none"/>')
+    if style in ("short", "side", "spiky"):
+        return f'<path d="M266,320 Q252,176 400,162 Q548,176 534,320 Q520,250 400,240 Q280,250 266,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    return ""
+
+def hair_front(style, col):
+    """Fringe / hairline drawn OVER the head: parts, strands and a soft highlight so hair never reads as a flat cap."""
+    dk, hl = _dark(col, 0.78), _hl(col)
+    if style in ("bun", "pony", "long"):
+        # centre parting with two soft lobes sweeping to the temples
+        return (f'<path d="M398,180 Q318,176 284,236 Q266,280 276,336 Q290,272 318,246 Q352,214 398,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M402,180 Q482,176 516,236 Q534,280 524,336 Q510,272 482,246 Q448,214 402,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M300,250 Q336,212 386,198 M512,250 Q472,212 414,198" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M330,206 Q356,192 384,188" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>')
     if style == "spiky":
-        return (f'<path d="M272,320 Q262,210 320,186 L322,150 L352,176 L376,140 L398,172 L428,140 L444,176 L476,154 L478,190 Q540,214 528,320 Q512,240 400,232 Q288,240 272,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
+        return (f'<path d="M272,316 Q262,210 320,186 L318,146 L352,174 L374,132 L398,170 L428,134 L444,174 L478,150 L478,190 Q540,214 528,316 Q514,244 470,236 Q430,226 400,240 Q362,226 326,238 Q286,248 272,316 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M350,196 L362,174 M402,192 L410,166 M446,196 L460,176" stroke="{hl}" stroke-width="5" opacity="0.45" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
     if style == "side":
-        return (f'<path d="M272,322 Q258,186 396,176 Q536,176 530,300 Q518,224 440,214 Q380,212 330,250 Q290,276 272,322 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
-                f'<path d="M330,196 Q440,170 516,236 Q450,206 372,218 Z" fill="{_dark(col, 1.4) if False else col}" opacity="0.6"/>')
+        # side parting at x~350, big sweep to the right
+        return (f'<path d="M274,320 Q262,196 350,178 Q450,164 512,206 Q534,236 530,312 Q514,250 474,232 Q418,210 352,226 Q356,196 350,188 Q300,206 290,250 Q282,280 274,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M352,190 Q420,182 490,214 M360,206 Q430,200 500,236" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M380,186 Q430,180 470,194" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
     if style == "short":
-        return (f'<path d="M272,318 Q262,190 400,182 Q538,190 528,318 Q520,236 470,226 Q440,214 400,226 Q360,214 330,226 Q280,236 272,318 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+        return (f'<path d="M272,316 Q262,190 400,176 Q538,190 528,316 Q520,250 496,234 Q470,222 444,232 Q420,216 396,230 Q370,216 344,232 Q316,222 300,236 Q280,252 272,316 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M320,214 l10,-10 M352,204 l10,-12 M388,200 l8,-12 M424,202 l8,-12 M460,208 l8,-10" stroke="{dk}" stroke-width="3.5" stroke-linecap="round"/>'
+                f'<path d="M350,192 Q400,182 450,192" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
     if style == "bald":
         return (f'<path d="M272,350 Q262,270 290,240 L306,252 Q290,290 292,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
-                f'<path d="M528,350 Q538,270 510,240 L494,252 Q510,290 508,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>')
+                f'<path d="M528,350 Q538,270 510,240 L494,252 Q510,290 508,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M340,210 Q380,196 420,200" stroke="#FFFFFF" stroke-width="10" fill="none" opacity="0.25" stroke-linecap="round"/>')
     return ""
 
 def hair_back(style, col):
@@ -233,7 +267,8 @@ def torso(c, body):
 
 def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
     skin = c["skin"]
-    s = (f'<path d="M372,420 L372,486 Q400,500 428,486 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
+    s = hair_behind(c["hair"], c["hcol"])
+    s += (f'<path d="M372,420 L372,486 Q400,500 428,486 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
          f'<path d="M373,456 Q400,476 427,456 L427,470 Q400,488 373,470 Z" fill="{_dark(skin, 0.86)}"/>')
     # ears + earrings
     s += (f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
@@ -276,7 +311,7 @@ def person_svg(name, la=(8, 10), ra=(8, 10), lprop="", rprop="", lid=0.15, look=
     s += arm_l + arm_r
     return f'<g transform="rotate({lean:.1f} 400 1000) translate(0,{breathe:.1f})">{s}</g>'
 
-@lru_cache(maxsize=400)
+@lru_cache(maxsize=300)
 def _render(name, scale, key):
     kw = dict(key)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{int(800*scale)}" height="{int(1000*scale)}" viewBox="0 0 800 1000">'
@@ -288,7 +323,7 @@ def render(name, scale=1.0, **kw):
         if k in kw: kw[k] = _q(kw[k], 1.0)
     if "breathe" in kw: kw["breathe"] = _q(kw["breathe"], 1.5)
     for k in ("la", "ra"):
-        if k in kw: kw[k] = (_q(kw[k][0], 4.0), _q(kw[k][1], 4.0))
+        if k in kw: kw[k] = (_q(kw[k][0], 2.0), _q(kw[k][1], 2.0))
     if "lid" in kw: kw["lid"] = round(kw["lid"] * 10) / 10
     return _render(name, round(scale, 3), tuple(sorted(kw.items())))
 
@@ -318,10 +353,23 @@ GESTURES = {
     "write": lambda t: (_m(480, 880), (470 + 30 * S(t * 7), 870 + 6 * S(t * 14))),
 }
 
+_STATE = {}
 def act(name, t, gesture="rest", mood="neutral", talking=False, seed=0.0, lprop="", rprop="", look=None):
     """Return kwargs for render(): idle breathing, blinks, head bob while talking, mood face."""
+    key = (name, round(seed, 3))
+    st = _STATE.get(key)
+    if st is None or t < st["last"] - 0.01 or t > st["last"] + 0.5:
+        st = _STATE[key] = dict(g=gesture, pg=None, ts=-99.0, last=t)
+    if gesture != st["g"]:
+        st["pg"], st["g"], st["ts"] = st["g"], gesture, t
+    st["last"] = t
     L, R = GESTURES[gesture](t + seed)
-    L = (round(L[0] / 4) * 4, round(L[1] / 4) * 4); R = (round(R[0] / 4) * 4, round(R[1] / 4) * 4)
+    b_ = (t - st["ts"]) / 0.35
+    if st["pg"] and b_ < 1:
+        b_ = b_ * b_ * (3 - 2 * b_)
+        L0, R0 = GESTURES[st["pg"]](t + seed)
+        L = (L0[0] + (L[0] - L0[0]) * b_, L0[1] + (L[1] - L0[1]) * b_); R = (R0[0] + (R[0] - R0[0]) * b_, R0[1] + (R[1] - R0[1]) * b_)
+    L = (round(L[0] / 2) * 2, round(L[1] / 2) * 2); R = (round(R[0] / 2) * 2, round(R[1] / 2) * 2)
     faces = {"neutral": (0.15, "neutral", "smile"), "happy": (0.05, "happy", "grin"), "bored": (0.55, "flat", "flat"),
              "tired": (0.5, "sad", "sad"), "sad": (0.3, "sad", "sad"), "shock": (0.0, "up", "o"),
              "smug": (0.35, "happy", "smirk"), "angry": (0.25, "angry", "flat"), "worried": (0.2, "sad", "flat")}

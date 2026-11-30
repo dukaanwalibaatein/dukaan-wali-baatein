@@ -18,7 +18,12 @@ Slots: **11:00 IST** and **19:00 IST**, every day. Each run makes ONE episode fo
    episode (char2.render at scale 0.5) and look for: hands cut off at the canvas edge, forearms crossing the face,
    arms bending backwards, props floating away from the hand, tags/cards over faces, characters cut by the frame edge
    in close-ups. Fix the gesture target or framing before rendering.
-6. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
+6. **Hair + hands (fixed 1 Dec):** char2 now draws hair in two layers (hair_behind for volume/long hair/bun/ponytail +
+   hair_front with parting, strands and highlight). New style "long" for open hair. Gesture changes blend over 0.35 s
+   (no snapping hands); hand positions quantised to 2 px. Keep using these; never go back to flat cap-hair.
+7. **No dead air:** every shot must have something moving or appearing in its first second (an insert, label or
+   character action). Never show an empty background while the narrator introduces the next idea.
+8. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
 
 ## 0. Setup
 ```

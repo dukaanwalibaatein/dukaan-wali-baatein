@@ -167,12 +167,18 @@ def cows(img, t, t0):
     for k, (x, y) in enumerate(pts):
         if t < t0 + k * 0.03: continue
         sp = k == special and t >= 79.3
+        x += 6 * math.sin(t * 0.8 + k); y += 2 * math.sin(t * 1.7 + k * 1.3)
         col = "#8E7CC3" if sp else rng.choice(["#A67C52", "#8E6B4E", "#B98A5E"])
         sc = 1.6 + (0.45 + 0.06 * math.sin(t * 6) if sp else 0)
         bw, bh = 46 * sc, 26 * sc
         for lx in (-28, -12, 12, 28): d.line((x + lx * sc, y + 10 * sc, x + lx * sc, y + 34 * sc), fill="#4A3A30", width=max(3, int(5 * sc)))
         d.ellipse((x - bw, y - bh, x + bw, y + bh), fill=col, outline="#3A2C24", width=3)
-        d.ellipse((x + 30 * sc, y - 36 * sc, x + 62 * sc, y - 6 * sc), fill=col, outline="#3A2C24", width=3)
+        hb = 8 * sc * max(0.0, math.sin(t * 2.2 + k * 0.9))  # grazing head bob
+        d.ellipse((x + 30 * sc, y - 36 * sc + hb, x + 62 * sc, y - 6 * sc + hb), fill=col, outline="#3A2C24", width=3)
+        d.line((x + 40 * sc, y - 34 * sc + hb, x + 36 * sc, y - 46 * sc + hb), fill="#F4E3C8", width=max(2, int(4 * sc)))
+        d.line((x + 54 * sc, y - 34 * sc + hb, x + 58 * sc, y - 46 * sc + hb), fill="#F4E3C8", width=max(2, int(4 * sc)))
+        d.ellipse((x + 48 * sc, y - 26 * sc + hb, x + 54 * sc, y - 20 * sc + hb), fill="#3A2C24")
+        d.line((x - bw, y - 4 * sc, x - bw - 14 * sc, y + (10 + 6 * math.sin(t * 4 + k)) * sc), fill="#3A2C24", width=max(2, int(3 * sc)))
         d.ellipse((x - 14 * sc, y - 10 * sc, x + 6 * sc, y + 6 * sc), fill="#FFFFFF" if not sp else "#F4E3F8")
     if t >= 79.3:
         x, y = pts[special]
@@ -270,7 +276,7 @@ def s_anjali_cu(t):
 
 def s_cows(t):
     img = FIELD().copy()
-    cows(img, t, 77.16)
+    cows(img, t, 73.5)
     return img
 
 def s_book(t):
@@ -338,7 +344,11 @@ def overlays(img, t):
     if 63.38 <= t < 67.46 and t >= 65.24:
         bubble(img, t, 65.3, "Trend follow kyun nahi karti?", 520, 330, "#E8F0FA", tail="left")
     if 73.38 <= t < 81.98:
-        if t < 79.3: D.label(img, "100 BHOORI GAAYEIN…", t, 77.2, y=380)
+        if t < 77.1:
+            c = D.panel(620, 150, 26, "#FFFFFF"); d = ImageDraw.Draw(c)
+            d.text((310, 52), "PURPLE COW", font=F(56), fill="#7E78C8", anchor="mm"); d.text((310, 112), "Seth Godin", font=F(36, "Medium"), fill="#6A5A4E", anchor="mm")
+            D.paste_pop(img, c, t, 75.6, 540, 400, -2)
+        elif t < 79.3: D.label(img, "100 BHOORI GAAYEIN…", t, 77.2, y=380)
         else: D.label(img, "…AUR EK BAINGANI!", t, 79.3, y=380)
 
 def frame(t):
