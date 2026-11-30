@@ -26,6 +26,10 @@ PEOPLE = {
     "sunita": dict(skin="#CB8A58", hair="bun", hcol="#2A1E1A", top="#D9774B", trim="#E9B44C", kind="saree", bindi=True, earrings=True, necklace=True, apron=False, body=1.1),
     "pinky": dict(skin="#D49A68", hair="pony", hcol="#241A17", top="#7FB8B0", trim="#4E8F87", kind="kurti", earrings=True, glasses=True),
     "cust4": dict(skin="#B47447", hair="short", hcol="#241A17", top="#8E7CC3", trim="#6E5BA8", kind="shirt", mustache=True),
+    "lalit": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#E9B44C", trim="#C99530", kind="kurta", mustache=True, vest="#7A4A2E", body=1.12),
+    "bittu": dict(skin="#C98652", hair="spiky", hcol="#231916", top="#4FA39A", trim="#3A827A", kind="shirt"),
+    "gupta": dict(skin="#C68A5E", hair="bald", hcol="#9E968E", top="#F1ECE2", trim="#C9A979", kind="kurta", mustache=True, grey=True, vest="#8E2F5C", body=1.15),
+    "cust5": dict(skin="#D08C5C", hair="bun", hcol="#2A1E1A", top="#7EA6D8", trim="#E9B44C", kind="saree", bindi=True, earrings=True, body=1.1),
     "cust1": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#D9774B", trim="#B85A2C", kind="shirt"),
     "cust2": dict(skin="#D49B6B", hair="bun", hcol="#2A1E1A", top="#7FB8B0", trim="#5E9A92", kind="kurti", earrings=True),
     "cust3": dict(skin="#A8683F", hair="side", hcol="#231916", top="#E9B44C", trim="#C99530", kind="shirt"),
@@ -166,6 +170,9 @@ PROPS = {
     "file": '<rect x="-44" y="-96" width="88" height="110" rx="6" fill="#F4F1EA" stroke="#3B2A22" stroke-width="3.5"/><path d="M-28,-70 H28 M-28,-48 H28 M-28,-26 H14" stroke="#9AA3A8" stroke-width="4"/>',
     "ladle": '<path d="M0,-90 L0,10" stroke="#8C949B" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="18" rx="22" ry="14" fill="#B9C0C6" stroke="#3B2A22" stroke-width="3"/>',
     "tiffin": '<rect x="-40" y="-92" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><rect x="-40" y="-60" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><rect x="-40" y="-28" width="80" height="30" rx="6" fill="#C9CED3" stroke="#3B2A22" stroke-width="3"/><path d="M-30,-92 Q0,-130 30,-92" stroke="#8C949B" stroke-width="6" fill="none"/>',
+    "katli": '<ellipse cx="0" cy="-8" rx="46" ry="12" fill="#E8E2D8" stroke="#3B2A22" stroke-width="3"/><path d="M-22,-14 L-6,-30 L10,-14 L-6,2 Z" fill="#EFE3CF" stroke="#3B2A22" stroke-width="2.5"/><path d="M6,-14 L22,-30 L38,-14 L22,2 Z" fill="#EFE3CF" stroke="#3B2A22" stroke-width="2.5"/>',
+    "khata": '<rect x="-50" y="-100" width="100" height="120" rx="6" fill="#C8323A" stroke="#3B2A22" stroke-width="3.5"/><rect x="-40" y="-92" width="80" height="104" rx="4" fill="#F7EFE0"/><path d="M-30,-70 H30 M-30,-50 H30 M-30,-30 H30 M-30,-10 H14" stroke="#9AA3A8" stroke-width="4"/>',
+    "box": '<rect x="-56" y="-70" width="112" height="76" rx="8" fill="#E59AA8" stroke="#3B2A22" stroke-width="3.5"/><rect x="-8" y="-70" width="16" height="76" fill="#C8323A"/><path d="M-20,-78 Q0,-100 20,-78" stroke="#C8323A" stroke-width="6" fill="none"/>',
     "money": '<rect x="-52" y="-40" width="104" height="56" rx="6" fill="#8FCB8A" stroke="#3B2A22" stroke-width="3"/><circle cx="0" cy="-12" r="14" fill="#6BAF66" stroke="#3B2A22" stroke-width="2"/>',
 }
 

@@ -85,6 +85,24 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                         s += quad([(x0, ty0 + 14), (x1, ty1 + 12), (x1, bot1 - 2), (x0, bot0 - 2)], "#EAF2F2", sw=2, op=0.95)
                         s += quad([(x0 + 3, lerp(ty0, bot0, 0.45)), (x1 - 3, lerp(ty1, bot1, 0.45)), (x1 - 3, bot1 - 5), (x0 + 3, bot0 - 5)], spice, sw=0)
                         s += quad([(x0 - 2, ty0 + 2), (x1 + 2, ty1), (x1 + 2, ty1 + 14), (x0 - 2, ty0 + 16)], col, sw=2)
+                elif stock == "kirana":  # packets, oil bottles, biscuit boxes
+                    kind = (j + r) % 3
+                    if kind == 0:  # oil bottle
+                        s += quad([(x0 + 4, ty0 + 18), (x1 - 4, ty1 + 16), (x1 - 4, bot1 - 2), (x0 + 4, bot0 - 2)], "#F2C94C", sw=2)
+                        s += quad([(x0 + 4, lerp(ty0, bot0, 0.45)), (x1 - 4, lerp(ty1, bot1, 0.45)), (x1 - 4, lerp(ty1, bot1, 0.7)), (x0 + 4, lerp(ty0, bot0, 0.7))], col, sw=0)
+                        s += quad([(lerp(x0, x1, 0.35), ty0 + 4), (lerp(x0, x1, 0.65), ty1 + 4), (lerp(x0, x1, 0.65), ty1 + 18), (lerp(x0, x1, 0.35), ty0 + 18)], "#D8423A", sw=1.5)
+                    elif kind == 1:  # pillow packet
+                        s += quad([(x0, ty0 + 10), (x1, ty1 + 8), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
+                        s += quad([(x0, ty0 + 10), (x1, ty1 + 8), (x1, ty1 + 18), (x0, ty0 + 20)], "#FFFFFF", sw=0, op=0.6)
+                        s += f'<circle cx="{lerp(x0, x1, 0.5):.1f}" cy="{lerp(lerp(ty0, bot0, 0.6), lerp(ty1, bot1, 0.6), 0.5):.1f}" r="{max(2, (x1 - x0) * 0.18):.1f}" fill="#FFFFFF" opacity="0.8"/>'
+                    else:  # box
+                        s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
+                        s += quad([(x0, lerp(ty0, bot0, 0.3)), (x1, lerp(ty1, bot1, 0.3)), (x1, lerp(ty1, bot1, 0.5)), (x0, lerp(ty0, bot0, 0.5))], "#FFFFFF", sw=0, op=0.55)
+                elif stock == "mithai":  # decorated mithai boxes with ribbon
+                    s += quad([(x0, ty0 + 8), (x1, ty1 + 6), (x1, bot1 - 2), (x0, bot0 - 2)], rng.choice(["#E59AA8", "#E9B44C", "#D9774B", "#F4E3C8", "#8E7CC3"]), sw=2)
+                    s += quad([(lerp(x0, x1, 0.42), lerp(ty0, ty1, 0.42) + 7), (lerp(x0, x1, 0.58), lerp(ty0, ty1, 0.58) + 7),
+                               (lerp(x0, x1, 0.58), lerp(bot0, bot1, 0.58) - 2), (lerp(x0, x1, 0.42), lerp(bot0, bot1, 0.42) - 2)], "#C8323A", sw=0)
+                    s += f'<path d="M{x0:.1f},{lerp(ty0, bot0, 0.5):.1f} L{x1:.1f},{lerp(ty1, bot1, 0.5):.1f}" stroke="#E9B44C" stroke-width="2"/>'
                 else:  # boxes / folded cloth
                     s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                     for q in (0.33, 0.66):
@@ -366,4 +384,72 @@ def sofa_fg(top=1500):
          f'<rect x="-20" y="{top+110}" width="700" height="{1920-top}" fill="#7A69AE" stroke="{OL}" stroke-width="5"/>'
          f'<rect x="560" y="{top-20}" width="140" height="460" rx="40" fill="#8E7CC3" stroke="{OL}" stroke-width="5"/>'
          f'<rect x="60" y="{top+150}" width="220" height="120" rx="30" fill="#E9B44C" stroke="{OL}" stroke-width="4"/>')
+    return svg(s)
+
+
+def kirana_fg(top=1300, busy=True):
+    """Kirana counter: wooden counter, toffee jars, weighing scale, open sacks of rice/dal in front."""
+    s = (f'<rect x="-10" y="{top}" width="1100" height="42" fill="#B98556" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+42}" width="1100" height="{1920-top}" fill="#9C6B45" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+42}" width="1100" height="14" fill="#87593A"/>')
+    for k in range(4):
+        s += f'<rect x="{30+k*270}" y="{top+90}" width="240" height="{1920-top-130}" rx="10" fill="none" stroke="#87593A" stroke-width="5"/>'
+    if busy:
+        for k, col in enumerate(["#E59AA8", "#E9B44C", "#8DB27C"]):  # toffee jars
+            x = 70 + k * 120
+            s += (f'<rect x="{x}" y="{top-120}" width="100" height="120" rx="18" fill="#EAF6F6" stroke="{OL}" stroke-width="3" opacity="0.95"/>'
+                  f'<rect x="{x+6}" y="{top-70}" width="88" height="64" rx="12" fill="{col}"/>'
+                  f'<rect x="{x+10}" y="{top-140}" width="80" height="24" rx="6" fill="#D8423A" stroke="{OL}" stroke-width="3"/>')
+            for j in range(4): s += f'<circle cx="{x+20+j*20}" cy="{top-44}" r="7" fill="#FFFFFF" opacity="0.7"/>'
+        # weighing scale
+        s += (f'<rect x="760" y="{top-30}" width="240" height="30" rx="6" fill="#4E5A66" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="800" y="{top-100}" width="160" height="72" rx="10" fill="#5E6B78" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="820" y="{top-88}" width="120" height="40" rx="6" fill="#B8F2C8" stroke="{OL}" stroke-width="2"/>'
+              f'<text x="880" y="{top-58}" font-family="{FONT}" font-weight="800" font-size="30" fill="#2E5E3A" text-anchor="middle">1.000</text>'
+              f'<ellipse cx="880" cy="{top-108}" rx="110" ry="14" fill="#C9CED3" stroke="{OL}" stroke-width="3"/>')
+    return svg(s)
+
+def sacks_fg(y=1680):
+    """Open jute sacks of rice, dal, sugar at the very front (bottom corners)."""
+    s = ""
+    for k, (x, col, lab) in enumerate([(-30, "#F6F1E6", "CHAWAL"), (800, "#E9B44C", "DAL")]):
+        s += (f'<path d="M{x},{y+260} Q{x+20},{y} {x+60},{y-20} L{x+250},{y-20} Q{x+290},{y} {x+310},{y+260} Z" fill="#C8A878" stroke="{OL}" stroke-width="4"/>'
+              f'<ellipse cx="{x+155}" cy="{y-20}" rx="100" ry="26" fill="{col}" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{x+40},{y+60} L{x+270},{y+60}" stroke="#A88858" stroke-width="4"/>')
+    return svg(s)
+
+def mithai_fg(top=1300, plate=False):
+    """Glass display counter with trays of kaju katli, laddoo, jalebi, barfi."""
+    s = (f'<rect x="-10" y="{top-150}" width="1100" height="150" fill="#DFF1F2" stroke="{OL}" stroke-width="4" opacity="0.55"/>'
+         f'<rect x="-10" y="{top}" width="1100" height="34" fill="#C7A06A" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+34}" width="1100" height="{1920-top}" fill="#B5477A" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+34}" width="1100" height="16" fill="#E9B44C"/>')
+    for k in range(4):
+        s += f'<rect x="{30+k*270}" y="{top+90}" width="240" height="{1920-top-130}" rx="10" fill="none" stroke="#8E2F5C" stroke-width="5"/>'
+        s += f'<circle cx="{150+k*270}" cy="{top+200}" r="34" fill="none" stroke="#E9B44C" stroke-width="5"/>'
+    # trays inside the glass
+    trays = [(30, "katli"), (290, "laddoo"), (550, "jalebi"), (810, "barfi")]
+    for x, kind in trays:
+        s += f'<rect x="{x}" y="{top-60}" width="240" height="50" rx="8" fill="#D9D1C6" stroke="{OL}" stroke-width="3"/>'
+        for j in range(5):
+            cx = x + 26 + j * 47
+            if kind == "katli": s += f'<path d="M{cx},{top-90} L{cx+20},{top-70} L{cx},{top-50} L{cx-20},{top-70} Z" fill="#EFE3CF" stroke="{OL}" stroke-width="2"/><path d="M{cx-8},{top-74} L{cx+8},{top-74}" stroke="#C9CED3" stroke-width="3"/>'
+            if kind == "laddoo": s += f'<circle cx="{cx}" cy="{top-74}" r="20" fill="#F2A33A" stroke="{OL}" stroke-width="2"/><circle cx="{cx-6}" cy="{top-80}" r="4" fill="#FFD27A"/>'
+            if kind == "jalebi": s += f'<circle cx="{cx}" cy="{top-74}" r="18" fill="none" stroke="#F28C28" stroke-width="7"/><circle cx="{cx}" cy="{top-74}" r="7" fill="none" stroke="#F28C28" stroke-width="5"/>'
+            if kind == "barfi": s += f'<rect x="{cx-18}" y="{top-92}" width="36" height="34" rx="4" fill="#F7EFE0" stroke="{OL}" stroke-width="2"/><rect x="{cx-18}" y="{top-92}" width="36" height="10" fill="#8DB27C"/>'
+    if plate:
+        s += (f'<ellipse cx="840" cy="{top-6}" rx="110" ry="24" fill="#E8E2D8" stroke="{OL}" stroke-width="4"/>'
+              f'<rect x="740" y="{top-110}" width="200" height="60" rx="10" fill="#FFF7E6" stroke="{OL}" stroke-width="3"/>'
+              f'<text x="840" y="{top-70}" font-family="{FONT}" font-weight="800" font-size="30" fill="#B5452E" text-anchor="middle">CHAKHIYE!</text>')
+        for j in range(4):
+            cx = 790 + j * 34
+            s += f'<path d="M{cx},{top-36} L{cx+14},{top-22} L{cx},{top-8} L{cx-14},{top-22} Z" fill="#EFE3CF" stroke="{OL}" stroke-width="2"/>'
+    return svg(s)
+
+def wall_board(text, sub="", col="#D8423A"):
+    """Hanging board overlay for the back wall (centred on the vanishing area)."""
+    s = (f'<path d="M420,{BY0+180} L540,{BY0+140} L660,{BY0+180}" stroke="{OL}" stroke-width="4" fill="none"/>'
+         f'<rect x="{BX0+60}" y="{BY0+180}" width="{BX1-BX0-120}" height="{150 if sub else 110}" rx="12" fill="#FBF6EC" stroke="{col}" stroke-width="8"/>'
+         f'<text x="540" y="{BY0+252}" font-family="{FONT}" font-weight="800" font-size="50" fill="{col}" text-anchor="middle">{text}</text>')
+    if sub: s += f'<text x="540" y="{BY0+305}" font-family="{FONT}" font-weight="700" font-size="30" fill="#4A3A30" text-anchor="middle">{sub}</text>'
     return svg(s)

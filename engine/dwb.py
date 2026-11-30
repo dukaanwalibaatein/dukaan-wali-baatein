@@ -330,7 +330,8 @@ def finish(img, t, cut_t=None, punch_times=()):
 
 # ------------------------------------------------------------ audio bed (music + sfx, ducked under speech)
 SR = 44100
-def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98):
+def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98, music_gain=1.0, sfx_gain=1.0):
+    """music_gain=0 -> no background music; sfx_gain scales pops/whooshes (0.5 = 50% quieter)."""
     N = int((total + 0.3) * SR); rng = np.random.default_rng(seed); t = np.arange(N) / SR
     music = np.zeros(N); sfx = np.zeros(N)
     def add(buf, sig, t0, g):
@@ -368,7 +369,7 @@ def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=9
     noise = rng.normal(0, 1, Wn); noise = np.convolve(noise, np.ones(30) / 30, "same"); whoosh = noise * np.sin(np.pi * tw / 0.28) ** 2
     for p in pops: add(sfx, popsig, p, 0.22)
     for c in whooshes: add(sfx, whoosh, max(0, c - 0.12), 0.05)
-    mix = 0.30 * music + 0.55 * sfx
+    mix = 0.30 * music_gain * music + 0.55 * sfx_gain * sfx
     w = wave.open(out_wav, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 

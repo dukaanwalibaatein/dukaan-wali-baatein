@@ -83,6 +83,8 @@ ICONS = {
  "camera": '<rect x="25" y="75" width="190" height="130" rx="18"/><path d="M80 75 L95 45 H145 L160 75"/><circle cx="120" cy="140" r="40"/><circle cx="120" cy="140" r="16"/><circle cx="185" cy="100" r="6"/>',
  "arrow": '<path d="M30 120 H200 M150 70 L200 120 L150 170"/>',
  "tiffin": '<rect x="60" y="70" width="120" height="40" rx="10"/><rect x="60" y="115" width="120" height="40" rx="10"/><rect x="60" y="160" width="120" height="40" rx="10"/><path d="M75 70 Q120 10 165 70"/><path d="M40 215 H200"/>',
+ "mithai": '<path d="M30 150 H210 L195 205 H45 Z"/><circle cx="80" cy="120" r="30"/><circle cx="160" cy="120" r="30"/><path d="M120 55 L150 90 L120 125 L90 90 Z"/>',
+ "gullak": '<ellipse cx="120" cy="135" rx="85" ry="75"/><path d="M95 62 H145"/><path d="M90 210 H150"/><circle cx="120" cy="25" r="14"/>',
  "loop": '<path d="M60 120 a60 60 0 1 1 30 52"/><path d="M60 175 L90 172 L84 142"/>',
 }
 def icon_img(name, color, size, sw=9):
