@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 requests/
 .github/
+episodes/*/render2/*.mp4
+episodes/*/render2/*.log
