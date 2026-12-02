@@ -1,6 +1,6 @@
 # Daily episode pipeline (runs unattended)
 
-Slots: **11:00 IST** and **19:00 IST**, every day. Each run makes ONE episode for the next empty slot.
+Slot: **10:45 IST**, ONE video per day (owner, 3 Dec 2026). Each run makes ONE episode for today's 10:45 slot.
 
 
 ## Owner rules (always apply; added 30 Nov 2026)

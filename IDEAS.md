@@ -18,6 +18,8 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 05 | Mithai shop | Gupta ji, Neha | Influence (Robert Cialdini) | Free taste piece, reciprocity | beige/tiles/oak (mithai) |
 | 06 | Boutique | Simran, Anjali | Purple Cow (Seth Godin) | Signature style vs copying trends | sky/terrazzo/light + rose/checker/white |
 | 07 | Cafe partners | Aman, Sahil, Zoya, Meher | The E-Myth Revisited (Michael Gerber) | Written roles, checklist, systems | butter/planks/walnut + mint/redoxide/teal |
+| 08 | Doctor clinic | Dr. Vidhi, Bansi chacha, Papa | How to Win Friends and Influence People (Dale Carnegie) | 2 minutes of listening before medicine (single cinematic story) | sage/marble/white + candle night + sepia village |
+| 09 | Chai tapri at bus depot | Lata, Jaggi, Pihu, depot manager | Grit (Angela Duckworth) | Opens 4:30 AM before everyone; persistence (single cinematic story) | depot exterior/stone (kota) ground/lilac+peach cards |
 
 ## Next up (pick the first unused, mark it Done when published)
 1. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
