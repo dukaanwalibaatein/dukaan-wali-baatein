@@ -272,7 +272,7 @@ def s_bansi_candle(t):
     put(img, "bansi", 1.5, 540, 1960, t, "rest", mood, 1.1)
     _warm(img, t)
     if t >= 49.1:   # tear
-        p = ((t - 49.1) * 0.5) % 1.0; d = ImageDraw.Draw(img); x, y = 595, 1060 + p * 90
+        p = ((t - 49.1) * 0.5) % 1.0; d = ImageDraw.Draw(img); x, y = 622, 900 + p * 60
         d.ellipse((x - 10, y - 10, x + 10, y + 12), fill=(143, 211, 255, int(230 * (1 - p))))
     return img
 
@@ -342,7 +342,7 @@ def s_book(t):
 def s_comment(t):
     img = FRONT("morning").copy(); img.alpha_composite(FRAME())
     for k, (nm, x) in enumerate([("papa", 230), ("vidhi", 540), ("bansi", 850)]):
-        put(img, nm, 0.82, x, 1940, t, "wave", "happy", k * 0.7)
+        put(img, nm, 0.82, x, 1720, t, "wave", "happy", k * 0.7)
     D.comment_card(img, t, 106.8, y=640, lines=("Aakhri baar kab kisi buzurg se", "poocha tha:", "\"Aapne khaana khaaya?\""))
     return img
 
@@ -381,7 +381,7 @@ def overlays(img, t):
     if 20.5 <= t < 27.35:
         if 21.96 <= t < 24.6: bubble(img, t, 22.0, "Wahi goli, din mein 2 baar.", 600, 330, "#E8F0FA", tail="right")
         if t >= 25.23: bubble(img, t, 25.3, "Pichhli baar bhi yahi kaha tha…", 430, 1180, "#FFF1C9", tail="left")
-    if 27.35 <= t < 33.6 and t >= 30.08: D.stamp(img, t, 30.1, "SAB NORMAL", 1500, 1.0, size=70, col="#FFFFFF", bgc="#2E8B57", rot=4)
+    if 27.35 <= t < 33.6 and t >= 30.08: D.stamp(img, t, 30.1, "SAB NORMAL", 1290, 1.0, size=64, col="#FFFFFF", bgc="#2E8B57", rot=4)
     if 27.35 <= t < 33.6 and t >= 31.2: D.big_text(img, t, 31.25, "PHIR DARD KAHAN?", 1440, 84, "#FFFFFF")
     if 33.6 <= t < 40.6:
         if t < 34.96: D.label(img, "EK SHAAM…", t, 33.7, y=300)
@@ -408,7 +408,7 @@ def overlays(img, t):
         if t >= 84.3: D.stamp(img, t, 84.35, "x2", 640, 1.0, size=120, col="#FFFFFF", bgc="#2E8B57")
     if 85.4 <= t < 88.75:
         D.label(img, "EK SUNDAY…", t, 85.5, y=300)
-        if t >= 87.9: D.name_tag(img, t, 87.95, "Garam parathe!", 300, 1080, "#D9774B")
+        if t >= 87.9: D.name_tag(img, t, 87.95, "Garam parathe!", 300, 740, "#D9774B")
     if 88.75 <= t < 93.8:
         if t >= 90.72: bubble(img, t, 90.75, "Aaj aapka check-up hai!", 540, 360, "#FFF1C9", tail="left")
         if t >= 92.21: D.big_text(img, t, 92.25, "KHAANA KHAAYA?", 500, 92, "#FFD54A")

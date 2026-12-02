@@ -1,0 +1,14 @@
+{
+ "duration": 113.2,
+ "size": "1080x1920",
+ "audio": true,
+ "issues": [
+  "duration 113.2s outside 90-105",
+  "sudden jump at 0.2s (diff 34)",
+  "sudden jump at 14.2s (diff 32)",
+  "sudden jump at 35.0s (diff 34)",
+  "sudden jump at 35.1s (diff 63)",
+  "sudden jump at 84.4s (diff 32)",
+  "sudden jump at 106.9s (diff 29)"
+ ]
+}
