@@ -240,7 +240,7 @@ def book_card(img, t, t0, line1, line2, author, points, c1="#D9653B", c2="#2F8F8
     c = c.rotate(-1.5 + 0.8 * math.sin(t * 1.1), expand=True, resample=Image.BICUBIC)   # gentle sway: never a frozen card
     img.alpha_composite(c, (int(540 - c.width / 2), int(y - c.height / 2 + (1 - a) * 320 + 8 * math.sin(t * 1.6))))
 
-def comment_card(img, t, t0, y=560):
+def comment_card(img, t, t0, y=560, lines=("Kya aapne bhi kabhi", "aisa kuch try kiya hai?")):
     a = pop(t, t0, 0.45)
     if a <= 0: return
     c = Image.new("RGBA", (940, 470), (0, 0, 0, 0)); _shadowed(c, 924, 450, 36); d = ImageDraw.Draw(c)
@@ -249,8 +249,8 @@ def comment_card(img, t, t0, y=560):
     d.polygon([(80, 146), (120, 146), (76, 186)], fill="#2F7FCF", outline="#2B211C")
     for k in range(3): d.ellipse((82 + k * 34, 92, 100 + k * 34, 110), fill="#FFFFFF")
     d.text((230, 104), "Comment kijiye", font=F(70), fill="#3A2C24", anchor="lm")
-    d.text((462, 255), "Kya aapne bhi kabhi", font=F(52, "Medium"), fill="#4A3A30", anchor="mm")
-    d.text((462, 330), "aisa kuch try kiya hai?", font=F(52, "Medium"), fill="#4A3A30", anchor="mm")
+    for k, ln in enumerate(lines):
+        d.text((462, 255 + k * 75 - (len(lines) - 2) * 30), ln, font=F(52, "Medium"), fill="#4A3A30", anchor="mm")
     s = max(0.05, a) * (1 + 0.03 * math.sin(t * 6)); c = c.resize((int(c.width * s), int(c.height * s)))
     img.alpha_composite(c, (int(540 - c.width / 2), int(y - c.height / 2)))
 

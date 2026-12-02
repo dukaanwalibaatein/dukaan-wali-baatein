@@ -46,7 +46,8 @@ THEMES = {
     "sage":   dict(wall="#E5E9D6", side="#D8DEC5", side2="#CBD3B6", ceil="#F2F4EA"),
 }
 FLOORS = {"tiles": ("#D8C6AC", "#CDB99D"), "checker": ("#E8DDCB", "#B9A487"), "planks": ("#C99D72", "#A97D55"),
-          "terrazzo": ("#DCD3C6", "#C4B8A6"), "redoxide": ("#C46A55", "#A9533F")}
+          "terrazzo": ("#DCD3C6", "#C4B8A6"), "redoxide": ("#C46A55", "#A9533F"),
+          "marble": ("#ECEAE4", "#CFCBC2"), "stone": ("#B9B3A0", "#9C9682")}
 WOODS = {"oak": ("#A8744B", "#8E5F3C"), "walnut": ("#7A5236", "#5E3E28"), "light": ("#C9A27A", "#A8825C"),
          "teal": ("#5E9A92", "#4A7F78"), "white": ("#E9E2D6", "#C9BFAF"), "red": ("#B5513E", "#943F2F")}
 
@@ -75,6 +76,10 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
         for k in range(140):
             fx = rng.uniform(0, W); fy = rng.uniform(BY1 + 10, H)
             s += f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="{rng.choice([3, 4, 6])}" fill="{rng.choice(["#9E8F7C", "#B5A48C", "#7FB8B0", "#D9774B"])}" opacity="0.55"/>'
+    if floor == "marble":
+        for k in range(26):
+            fx = rng.uniform(-100, W); fy = rng.uniform(BY1 + 20, H)
+            s += f'<path d="M{fx:.0f},{fy:.0f} q{rng.uniform(40,90):.0f},{rng.uniform(-20,20):.0f} {rng.uniform(90,180):.0f},{rng.uniform(-10,30):.0f}" stroke="#BDB7AC" stroke-width="2" fill="none" opacity="0.7"/>'
     for k in range(-8, 9) if floor != "checker" else []:
         xb = lerp(BX0, BX1, (k + 8) / 16)
         xf = 540 + (xb - 540) * 3.2
@@ -155,6 +160,20 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:
                         s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, bot1 - 2), (x0, bot0 - 2)], "#6B4630", sw=2)
                         s += quad([(x0 + 2, lerp(ty0, bot0, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.62)), (x0 + 2, lerp(ty0, bot0, 0.62))], col, sw=0)
+                elif stock == "pharmacy":  # medicine cartons with a cross, syrup bottles, tablet strips
+                    kind = (j + r) % 3
+                    if kind == 0:
+                        s += quad([(x0, ty0 + 8), (x1, ty1 + 6), (x1, bot1 - 2), (x0, bot0 - 2)], "#FBFBF7", sw=2)
+                        s += quad([(x0, lerp(ty0, bot0, 0.25)), (x1, lerp(ty1, bot1, 0.25)), (x1, lerp(ty1, bot1, 0.42)), (x0, lerp(ty0, bot0, 0.42))], col, sw=0)
+                        cxm = lerp(x0, x1, 0.5); cym = lerp(lerp(ty0, bot0, 0.68), lerp(ty1, bot1, 0.68), 0.5); rr = max(2, (x1 - x0) * 0.16)
+                        s += f'<path d="M{cxm-rr:.1f},{cym:.1f} H{cxm+rr:.1f} M{cxm:.1f},{cym-rr:.1f} V{cym+rr:.1f}" stroke="#D8423A" stroke-width="{max(1.5, rr*0.6):.1f}"/>'
+                    elif kind == 1:
+                        s += quad([(x0 + 4, ty0 + 20), (x1 - 4, ty1 + 18), (x1 - 4, bot1 - 2), (x0 + 4, bot0 - 2)], "#A8653A", sw=2, op=0.95)
+                        s += quad([(x0 + 4, lerp(ty0, bot0, 0.5)), (x1 - 4, lerp(ty1, bot1, 0.5)), (x1 - 4, lerp(ty1, bot1, 0.75)), (x0 + 4, lerp(ty0, bot0, 0.75))], "#FBFBF7", sw=0)
+                        s += quad([(lerp(x0, x1, 0.3), ty0 + 8), (lerp(x0, x1, 0.7), ty1 + 8), (lerp(x0, x1, 0.7), ty1 + 20), (lerp(x0, x1, 0.3), ty0 + 20)], "#3A3F48", sw=1.5)
+                    else:
+                        s += quad([(x0, ty0 + 4), (x1, ty1 + 2), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
+                        s += quad([(x0 + 3, lerp(ty0, bot0, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.55)), (x0 + 3, lerp(ty0, bot0, 0.55))], "#FFFFFF", sw=0, op=0.75)
                 else:  # boxes / folded cloth
                     s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                     for q in (0.33, 0.66):
@@ -199,6 +218,26 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
         for k, (a_, b_) in enumerate([("Kadak chai", "20"), ("Coffee", "40"), ("Bun maska", "30"), ("Sandwich", "50")]):
             s += (f'<text x="{BX0+120}" y="{BY0+285+k*48}" font-family="{FONT}" font-weight="700" font-size="28" fill="#FFFFFF">{a_}</text>'
                   f'<text x="{BX1-120}" y="{BY0+285+k*48}" font-family="{FONT}" font-weight="700" font-size="28" fill="#E9B44C" text-anchor="end">₹{b_}</text>')
+    if back_items == "clinic":  # eye chart, certificate, body poster, wall clock, wash basin
+        s += (f'<rect x="{BX0+40}" y="{BY0+190}" width="150" height="230" rx="6" fill="#FFFFFF" stroke="{OL}" stroke-width="4"/>')
+        for k, (txt, sz) in enumerate([("E", 54), ("F P", 36), ("T O Z", 26), ("L P E D", 19), ("P E C F D", 15)]):
+            s += f'<text x="{BX0+115}" y="{BY0+250+k*38}" font-family="{FONT}" font-weight="800" font-size="{sz}" fill="#3A2C24" text-anchor="middle">{txt}</text>'
+        s += (f'<rect x="{BX0+220}" y="{BY0+190}" width="150" height="110" rx="4" fill="#E9B44C" stroke="{OL}" stroke-width="4"/>'
+              f'<rect x="{BX0+232}" y="{BY0+202}" width="126" height="86" fill="#FFFBF0"/>'
+              f'<text x="{BX0+295}" y="{BY0+236}" font-family="{FONT}" font-weight="800" font-size="20" fill="#3E7A72" text-anchor="middle">M.B.B.S.</text>'
+              f'<path d="M{BX0+250},{BY0+256} H{BX0+340} M{BX0+250},{BY0+272} H{BX0+330}" stroke="#9AA3A8" stroke-width="3"/>'
+              f'<circle cx="{BX0+340}" cy="{BY0+278}" r="9" fill="#D8423A"/>')
+        s += (f'<rect x="{BX0+400}" y="{BY0+180}" width="150" height="250" rx="6" fill="#E2F0E6" stroke="{OL}" stroke-width="4"/>'
+              f'<circle cx="{BX0+475}" cy="{BY0+225}" r="24" fill="#E7B48C" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX0+440},{BY0+260} Q{BX0+475},{BY0+250} {BX0+510},{BY0+260} L{BX0+500},{BY0+380} L{BX0+450},{BY0+380} Z" fill="#E7B48C" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX0+462},{BY0+290} q13,30 26,0" stroke="#D8423A" stroke-width="4" fill="none"/><ellipse cx="{BX0+475}" cy="{BY0+330}" rx="18" ry="14" fill="#E59AA8" stroke="{OL}" stroke-width="2"/>')
+        s += (f'<circle cx="{BX0+300}" cy="{BY0+370}" r="44" fill="#FFFFFF" stroke="{OL}" stroke-width="5"/>'
+              f'<path d="M{BX0+300},{BY0+370} V{BY0+340} M{BX0+300},{BY0+370} L{BX0+322},{BY0+382}" stroke="{OL}" stroke-width="5" stroke-linecap="round"/>')
+        s += (f'<rect x="{BX0+160}" y="{BY0+470}" width="260" height="34" rx="6" fill="#FBFBF7" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{BX0+180}" y="{BY0+504}" width="220" height="{BY1-BY0-504}" fill="#EDEBE4" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX0+60},{BY1} V{BY0+520} H{BX0+130} V{BY1}" fill="#D8E6EE" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="{BX1-120}" y="{BY0+470}" width="90" height="{BY1-BY0-470}" rx="8" fill="#7FB8B0" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX1-75},{BY0+470} V{BY0+420}" stroke="#8C949B" stroke-width="6"/><rect x="{BX1-100}" y="{BY0+400}" width="50" height="26" rx="4" fill="#FFFFFF" stroke="{OL}" stroke-width="3"/>')
     if back_items == "kitchen":
         # window with curtains, hanging ladles, tiffin stack + calendar
         s += (f'<rect x="{BX0+170}" y="{BY0+190}" width="240" height="190" rx="8" fill="#BFE0E6" stroke="{OL}" stroke-width="5"/>'
@@ -567,4 +606,33 @@ def cafe_fg(top=1300, wood="walnut"):
           f'<ellipse cx="800" cy="{top-64}" rx="100" ry="16" fill="#E8E2D8" stroke="{OL}" stroke-width="3"/>'
           f'<path d="M730,{top-70} Q760,{top-130} 800,{top-130} Q840,{top-130} 870,{top-70} Z" fill="#E59AA8" stroke="{OL}" stroke-width="3"/>'
           f'<path d="M730,{top-90} Q800,{top-104} 870,{top-90}" stroke="#FFFFFF" stroke-width="6" fill="none"/>')
+    return svg(s)
+
+
+def clinic_fg(top=1300, candle=False, pad=True):
+    """Doctor's desk in the foreground: glass-topped white desk, prescription pad, BP machine, pen stand, tablet strips."""
+    s = (f'<rect x="-10" y="{top}" width="1100" height="40" fill="#E9E2D6" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+4}" width="1100" height="10" fill="#BFE0E6" opacity="0.7"/>'
+         f'<rect x="-10" y="{top+40}" width="1100" height="{1920-top}" fill="#C9BFAF" stroke="{OL}" stroke-width="4"/>'
+         f'<rect x="-10" y="{top+40}" width="1100" height="14" fill="#B5AA98"/>')
+    for k in range(4):
+        s += f'<rect x="{30+k*270}" y="{top+90}" width="240" height="{1920-top-130}" rx="10" fill="none" stroke="#B5AA98" stroke-width="5"/>'
+    # BP machine (left)
+    s += (f'<rect x="60" y="{top-90}" width="190" height="92" rx="10" fill="#3A3F48" stroke="{OL}" stroke-width="4"/>'
+          f'<rect x="76" y="{top-78}" width="158" height="58" rx="6" fill="#FBFBF7"/>'
+          f'<path d="M90,{top-34} H220" stroke="#D8423A" stroke-width="5"/><circle cx="270" cy="{top-30}" r="26" fill="#2F3238" stroke="{OL}" stroke-width="3"/>'
+          f'<path d="M250,{top-50} Q300,{top-120} 330,{top-40}" stroke="#2F3238" stroke-width="7" fill="none"/>')
+    # pen stand + tablet strips
+    s += (f'<rect x="840" y="{top-86}" width="70" height="86" rx="8" fill="#7FB8B0" stroke="{OL}" stroke-width="4"/>'
+          f'<path d="M856,{top-86} L846,{top-140} M876,{top-86} L878,{top-150} M896,{top-86} L908,{top-136}" stroke="#3E6FD0" stroke-width="8" stroke-linecap="round"/>'
+          f'<rect x="700" y="{top-28}" width="110" height="26" rx="5" fill="#D8E6EE" stroke="{OL}" stroke-width="3" transform="rotate(-8 755 {top-15})"/>')
+    for k in range(4): s += f'<circle cx="{718+k*24}" cy="{top-16-k*3}" r="7" fill="#E59AA8" stroke="{OL}" stroke-width="1.5"/>'
+    if pad:
+        s += (f'<path d="M420,{top-6} L640,{top-6} L660,{top+30} L400,{top+30} Z" fill="#FFFFFF" stroke="{OL}" stroke-width="3"/>'
+              f'<text x="430" y="{top+22}" font-family="{FONT}" font-weight="800" font-size="24" fill="#2E8B57">Rx</text>'
+              f'<path d="M480,{top+8} H630 M470,{top+20} H640" stroke="#7EA6D8" stroke-width="3"/>')
+    if candle:
+        s += (f'<ellipse cx="560" cy="{top+2}" rx="40" ry="10" fill="#C9CED3" stroke="{OL}" stroke-width="3"/>'
+              f'<rect x="545" y="{top-110}" width="30" height="112" rx="5" fill="#FBF3DE" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M560,{top-110} V{top-122}" stroke="{OL}" stroke-width="3"/>')
     return svg(s)

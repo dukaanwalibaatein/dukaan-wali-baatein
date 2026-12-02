@@ -42,6 +42,19 @@ PEOPLE = {
     "cust1": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#D9774B", trim="#B85A2C", kind="shirt"),
     "cust2": dict(skin="#D49B6B", hair="bun", hcol="#2A1E1A", top="#7FB8B0", trim="#5E9A92", kind="kurti", earrings=True),
     "cust3": dict(skin="#A8683F", hair="side", hcol="#231916", top="#E9B44C", trim="#C99530", kind="shirt"),
+    # ep08 doctor clinic
+    "vidhi": dict(skin="#D29A6A", hair="long", hcol="#2A1E1A", top="#7FB8B0", trim="#4E8F87", kind="kurti", earrings=True, coat=True, stetho=True),
+    "bansi": dict(skin="#C08055", hair="bald", hcol="#CFCAC4", top="#E9DCC4", trim="#B9A27E", kind="kurta", mustache=True, grey=True, glasses=True, shawl="#8E6B8E", body=1.05),
+    "papa": dict(skin="#C68A5E", hair="side", hcol="#BDB6AE", top="#F1ECE2", trim="#C9A979", kind="kurta", mustache=True, grey=True, vest="#5E7A9A"),
+    "mareez1": dict(skin="#CF9462", hair="bun", hcol="#2A1E1A", top="#E59AA8", trim="#C2185B", kind="saree", bindi=True, earrings=True),
+    "mareez2": dict(skin="#B47447", hair="spiky", hcol="#241A17", top="#8DB27C", trim="#5E8A4E", kind="shirt"),
+    # ep09 chai tapri
+    "lata": dict(skin="#C98652", hair="bun", hcol="#2A1E1A", top="#A07AB8", trim="#E9B44C", kind="saree", earrings=True, shawl="#C9775A"),
+    "pihu": dict(skin="#D49A68", hair="pony", hcol="#241A17", top="#F2B48E", trim="#D9774B", kind="kurti"),
+    "jaggi": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#C9B07A", trim="#9E8550", kind="shirt", mustache=True, body=1.1),
+    "driver2": dict(skin="#A8683F", hair="side", hcol="#231916", top="#C9B07A", trim="#9E8550", kind="shirt", beard=True),
+    "driver3": dict(skin="#C98E66", hair="spiky", hcol="#2A1E1A", top="#C9B07A", trim="#9E8550", kind="shirt"),
+    "manager": dict(skin="#C68A5E", hair="side", hcol="#3A2A22", top="#7EA6D8", trim="#5A84B8", kind="shirt", glasses=True, mustache=True, body=1.12),
 }
 
 def _dark(h, k=0.82):
@@ -230,6 +243,10 @@ PROPS = {
     "box": '<rect x="-56" y="-70" width="112" height="76" rx="8" fill="#E59AA8" stroke="#3B2A22" stroke-width="3.5"/><rect x="-8" y="-70" width="16" height="76" fill="#C8323A"/><path d="M-20,-78 Q0,-100 20,-78" stroke="#C8323A" stroke-width="6" fill="none"/>',
     "kurta": '<path d="M-34,-110 L34,-110 L44,-76 L32,-72 L36,40 L-36,40 L-32,-72 L-44,-76 Z" fill="#3E7A72" stroke="#3B2A22" stroke-width="3"/><path d="M-36,28 H36" stroke="#E9B44C" stroke-width="5"/><circle cx="0" cy="-30" r="12" fill="#3F6FD0" stroke="#3B2A22" stroke-width="2"/><path d="M0,-42 q10,-22 4,-30 M0,-42 q-10,-22 -4,-30 M0,-42 v-30" stroke="#2E8B57" stroke-width="3" fill="none"/>',
     "checklist": '<rect x="-48" y="-110" width="96" height="124" rx="6" fill="#FFFBF0" stroke="#3B2A22" stroke-width="3.5"/><rect x="-20" y="-118" width="40" height="16" rx="4" fill="#8C949B" stroke="#3B2A22" stroke-width="2"/><path d="M-34,-80 l6,6 l10,-12 M-34,-50 l6,6 l10,-12 M-34,-20 l6,6 l10,-12" stroke="#2E8B57" stroke-width="4" fill="none"/><path d="M-10,-78 H34 M-10,-48 H34 M-10,-18 H30" stroke="#9AA3A8" stroke-width="4"/>',
+    "candle": '<rect x="-14" y="-70" width="28" height="74" rx="4" fill="#FBF3DE" stroke="#3B2A22" stroke-width="3"/><path d="M0,-70 V-80" stroke="#3B2A22" stroke-width="3"/><path d="M0,-80 Q-10,-96 0,-116 Q10,-96 0,-80 Z" fill="#FFC83D" stroke="#E07B2A" stroke-width="2"/>',
+    "parchi": '<rect x="-40" y="-100" width="80" height="108" rx="4" fill="#FFFFFF" stroke="#3B2A22" stroke-width="3"/><text x="-30" y="-74" font-family="Baloo 2" font-weight="800" font-size="22" fill="#2E8B57">Rx</text><path d="M-28,-52 H28 M-28,-34 H28 M-28,-16 H16" stroke="#7EA6D8" stroke-width="4"/>',
+    "kettle": '<path d="M-40,-60 Q-44,6 0,8 Q44,6 40,-60 Z" fill="#B9C0C6" stroke="#3B2A22" stroke-width="3.5"/><path d="M40,-46 L70,-72" stroke="#3B2A22" stroke-width="9" stroke-linecap="round"/><path d="M40,-46 L70,-72" stroke="#B9C0C6" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="-60" rx="40" ry="10" fill="#9EA6AD" stroke="#3B2A22" stroke-width="3"/><path d="M-26,-66 Q0,-110 26,-66" stroke="#3B2A22" stroke-width="6" fill="none"/>',
+    "glass": '<path d="M-20,-50 L20,-50 L15,8 L-15,8 Z" fill="#F7EAD2" stroke="#3B2A22" stroke-width="3" opacity="0.95"/><path d="M-18,-34 L18,-34 L15,8 L-15,8 Z" fill="#C98E4C"/><path d="M-20,-50 L20,-50 L15,8 L-15,8 Z" fill="none" stroke="#3B2A22" stroke-width="3"/>',
     "money": '<rect x="-52" y="-40" width="104" height="56" rx="6" fill="#8FCB8A" stroke="#3B2A22" stroke-width="3"/><circle cx="0" cy="-12" r="14" fill="#6BAF66" stroke="#3B2A22" stroke-width="2"/>',
 }
 
@@ -263,6 +280,19 @@ def torso(c, body):
         s += f'<path d="M330,640 L470,640 L486,1000 L314,1000 Z" fill="#FBF7EE" stroke="{OL}" stroke-width="{SW}"/><path d="M336,640 L360,500 M464,640 L440,500" stroke="#FBF7EE" stroke-width="10"/>'
     if c.get("strap"):
         s += (f'<path d="M{400-w+40},512 L{400+w-30},820" stroke="#2B2B2E" stroke-width="13" stroke-linecap="round"/>')
+    if c.get("coat"):
+        s += (f'<path d="M{400-w-4},560 Q{400-w+20},505 372,486 L392,640 L372,1000 L{400-w-16},1000 Z" fill="#FBFBF7" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+              f'<path d="M{400+w+4},560 Q{400+w-20},505 428,486 L408,640 L428,1000 L{400+w+16},1000 Z" fill="#FBFBF7" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+              f'<path d="M372,486 L346,560 L392,640 M428,486 L454,560 L408,640" fill="none" stroke="{OL}" stroke-width="2.5"/>'
+              f'<rect x="{400+w-92}" y="700" width="66" height="70" rx="6" fill="#F1F1EA" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M{400+w-78},690 V728" stroke="#3E6FD0" stroke-width="7" stroke-linecap="round"/>')
+    if c.get("stetho"):
+        s += ('<path d="M352,486 Q326,600 372,690 Q400,720 428,690 Q474,600 448,486" stroke="#3A3F48" stroke-width="9" fill="none" stroke-linecap="round"/>'
+              '<path d="M400,712 V770" stroke="#3A3F48" stroke-width="8"/><circle cx="400" cy="786" r="20" fill="#B9C0C6" stroke="#3A3F48" stroke-width="6"/>')
+    if c.get("shawl"):
+        sh = c["shawl"]
+        s += (f'<path d="M{400-w-6},600 Q{400-w},515 372,490 Q400,520 428,490 Q{400+w},515 {400+w+6},600 L{400+w-30},700 Q400,640 {400-w+30},700 Z" fill="{sh}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+              f'<path d="M{400-w+30},690 Q400,632 {400+w-30},690" stroke="#F4E3C8" stroke-width="5" fill="none" stroke-dasharray="10 8"/>')
     if c.get("necklace"):
         s += '<path d="M352,486 Q400,548 448,486" stroke="#E9B44C" stroke-width="7" fill="none"/><circle cx="400" cy="532" r="9" fill="#C8323A" stroke="#E9B44C" stroke-width="3"/>'
     return s
