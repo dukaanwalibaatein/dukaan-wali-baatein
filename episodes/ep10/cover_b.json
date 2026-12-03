@@ -1,0 +1,23 @@
+{
+ "episode": 10,
+ "tag": "GOLGAPPA STALL",
+ "eyebrow": "\"10 ke 6!\" \"10 ke 8!\" \"5 mein 6!\"",
+ "headline": "Sasta becha…\n[₹30,000]\ndoob gaye",
+ "icon": "rupee",
+ "stat": "₹1,500",
+ "stat_caption": "ek booking",
+ "stat_icon": "arrow",
+ "book": "Blue Ocean Strategy",
+ "scene": "gali",
+ "chars": [
+  {
+   "name": "raju",
+   "gesture": "facepalm",
+   "mood": "sad",
+   "x": 540,
+   "waist": 1880,
+   "scale": 1.6
+  }
+ ],
+ "layout": "bottom"
+}

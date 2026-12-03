@@ -1,0 +1,44 @@
+{
+ "episode": 11,
+ "tag": "RESIN ART",
+ "eyebrow": "\"Price DM karo\"… aur log chale jaate",
+ "headline": "Like aaye…\n[order]\nnahi",
+ "icon": "camera",
+ "stat": "₹5,000",
+ "stat_caption": "ek varmala frame",
+ "stat_icon": "arrow",
+ "book": "Show Your Work!",
+ "scene": "riya",
+ "chars": [
+  {
+   "name": "kavya",
+   "gesture": "facepalm",
+   "mood": "sad",
+   "x": 270,
+   "waist": 2050,
+   "scale": 1.25
+  },
+  {
+   "name": "riya",
+   "gesture": "cheer",
+   "mood": "happy",
+   "x": 800,
+   "waist": 2050,
+   "scale": 1.25
+  }
+ ],
+ "layout": "vs",
+ "vs_headline": "Like aaye…\n[order]\nnahi",
+ "vs_labels": [
+  [
+   "KAVYA: 0 order",
+   270,
+   "#D8423A"
+  ],
+  [
+   "RIYA: ₹50,000/mahina",
+   800,
+   "#2E8B57"
+  ]
+ ]
+}

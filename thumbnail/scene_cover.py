@@ -31,6 +31,9 @@ def shadow_panel(img, box, r, fill, blur=18, off=10, alpha=90):
     ImageDraw.Draw(img).rounded_rectangle(box, r, fill=fill)
 
 def make(spec, out):
+    lay = spec.get("layout", "top")
+    if lay == "bottom": return make_bottom(spec, out)
+    if lay == "vs": return make_vs(spec, out)
     ep = int(spec.get("episode", 1)); P = T.palette_for(ep)
     img = scene_bg(spec.get("scene", "plain")).convert("RGBA")
     if spec.get("blur_bg", 3): img = img.filter(ImageFilter.GaussianBlur(spec.get("blur_bg", 3)))
@@ -85,6 +88,85 @@ def make(spec, out):
     kw = fk.getlength(kt) + 44
     shadow_panel(img, (L, 1584, L + kw, 1634), 25, "#FFFFFF", 8, 3, 50)
     d = ImageDraw.Draw(img); d.text((L + 22, 1609), kt, font=fk, fill="#3A2C24", anchor="lm")
+    img.convert("RGB").save(out, quality=92)
+
+def _base(spec):
+    img = scene_bg(spec.get("scene", "plain")).convert("RGBA")
+    img = img.filter(ImageFilter.GaussianBlur(spec.get("blur_bg", 3)))
+    for c in spec.get("chars", []):
+        put(img, c["name"], c.get("gesture", "rest"), c.get("mood", "neutral"), c["x"], c["waist"], c["scale"], c.get("prop", ""), c.get("lprop", ""))
+    return img
+
+def _headline(d, lines, x, ty, size, col, hl_fill, hl_txt, maxw, outline=None):
+    fh = ImageFont_head(size)
+    while max(fh.getlength(re.sub(r"[\[\]]", "", l)) for l in lines) > maxw: size -= 4; fh = ImageFont_head(size)
+    lh = int(size * 1.05)
+    for l in lines:
+        m = re.match(r"^\[(.*)\]$", l.strip())
+        if m:
+            txt = m.group(1); w_ = fh.getlength(txt)
+            d.rounded_rectangle((x - 12, ty + 4, x + w_ + 20, ty + lh), 12, fill=hl_fill)
+            d.text((x + 4, ty + lh * 0.52), txt, font=fh, fill=hl_txt, anchor="lm")
+        else:
+            kw = dict(stroke_width=10, stroke_fill=outline) if outline else {}
+            d.text((x, ty + lh * 0.52), l, font=fh, fill=col, anchor="lm", **kw)
+        ty += lh
+    return ty
+
+def _pills(img, P, spec, y=300, dark=True):
+    L, R = 70, W - 70
+    fb = T.F("Inter-SemiBold.otf", 30); brand = "DukaanWaliBaatein"; bw = fb.getlength(brand) + 86
+    shadow_panel(img, (L, y, L + bw, y + 58), 29, "#16302B", 10, 4, 60)
+    img.alpha_composite(T.icon_img("shop", "#FFF8EC", 40, 16), (int(L + 16), int(y + 9)))
+    d = ImageDraw.Draw(img); d.text((L + 64, y + 29), brand, font=fb, fill="#FFF8EC", anchor="lm")
+    tag = spec.get("tag", "").upper() + "  •  CASE STUDY"; ft = T.F("Inter-SemiBold.otf", 24); tw = ft.getlength(tag) + 48
+    shadow_panel(img, (R - tw, y + 4, R, y + 54), 25, "#FFFFFF", 10, 4, 50)
+    d = ImageDraw.Draw(img); d.text((R - tw / 2, y + 29), tag, font=ft, fill="#3A2C24", anchor="mm")
+
+def make_bottom(spec, out):
+    """Version B: character fills the top, dark Patta headline card across the bottom of the 4:5 zone, stat as a tilted sticker."""
+    P = T.NAMED["patta"]
+    img = _base(spec); _pills(img, P, spec)
+    L, R = 70, W - 70
+    top = 1040; bot = 1630
+    shadow_panel(img, (L, top, R, bot), 34, P["bg"])
+    d = ImageDraw.Draw(img)
+    d.text((L + 44, top + 40), spec.get("eyebrow", ""), font=T.F("Inter-Medium.otf", 32), fill=P["muted"])
+    ty = _headline(d, spec["headline"].split("\n"), L + 44, top + 96, 112, P["text"], P["accent"], "#FFFFFF", R - L - 90)
+    fk = T.F("Inter-SemiBold.otf", 28); d.text((L + 44, bot - 44), "Kitaab: " + spec.get("book", ""), font=fk, fill=P["muted"], anchor="lm")
+    # sticker
+    st = Image.new("RGBA", (420, 190), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.rounded_rectangle((6, 6, 414, 184), 28, fill="#E0803E", outline="#FFF8EC", width=6)
+    sd.text((210, 80), spec["stat"], font=ImageFont_head(84), fill="#FFFFFF", anchor="mm")
+    sd.text((210, 146), spec["stat_caption"], font=T.F("Inter-SemiBold.otf", 30), fill="#FFF8EC", anchor="mm")
+    st = st.rotate(6, expand=True, resample=Image.BICUBIC)
+    img.alpha_composite(st, (R - st.width + 10, 430))
+    img.convert("RGB").save(out, quality=92)
+
+def make_vs(spec, out):
+    """Version C: two-character VS split (left loses, right wins), big outlined headline straight on the scene, no panel."""
+    img = _base(spec)
+    d = ImageDraw.Draw(img)
+    # split tint: left cool/red-ish, right warm/green
+    tint = Image.new("RGBA", (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(tint)
+    td.polygon([(0, 0), (600, 0), (480, H), (0, H)], fill=(200, 60, 50, 40)); td.polygon([(600, 0), (W, 0), (W, H), (480, H)], fill=(40, 140, 90, 40))
+    img.alpha_composite(tint)
+    _pills(img, None, spec)
+    d = ImageDraw.Draw(img)
+    d.line([(600, 380), (480, 1640)], fill="#FFF8EC", width=10)
+    vs = Image.new("RGBA", (170, 170), (0, 0, 0, 0)); vd = ImageDraw.Draw(vs)
+    vd.ellipse((5, 5, 165, 165), fill="#16302B", outline="#FFF8EC", width=8); vd.text((85, 88), "VS", font=ImageFont_head(70), fill="#E0803E", anchor="mm")
+    img.alpha_composite(vs, (455, 930))
+    lines = spec.get("vs_headline", spec["headline"]).split("\n")
+    _headline(d, lines, 70, 400, 124, "#FFF8EC", "#E0803E", "#FFFFFF", W - 160, outline="#16302B")
+    for (lab, x, col) in spec.get("vs_labels", []):
+        f = T.F("Inter-SemiBold.otf", 34); w_ = f.getlength(lab) + 50
+        shadow_panel(img, (x - w_ / 2, 1430, x + w_ / 2, 1500), 35, col, 10, 4, 60)
+        ImageDraw.Draw(img).text((x, 1465), lab, font=f, fill="#FFFFFF", anchor="mm")
+    d = ImageDraw.Draw(img)
+    fk = T.F("Inter-SemiBold.otf", 28); kt = "Kitaab: " + spec.get("book", ""); kw = fk.getlength(kt) + 44
+    shadow_panel(img, (70, 1570, 70 + kw, 1620), 25, "#FFFFFF", 8, 3, 50)
+    ImageDraw.Draw(img).text((92, 1595), kt, font=fk, fill="#3A2C24", anchor="lm")
     img.convert("RGB").save(out, quality=92)
 
 def ImageFont_head(size):

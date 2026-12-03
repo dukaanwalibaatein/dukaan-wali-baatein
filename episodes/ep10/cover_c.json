@@ -1,0 +1,44 @@
+{
+ "episode": 10,
+ "tag": "GOLGAPPA STALL",
+ "eyebrow": "\"10 ke 6!\" \"10 ke 8!\" \"5 mein 6!\"",
+ "headline": "Sasta becha…\n[₹30,000]\ndoob gaye",
+ "icon": "rupee",
+ "stat": "₹1,500",
+ "stat_caption": "ek booking",
+ "stat_icon": "arrow",
+ "book": "Blue Ocean Strategy",
+ "scene": "gali",
+ "chars": [
+  {
+   "name": "bunty",
+   "gesture": "cross",
+   "mood": "angry",
+   "x": 270,
+   "waist": 2050,
+   "scale": 1.25
+  },
+  {
+   "name": "raju",
+   "gesture": "cheer",
+   "mood": "happy",
+   "x": 800,
+   "waist": 2050,
+   "scale": 1.25
+  }
+ ],
+ "layout": "vs",
+ "vs_headline": "Price war…\n[₹30,000]\nka ghaata",
+ "vs_labels": [
+  [
+   "BUNTY: ₹5 = 6",
+   270,
+   "#D8423A"
+  ],
+  [
+   "RAJU: ₹1,500/booking",
+   800,
+   "#2E8B57"
+  ]
+ ]
+}
