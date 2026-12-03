@@ -49,6 +49,11 @@ PEOPLE = {
     "mareez1": dict(skin="#CF9462", hair="bun", hcol="#2A1E1A", top="#E59AA8", trim="#C2185B", kind="saree", bindi=True, earrings=True),
     "mareez2": dict(skin="#B47447", hair="spiky", hcol="#241A17", top="#8DB27C", trim="#5E8A4E", kind="shirt"),
     # ep09 chai tapri
+    "raju": dict(skin="#B47447", hair="short", hcol="#241A17", top="#F1E6D0", trim="#D9774B", kind="kurta", mustache=True, vest="#3E7A72"),
+    "bunty": dict(skin="#C98652", hair="spiky", hcol="#2A1E1A", top="#E07B45", trim="#B85A2C", kind="shirt"),
+    "kavya": dict(skin="#D29A6A", hair="pony", hcol="#2A1E1A", top="#F2B48E", trim="#D9774B", kind="kurti", earrings=True, apron=True),
+    "riya": dict(skin="#C98652", hair="long", hcol="#241A17", top="#7FB8B0", trim="#3E7A72", kind="kurti", earrings=True, bindi=True),
+    "dulhan": dict(skin="#D49B6B", hair="bun", hcol="#2A1E1A", top="#C8323A", trim="#E9B44C", kind="saree", bindi=True, earrings=True, necklace=True),
     "lata": dict(skin="#C98652", hair="bun", hcol="#2A1E1A", top="#A07AB8", trim="#E9B44C", kind="saree", earrings=True, shawl="#C9775A"),
     "pihu": dict(skin="#D49A68", hair="pony", hcol="#241A17", top="#F2B48E", trim="#D9774B", kind="kurti"),
     "jaggi": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#C9B07A", trim="#9E8550", kind="shirt", mustache=True, body=1.1),

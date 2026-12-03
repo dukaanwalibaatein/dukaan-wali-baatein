@@ -160,6 +160,13 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:
                         s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, bot1 - 2), (x0, bot0 - 2)], "#6B4630", sw=2)
                         s += quad([(x0 + 2, lerp(ty0, bot0, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.4)), (x1 - 2, lerp(ty1, bot1, 0.62)), (x0 + 2, lerp(ty0, bot0, 0.62))], col, sw=0)
+                elif stock == "resin":  # resin trays / coasters / clocks with ocean-wave pours
+                    base = rng.choice(["#F4EEE2", "#FBF6EC", "#EAF4F6"])
+                    s += quad([(x0, ty0 + 6), (x1, ty1 + 4), (x1, bot1 - 2), (x0, bot0 - 2)], base, sw=2)
+                    wy0, wy1 = lerp(ty0, bot0, 0.5), lerp(ty1, bot1, 0.45)
+                    wave = rng.choice(["#3E86B8", "#5BA3C9", "#E59AA8", "#7FB8B0", "#8E7CC3"])
+                    s += quad([(x0 + 2, wy0), (x1 - 2, wy1), (x1 - 2, bot1 - 4), (x0 + 2, bot0 - 4)], wave, sw=0)
+                    s += f'<path d="M{x0+2:.1f},{wy0:.1f} L{x1-2:.1f},{wy1:.1f}" stroke="#FFFFFF" stroke-width="3"/>'
                 elif stock == "pharmacy":  # medicine cartons with a cross, syrup bottles, tablet strips
                     kind = (j + r) % 3
                     if kind == 0:
