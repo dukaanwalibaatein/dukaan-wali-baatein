@@ -34,7 +34,10 @@ Slot: **10:45 IST**, ONE video per day (owner, 3 Dec 2026). Each run makes ONE e
    again into qa2/. Only when qa2 is clean (no issues, every contact-sheet frame looked at) create the Metricool draft and
    send the approval request. Mention in the approval message that both QA passes were clean.
 10. **Every shot moves.** No shot may have z0 == z1 and x0 == x1 and y0 == y1 in SHOTS; book cards sway (built in).
-11. **Cover has no episode number** (thumbnail.py no longer prints "EP NN").
+11. **Cover has no episode number.** Since Ep10 the owner-approved cover is the SCENE COVER, version A
+    (`python3 thumbnail/scene_cover.py episodes/epNN/cover.json media/epNN/cover.jpg`): the episode's own set as the
+    background + main character(s) big, Bricolage headline on a Patta/Chandan panel at the top, dark stat box bottom-left,
+    "Kitaab:" pill. cover.json needs "scene" and "chars" (keep heads below the headline panel, ~waist 2000-2250 at scale 1.55).
 
 ## 0. Setup
 ```
@@ -51,7 +54,10 @@ ffmpeg must exist (`which ffmpeg`).
 ## 2. Pick the idea
 First unused item in `IDEAS.md` → "Next up". New business, new character names, new book every time.
 
-## 3. Script (Hinglish, single narrator, ~190–215 spoken words → 90–105 s)
+## 3. Script (Hinglish, single narrator)
+**Since Ep10 (owner plan, 3 Dec): 50–76 s**, ₹ loss line on screen from frame 1, 3 numbered rules as on-screen cards,
+end with "Aap X ho ya Y? Comment mein likho… kal milte hain, ek nayi dukaan ke saath." Facebook type REEL (< 90 s).
+Older notes below (90–105 s) are superseded on length.
 Structure: hook question (0–3 s) → character A's mistake with 2–3 concrete, relatable details → numbers that hurt →
 character B's smarter way (show it step by step, visual moments) → result with numbers → one-line dialogue →
 book lesson: "Yahi baat <Author> ki kitaab <Title> kehti hai…" → END EXACTLY WITH:

@@ -1,7 +1,7 @@
 """Two-pass QA on the RENDERED video (not previews).
 Pass 1: contact sheets of one frame every second (look at every one).
 Pass 2: automatic checks: frozen stretches (no visual change for > 1.5 s), sudden jumps inside a shot,
-duration 90-105 s, size 1080x1920, audio present.
+duration 45-80 s, size 1080x1920, audio present.
 Usage: python3 videoqa.py video.mp4 outdir [cut_times_comma_separated]"""
 import sys, os, subprocess, json
 import numpy as np
@@ -24,7 +24,7 @@ def run(v, out, cuts=()):
     info = probe(v); dur = float(info["format"]["duration"])
     vs = [s for s in info["streams"] if s["codec_type"] == "video"][0]
     report = {"duration": dur, "size": f'{vs["width"]}x{vs["height"]}', "audio": any(s["codec_type"] == "audio" for s in info["streams"]), "issues": []}
-    if not (90 <= dur <= 105.5): report["issues"].append(f"duration {dur:.1f}s outside 90-105")
+    if not (45 <= dur <= 80): report["issues"].append(f"duration {dur:.1f}s outside 45-80")
     if (vs["width"], vs["height"]) != (1080, 1920): report["issues"].append("size is not 1080x1920")
     # pass 1: contact sheets, 1 fps
     thumbs = [Image.fromarray(f) for f in frames(v, 1, (216, 384))]
