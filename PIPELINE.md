@@ -130,3 +130,10 @@ Script line template: "Kyunki… <moral>. Aapki dukaan mein <specific question>?
 **Keyword-for-guide** ("Comment BAKE, main guide bhejti hoon") gets the most comments (dukaandidi: 380 vs ~5), but only
 use it when the owner will actually send the guide in DMs. Otherwise use the keyword + question version.
 **Times (IST):** Instagram + Facebook 11:00; YouTube Shorts 16:00 (Metricool peak every day). Weekends ~half reach.
+
+## 10. Story shape (owner request 5 Dec): ONE hero, emotion, no rivals
+No "X vs Y" / two-competitor stories any more. Tell ONE main character's journey:
+loss line (₹) → a human moment that hurts (a specific person let down: a child, an old customer, a bride) →
+a quiet night / turning point → 3 rules → the SAME person comes back and this time it works (payoff mirrors the loss) →
+number result → book line → moral "X se nahi, Y se" → question + comment keyword. Pinned comment: a personal question
+("Aapka sabse mushkil 'na' kaunsa tha?"), not "aap X ho ya Y".
