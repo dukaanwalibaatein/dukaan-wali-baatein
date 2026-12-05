@@ -26,7 +26,7 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 ## Next up (pick the first unused, mark it Done when published)
 1. (SKIP: owner said no gym, 5 Dec) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 2. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
-3. (RESERVED 5 Dec: owner is recording this one himself as Ep12; skip it) Tailor Iqbal promises "Diwali tak pakka" to everyone and misses deadlines; Meena books only what she can deliver. *Essentialism* (Greg McKeown).
+3. (RESERVED 5 Dec: owner is recording this one himself as Ep12; skip it) Tailor Mohan promises "Diwali tak pakka" to everyone and misses deadlines; Farida books only what she can deliver. *Essentialism* (Greg McKeown).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
 5. Plant nursery: Ramesh bhaiya sells plants; Kavya sells "plant care kit plus WhatsApp help". *Contagious* (Jonah Berger).
 6. Pharmacy: Deepak keeps everything; Farah tracks the top 50 items and never runs out. *The Goal* (Eliyahu Goldratt).
