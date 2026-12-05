@@ -24,7 +24,7 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 11 | Resin art (home studio) | Kavya, Riya, dulhan | Show Your Work! (Austin Kleon) | Show the process, pick a signature product (varmala frames) | Kavya peach/checker/light + Riya mint/terrazzo/white + lilac/peach cards |
 
 ## Next up (pick the first unused, mark it Done when published)
-1. Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
+1. (RESERVED 5 Dec: owner is recording this one himself as Ep12; skip it) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 2. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
 3. Tailor Iqbal promises "Diwali tak pakka" to everyone and misses deadlines; Meena books only what she can deliver. *The Effective Executive* (Peter Drucker).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
