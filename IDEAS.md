@@ -29,7 +29,7 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 3. (RESERVED 5 Dec: owner is recording this one himself as Ep12; skip it) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
 5. Plant nursery: Ramesh bhaiya sells plants; Kavya sells "plant care kit plus WhatsApp help". *Contagious* (Jonah Berger).
-6. Pharmacy: Deepak keeps everything; Farah tracks the top 50 items and never runs out. *The Goal* (Eliyahu Goldratt).
+6. (RESERVED 5 Dec: owner recording as Ep13; skip it) Pharmacy: Deepak stocks everything, ₹80,000 expires, yet Rawat uncle's BP tablet runs out on a rainy night; top-50 list + evening checklist + refill calls. *The Checklist Manifesto* (Atul Gawande).
 7. Street momo stall: one stall does everything; another times the queue and adds a token system. *The Lean Startup* (Eric Ries).
 8. Saree shop: owner talks, customer leaves; daughter asks 3 questions first. *Never Split the Difference* (Chris Voss).
 9. Mobile shop: EMI scam awareness; honest owner explains the total cost. *The Psychology of Money* (Morgan Housel).
