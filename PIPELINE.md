@@ -140,3 +140,5 @@ number result → book line → moral "X se nahi, Y se" → question + comment k
 **Update (owner, 5 Dec):** the fix is NOT always "3 niyam" read out as a numbered list. Use 2, 3 or 4 changes
 (vary it episode to episode) and SHOW them through what the hero does (a night routine, what the customer notices,
 a before/after day, a note on the wall), not "1… 2… 3…" every time. On-screen cards can still number them.
+**Script style (owner, 5 Dec):** amounts and counts as digits (₹80,000, 50 dawaiyan, 3 din), but the fix is introduced as
+"Phir <hero> ne naya tareeka nikala." and each step starts with an ordinal WORD: "Pehla… Doosra… Teesra… (Chautha…)".
