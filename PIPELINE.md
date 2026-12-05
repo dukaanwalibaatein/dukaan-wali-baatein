@@ -137,3 +137,6 @@ loss line (₹) → a human moment that hurts (a specific person let down: a chi
 a quiet night / turning point → 3 rules → the SAME person comes back and this time it works (payoff mirrors the loss) →
 number result → book line → moral "X se nahi, Y se" → question + comment keyword. Pinned comment: a personal question
 ("Aapka sabse mushkil 'na' kaunsa tha?"), not "aap X ho ya Y".
+**Update (owner, 5 Dec):** the fix is NOT always "3 niyam" read out as a numbered list. Use 2, 3 or 4 changes
+(vary it episode to episode) and SHOW them through what the hero does (a night routine, what the customer notices,
+a before/after day, a note on the wall), not "1… 2… 3…" every time. On-screen cards can still number them.
