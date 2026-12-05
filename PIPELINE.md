@@ -112,3 +112,21 @@ Save to `media/epNN/cover.jpg`.
 4. Update `IDEAS.md` (move idea to Done) and commit.
 5. Notify the owner for APPROVAL: title, slot, final video URL, cover URL (raw GitHub), caption, Metricool planner link,
    and the instruction: "Approve: open Metricool → Planner → this draft → Schedule. If not approved, it will not post."
+
+## 9. Ending, caption and comment rules (owner request 5 Dec, from studying talkwithnirali + dukaandidi)
+**Video ending (last ~6 s):** one-line moral in a "X se nahi, Y se" shape (e.g. "Log madad se nahi, naam se darte hain"),
+then ONE direct question about the viewer's own business, and STOP. No "kal milte hain" sign-off after the question
+(it adds dead seconds and kills the replay loop). Put the comment keyword on screen in the last 3 s: `Comment: "NAAM"`.
+Script line template: "Kyunki… <moral>. Aapki dukaan mein <specific question>? Comment mein '<KEYWORD>' likho."
+**Caption structure (all 3 platforms):**
+1. Hook line = the problem as a question + one emoji ("Sasta becha… phir bhi galla khaali? 😶")
+2. 2–3 short lines of story that DO NOT reveal the answer (curiosity gap: "Asli wajah daam nahi thi… reel mein dekho")
+3. `Aaj hi karo 👇` + 3–5 checklist lines with ☐
+4. `📌 Save karo, is hafte tick karna`
+5. Question about THEIR business + `Comment mein "KEYWORD" likho 💬`
+6. `Kisi <specific profession> dost ko bhej do 😊` (name the exact profession, not "dost")
+7. 5 hashtags: #DukaanWaliBaatein #SmallBusinessIndia #<niche> #BusinessTips #BusinessGrowth
+8. Keyword line in square brackets for search: [golgappa business, price war, customer psychology, sales strategy]
+**Keyword-for-guide** ("Comment BAKE, main guide bhejti hoon") gets the most comments (dukaandidi: 380 vs ~5), but only
+use it when the owner will actually send the guide in DMs. Otherwise use the keyword + question version.
+**Times (IST):** Instagram + Facebook 11:00; YouTube Shorts 16:00 (Metricool peak every day). Weekends ~half reach.
