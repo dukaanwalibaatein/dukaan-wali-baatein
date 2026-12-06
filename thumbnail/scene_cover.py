@@ -17,6 +17,9 @@ def scene_bg(name):
     if name == "gali_night": img = W4.gali_bg("night"); img.alpha_composite(W4.lamp_post()); return img
     if name in ("kavya", "riya"): return W4.resin_room(name)
     if name == "party": return W4.party_bg()
+    import world5 as W5
+    if name == "tailor": img = W5.tailor_room("evening", True); img.alpha_composite(W5.sewing_fg(1400, 18, True, True, "evening")); return img
+    if name == "pharmacy": img = W5.pharmacy_room("day", gap=True); img.alpha_composite(W5.pharmacy_counter_fg(1420)); return img
     return W2.plain()
 
 def put(img, name, gesture, mood, cx, waist, scale, prop="", lprop="", back=False):
