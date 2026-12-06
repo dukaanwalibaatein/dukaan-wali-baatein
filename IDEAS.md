@@ -22,14 +22,16 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 09 | Chai tapri at bus depot | Lata, Jaggi, Pihu, depot manager | Grit (Angela Duckworth) | Opens 4:30 AM before everyone; persistence (single cinematic story) | depot exterior/stone (kota) ground/lilac+peach cards |
 | 10 | Golgappa thela | Raju, Bunty | Blue Ocean Strategy (W. Chan Kim, Renée Mauborgne) | Price war vs a new market: golgappa party at home | gali exterior day/evening/night (redoxide ground) + birthday living room + sky/blush cards |
 | 11 | Resin art (home studio) | Kavya, Riya, dulhan | Show Your Work! (Austin Kleon) | Show the process, pick a signature product (varmala frames) | Kavya peach/checker/light + Riya mint/terrazzo/white + lilac/peach cards |
+| 12 | Tailor shop (Diwali) | Mohan, Pari, Pari's maa | Essentialism (Greg McKeown) | Says yes to every order, Pari's only frock not ready; capacity + dates + kind "na" | Mohan Tailors lilac/planks/walnut (day, Diwali evening, night) + lilac/blush cards |
+| 13 | Medical store | Deepak, Rawat uncle, pota | The Checklist Manifesto (Atul Gawande) | ₹80,000 expired, one BP tablet missing on a rain night; top 50 + evening checklist + refill calls | Deepak Medical sky/tiles/teal (day + night), rainy shop front, living room + sky/blush cards |
 
 ## Next up (pick the first unused, mark it Done when published)
 1. (SKIP: owner said no gym, 5 Dec) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 2. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
-3. (RESERVED 5 Dec: owner is recording this one himself as Ep12; skip it) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).
+3. (DONE as Ep12) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
 5. Plant nursery: Ramesh bhaiya sells plants; Kavya sells "plant care kit plus WhatsApp help". *Contagious* (Jonah Berger).
-6. (RESERVED 5 Dec: owner recording as Ep13; skip it) Pharmacy: Deepak stocks everything, ₹80,000 expires, yet Rawat uncle's BP tablet runs out on a rainy night; top-50 list + evening checklist + refill calls. *The Checklist Manifesto* (Atul Gawande).
+6. (DONE as Ep13) Pharmacy: Deepak stocks everything, ₹80,000 expires, yet Rawat uncle's BP tablet runs out on a rainy night; top-50 list + evening checklist + refill calls. *The Checklist Manifesto* (Atul Gawande).
 7. Street momo stall: one stall does everything; another times the queue and adds a token system. *The Lean Startup* (Eric Ries).
 8. Saree shop: owner talks, customer leaves; daughter asks 3 questions first. *Never Split the Difference* (Chris Voss).
 9. Mobile shop: EMI scam awareness; honest owner explains the total cost. *The Psychology of Money* (Morgan Housel).
