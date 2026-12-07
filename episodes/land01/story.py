@@ -71,7 +71,7 @@ def ambient_wide(img, t, night=True, lights=True, fire=True):
 
 def truck_at(img, x, ground_y, col="#E9862E", face=1, lights=False, t=0):
     """Truck at real size: 9 m long at the ground line ground_y (wide-set scale)."""
-    P_ = L.ppm(ground_y); k = 7.0 * P_ / 520.0
+    P_ = L.ppm(ground_y); k = 3.5 * P_ / 520.0
     cabs = {"#E9862E": "#3E86B8", "#2E8B57": "#E9B44C", "#D8423A": "#2E8B57", "#8E7CC3": "#D8423A", "#C9A06A": "#8A9AA8"}
     sp = D3.truck2_sprite(col, cabs.get(col, "#3E86B8"), round(k, 2), flip=(face != 1))
     img.alpha_composite(sp, (int(x), int(ground_y - sp.height)))
@@ -80,13 +80,19 @@ def truck_at(img, x, ground_y, col="#E9862E", face=1, lights=False, t=0):
         Dh.headlight(img, hx, ground_y - sp.height * 0.32, t, face)
     return sp.width
 
-_PARK = [(655, "#E9862E"), (672, "#2E8B57"), (700, "#D8423A"), (718, "#8E7CC3")]
+_PARK = [880, 800, 940, 740]   # ground lines on the open road (front truck first)
+def road_right_x(gy):
+    """x of the road's near (right) edge, line 760,656 -> 560,1080, at ground line gy."""
+    return 760 - (gy - 656) * 200 / 424
+def on_road_x(gy):
+    """Left x so a 3.5-unit truck sits ON the road with its front just inside the right edge."""
+    return road_right_x(gy) + 20 - int(3.5 * L.ppm(gy))
+_PCOL = ["#E9862E", "#2E8B57", "#D8423A", "#8E7CC3"]
 def parked(img, n):
-    """Real-size 9 m trucks parked behind, on the left (right end stays left of the shed)."""
-    for i, (gy, col) in enumerate(_PARK[:n]):
-        w = int(7.0 * L.ppm(gy))
-        x = 820 - w - [0, 260, 120, 420][i]
-        truck_at(img, x, gy, col, 1)
+    """Trucks standing on the road in front of the dhaba; far ones drawn first."""
+    order = sorted(range(n), key=lambda i: _PARK[i])
+    for i in order:
+        gy = _PARK[i]; truck_at(img, on_road_x(gy), gy, _PCOL[i], 1)
 
 def num_card(img, t, t0, big, small, cx, cy, col="#D8423A", w=560):
     def dr(d, c):
@@ -146,9 +152,9 @@ def s_hook_empty(t):
 
 def s_truck_arrives(t):
     img = WIDE("night", 0).copy(); ambient_wide(img, t)
-    # pulls into the parking area LEFT of the shed and stops there (front ends at x 790)
-    gy = 712; w = int(7.0 * L.ppm(gy)); xe = 790 - w
-    p = ease(min(1, (t - 6.9) / 5.5)); x = -w - 60 + p * (xe + w + 60)
+    # drives up the left lane of the road toward the dhaba and stops on the road beside it
+    p = ease(min(1, (t - 6.9) / 5.5)); gy = 960 + p * (880 - 960)
+    xe = on_road_x(880); x = -int(3.5 * L.ppm(gy)) - 40 + p * (xe + int(3.5 * L.ppm(880)) + 40)
     truck_at(img, x, gy, "#E9862E", 1, lights=True, t=t)
     return img
 
@@ -198,7 +204,7 @@ def s_tries(t):
 
 def s_gurnam_arrives(t):
     img = WIDE("night", 0).copy(); ambient_wide(img, t)
-    truck_at(img, -640, 770, "#E9862E", 1, lights=False)
+    truck_at(img, on_road_x(880), 880, "#E9862E", 1, lights=False)
     L.person(img, "rani", X0 + 720, FY + 6, t, "wave" if t > 61.2 else "rest", "happy", 0.2, h=1.58)
     x = min(1040, 560 + (t - 57.6) * 160)
     if x < 1040: L.person(img, "gurnam", x, 980, t, "rest", "happy", 0.6, h=1.78, walk=1)
@@ -215,7 +221,7 @@ def s_ask(t):
 def s_flashback(t):
     if t < 80.8:
         img = WIDE("fog", 0, lights=False).copy()
-        truck_at(img, -520, 770, "#C9A06A", 1)
+        truck_at(img, on_road_x(880), 880, "#C9A06A", 1)
         L.person(img, "gurnam", 660, 1000, t, "facepalm", "tired", 0.6, h=1.78)
         L.person(img, "ranipati", 960, 990, t, "point", "worried", 0.4, h=1.72)
         Dh.fog_drift(img, t, 0.5)
