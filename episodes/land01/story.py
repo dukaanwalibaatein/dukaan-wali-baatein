@@ -71,7 +71,7 @@ def ambient_wide(img, t, night=True, lights=True, fire=True):
 
 def truck_at(img, x, ground_y, col="#E9862E", face=1, lights=False, t=0):
     """Truck at real size: 9 m long at the ground line ground_y (wide-set scale)."""
-    P_ = L.ppm(ground_y); k = 9.0 * P_ / 520.0
+    P_ = L.ppm(ground_y); k = 7.0 * P_ / 520.0
     cabs = {"#E9862E": "#3E86B8", "#2E8B57": "#E9B44C", "#D8423A": "#2E8B57", "#8E7CC3": "#D8423A", "#C9A06A": "#8A9AA8"}
     sp = D3.truck2_sprite(col, cabs.get(col, "#3E86B8"), round(k, 2), flip=(face != 1))
     img.alpha_composite(sp, (int(x), int(ground_y - sp.height)))
@@ -84,7 +84,7 @@ _PARK = [(655, "#E9862E"), (672, "#2E8B57"), (700, "#D8423A"), (718, "#8E7CC3")]
 def parked(img, n):
     """Real-size 9 m trucks parked behind, on the left (right end stays left of the shed)."""
     for i, (gy, col) in enumerate(_PARK[:n]):
-        w = int(9.0 * L.ppm(gy))
+        w = int(7.0 * L.ppm(gy))
         x = 820 - w - [0, 260, 120, 420][i]
         truck_at(img, x, gy, col, 1)
 
@@ -146,8 +146,10 @@ def s_hook_empty(t):
 
 def s_truck_arrives(t):
     img = WIDE("night", 0).copy(); ambient_wide(img, t)
-    p = ease(min(1, (t - 6.9) / 6.0)); x = -1400 + p * 1150
-    truck_at(img, x, 760, "#E9862E", 1, lights=True, t=t)
+    # pulls into the parking area LEFT of the shed and stops there (front ends at x 790)
+    gy = 712; w = int(7.0 * L.ppm(gy)); xe = 790 - w
+    p = ease(min(1, (t - 6.9) / 5.5)); x = -w - 60 + p * (xe + w + 60)
+    truck_at(img, x, gy, "#E9862E", 1, lights=True, t=t)
     return img
 
 def s_old_days(t):
@@ -329,7 +331,7 @@ SHOTS = [(0.0, s_hook_exp, 1.0, 1.08, 960, 1000, 540, 520), (3.6, s_hook_empty, 
          (94.7, s_rani_alone, 1.05, 1.25, 900, 820, 580, 680), (106.4, s_board, 1.0, 1.08, 1300, 1400, 520, 500),
          (116.1, s_phone, 1.02, 1.0, 960, 960, 540, 540), (123.4, s_corner, 1.0, 1.08, 1000, 1100, 560, 560),
          (132.3, s_busy, 1.2, 1.0, 1100, 960, 600, 540), (144.3, s_beti, 1.0, 1.06, 960, 1000, 540, 540),
-         (149.5, s_son, 1.15, 1.3, 760, 1000, 640, 660), (163.5, s_book, 1.0, 1.12, 900, 1060, 540, 520),
+         (149.5, s_son, 1.0, 1.06, 900, 960, 540, 560), (163.5, s_book, 1.0, 1.12, 900, 1060, 540, 520),
          (173.5, s_end, 1.12, 1.0, 1100, 960, 600, 540)]
 CUTS = [s[0] for s in SHOTS]
 PUNCH = [4.4, 39.3, 44.4, 93.4, 137.2, 139.8, 160.6, 176.1]
@@ -339,7 +341,7 @@ def overlays(img, t):
     if 3.6 <= t < 6.9:
         num_card(img, t, 3.7, "₹22,000" if t < 4.6 else "₹1,800", "roz ki kamaai", 420, 300, "#2E8B57" if t < 4.6 else "#D8423A")
     if 6.9 <= t < 14.0:
-        L.card(img, t, 7.0, 560, 140, lambda d, c: d.text((280, 72), "THURSDAY · RAAT 2:00", font=F(50), fill="#3A2C24", anchor="mm"), 1280, 760)
+        L.card(img, t, 7.0, 560, 140, lambda d, c: d.text((280, 72), "THURSDAY · RAAT 2:00", font=F(50), fill="#3A2C24", anchor="mm"), 420, 880)
     if 14.0 <= t < 21.8:
         L.label(img, "PURANA JAIPUR HIGHWAY", t, 14.1, y=90)
     if 21.8 <= t < 29.6:
@@ -363,7 +365,7 @@ def overlays(img, t):
         if t >= 53.3: chip(img, t, 53.35, "NAYE ITEMS", 420, 470, "#E9862E", -3)
         if t >= 54.8: D.stamp(img, t, 54.85, "0 GRAHAK", 700, 2.4, x=420, size=80, col="#FFFFFF", bgc="#D8423A")
     if 57.5 <= t < 63.4:
-        L.card(img, t, 59.0, 560, 140, lambda d, c: d.text((280, 72), "THURSDAY · RAAT 2:00", font=F(50), fill="#3A2C24", anchor="mm"), 1320, 760)
+        L.card(img, t, 59.0, 560, 140, lambda d, c: d.text((280, 72), "THURSDAY · RAAT 2:00", font=F(50), fill="#3A2C24", anchor="mm"), 1560, 920)
         if t >= 61.2: L.label(img, "GURNAM PAAJI · PUNJAB", t, 61.25, y=880, x=1320)
     if 74.8 <= t < 89.1:
         L.label(img, "10 SAAL PEHLE", t, 74.9, y=90)
@@ -393,7 +395,7 @@ def overlays(img, t):
         L.card(img, t, 144.4, 560, 290, dr, 1460, 300, 2, "#FFFBF0")
     if 149.5 <= t < 163.5:
         if t >= 154.1: L.label(img, "GURNAM PAAJI KA BETA · PEHLA SAFAR", t, 154.2, y=90)
-        if t >= 160.6: L.big_text(img, t, 160.65, "\"YEH TERA DOOSRA GHAR HAI.\"", 960, 260, 84, "#FFD54A")
+        if t >= 160.6: L.big_text(img, t, 160.65, "\"YEH TERA DOOSRA GHAR HAI.\"", 1220, 335, 76, "#FFD54A")
     if t >= 173.5:
         L.big_text(img, t, 173.7, "RASTE SE NAHI,", 470, 200, 96, "#FFFFFF")
         if t >= 176.1: L.big_text(img, t, 176.15, "RISHTON SE.", 470, 330, 120, "#FFD54A")

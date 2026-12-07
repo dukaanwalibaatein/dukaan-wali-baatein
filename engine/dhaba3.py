@@ -89,18 +89,30 @@ def truck2(x, y, k=1.0, body="#E9862E", cab="#3E86B8", rng=None):
           f'<rect x="{cx0+12*k}" y="{y-h+20*k}" width="{50*k}" height="{70*k}" rx="{6*k}" fill="#CFE6F0" stroke="{OL}" stroke-width="3"/>'
           f'<rect x="{cx0+12*k}" y="{y-h*0.5}" width="{cx1-cx0-24*k}" height="{8*k}" fill="#FFFFFF" opacity="0.6"/>'
           f'<path d="M{cx1-4*k},{y-h*0.45} L{cx1+8*k},{y-h*0.45} L{cx1+8*k},{by1+16*k} L{cx1-4*k},{by1+16*k} Z" fill="#2E2E33"/>')
-    for i in range(6):
-        yy = by1 - 4 * k
-        s += f'<rect x="{cx1-2*k}" y="{yy-34*k+i*0}" width="{10*k}" height="{8*k}" fill="{["#FFFFFF", "#2E2E33"][i%2]}" transform="translate(0,{i*6*k})"/>'
-    # mud flaps + tassels + wheels
+    # front: bumper (striped), headlight, indicator, mirror, door line, driver silhouette
+    s += (f'<rect x="{cx1-6*k}" y="{by1-6*k}" width="{22*k}" height="{30*k}" rx="{4*k}" fill="#2E2E33" stroke="{OL}" stroke-width="3"/>'
+          + "".join(f'<rect x="{cx1-4*k}" y="{by1-2*k+i*7*k}" width="{18*k}" height="{4*k}" fill="{["#FFD54A", "#2E2E33"][i%2]}"/>' for i in range(3))
+          + f'<circle cx="{cx1-2*k}" cy="{y-h*0.36}" r="{9*k}" fill="#FFF3C4" stroke="{OL}" stroke-width="2.5"/>'
+          f'<rect x="{cx1-8*k}" y="{y-h*0.36+12*k}" width="{10*k}" height="{6*k}" rx="{2*k}" fill="#F29A2E" stroke="{OL}" stroke-width="1.5"/>'
+          f'<path d="M{cx1-6*k},{y-h+26*k} l{14*k},{-6*k} l0,{26*k} l{-10*k},{4*k}" fill="#2E2E33" stroke="{OL}" stroke-width="2"/>'
+          f'<path d="M{cx0+66*k},{y-h*0.6} L{cx0+66*k},{by1-4*k} M{cx1-24*k},{y-h*0.6} L{cx1-24*k},{by1-4*k}" stroke="{OL}" stroke-width="2.5" fill="none"/>'
+          f'<rect x="{cx1-62*k}" y="{y-h*0.52}" width="{18*k}" height="{5*k}" rx="{2*k}" fill="#2E2E33"/>'
+          )
+    # wheels
     for fx in (bx0 + 70 * k, bx0 + 260 * k, cx1 - 70 * k):
         s += (f'<circle cx="{fx}" cy="{y-h*0.08}" r="{42*k}" fill="#2E2E33" stroke="{OL}" stroke-width="4"/>'
               f'<circle cx="{fx}" cy="{y-h*0.08}" r="{18*k}" fill="#C9CED3" stroke="{OL}" stroke-width="2"/>'
               f'<circle cx="{fx}" cy="{y-h*0.08}" r="{7*k}" fill="#7A7F86"/>')
-    for fx in (bx0 + 130 * k, bx0 + 320 * k):
-        s += f'<rect x="{fx}" y="{by1+18*k}" width="{26*k}" height="{40*k}" fill="#2E2E33"/>'
+    # wheel arches over the wheels
+    for fx in (bx0 + 70 * k, bx0 + 260 * k, cx1 - 70 * k):
+        s += f'<path d="M{fx-48*k},{by1+2*k} Q{fx},{by1-30*k} {fx+48*k},{by1+2*k}" fill="none" stroke="{OL}" stroke-width="3"/>'
+    # mud flaps right behind each rear wheel, ending just above the road, with tassels
+    for fx in (bx0 + 70 * k, bx0 + 260 * k):
+        fx0 = fx - 62 * k
+        s += f'<path d="M{fx0},{by1+16*k} h{18*k} v{40*k} h{-18*k} Z" fill="#C8323A" stroke="{OL}" stroke-width="2"/>'
+        s += f'<path d="M{fx0+3*k},{by1+26*k} h{12*k}" stroke="#FFD54A" stroke-width="{3*k}"/>'
         for j in range(3):
-            s += f'<path d="M{fx+4*k+j*9*k},{by1+58*k} l0,{14*k}" stroke="{["#D8423A", "#FFD54A", "#3E86B8"][j]}" stroke-width="{4*k}"/>'
+            s += f'<path d="M{fx0+3*k+j*6*k},{by1+56*k} l0,{8*k}" stroke="{["#FFD54A", "#3E86B8", "#2E8B57"][j]}" stroke-width="{3*k}"/>'
     return s
 
 _T2 = {}
