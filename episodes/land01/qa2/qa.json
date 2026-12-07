@@ -1,0 +1,9 @@
+{
+ "duration": 184.4,
+ "size": "1920x1080",
+ "audio": true,
+ "issues": [
+  "duration 184.4s outside 45-80",
+  "size is not 1080x1920"
+ ]
+}

@@ -60,6 +60,11 @@ PEOPLE = {
     "deepak": dict(skin="#C68A5E", hair="short", hcol="#241A17", top="#F7F7F2", trim="#2E8B57", kind="shirt", glasses=False, apron=False, vest="#2E8B57"),
     "rawat": dict(skin="#B9784A", hair="bald", hcol="#E8E4DE", top="#D9C7A6", trim="#A88A5E", kind="sweater", glasses=True, mustache=True, grey=True),
     "pota": dict(skin="#B9784A", hair="spiky", hcol="#241A17", top="#E07B45", trim="#B85A2C", kind="shirt"),
+    "rani": dict(skin="#C08055", hair="bun", hcol="#2A1E1A", top="#5E7FA8", trim="#3E5E86", kind="saree", earrings=True, body=1.02),
+    "ranipati": dict(skin="#B47447", hair="short", hcol="#241A17", top="#F1E6D0", trim="#B98556", kind="kurta", mustache=True, vest="#7A4A2E"),
+    "gurnam": dict(skin="#C68A5E", hair="turban", turban="#E9862E", hcol="#3A302C", top="#6F8FB0", trim="#4E6E90", kind="kurta", beard=True, body=1.12),
+    "gurnamputt": dict(skin="#C98652", hair="turban", turban="#2E6FB5", hcol="#2A1E1A", top="#E9E2D6", trim="#B9A27E", kind="shirt", beard=False),
+    "ranibeti": dict(skin="#C98652", hair="pony", hcol="#241A17", top="#E59AA8", trim="#B5477A", kind="kurti", earrings=True),
     "lata": dict(skin="#C98652", hair="bun", hcol="#2A1E1A", top="#A07AB8", trim="#E9B44C", kind="saree", earrings=True, shawl="#C9775A"),
     "pihu": dict(skin="#D49A68", hair="pony", hcol="#241A17", top="#F2B48E", trim="#D9774B", kind="kurti"),
     "jaggi": dict(skin="#B9784A", hair="short", hcol="#241A17", top="#C9B07A", trim="#9E8550", kind="shirt", mustache=True, body=1.1),
@@ -176,6 +181,12 @@ def hair_front(style, col):
                 f'<path d="M320,214 l10,-10 M352,204 l10,-12 M388,200 l8,-12 M424,202 l8,-12 M460,208 l8,-10" stroke="{dk}" stroke-width="3.5" stroke-linecap="round"/>'
                 f'<path d="M350,192 Q400,182 450,192" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>'
                 f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
+    if style == "turban":
+        # pagri: peaked dome over the forehead with diagonal wraps
+        return (f'<path d="M262,300 Q250,190 330,150 Q400,118 470,150 Q550,190 538,300 Q520,262 470,250 Q430,244 400,262 Q370,244 330,250 Q280,262 262,300 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M400,262 L392,140" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<path d="M282,256 Q330,196 400,182 M296,226 Q350,170 420,160 M518,256 Q470,200 404,190" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<path d="M330,168 Q370,150 410,148" stroke="{hl}" stroke-width="8" fill="none" opacity="0.45" stroke-linecap="round"/>')
     if style == "bald":
         return (f'<path d="M272,350 Q262,270 290,240 L306,252 Q290,290 292,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
                 f'<path d="M528,350 Q538,270 510,240 L494,252 Q510,290 508,356 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
@@ -191,6 +202,8 @@ def hair_back(style, col):
                                 f'<path d="M330,330 Q320,460 316,580 M400,320 Q404,460 400,585 M470,330 Q480,460 484,580" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
     base += (f'<path d="M300,250 Q400,196 500,250" stroke="{_dark(col, 1.6) if False else "#FFFFFF"}" stroke-width="6" fill="none" opacity="0.18" stroke-linecap="round"/>'
              f'<path d="M330,330 Q360,400 350,430 M400,300 Q410,390 400,438 M470,330 Q440,400 450,430" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
+    if style == "turban": base = (f'<ellipse cx="400" cy="290" rx="138" ry="146" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                                  f'<path d="M280,250 Q400,180 520,250 M276,300 Q400,226 524,300 M290,350 Q400,290 510,350" stroke="{_dark(col, 0.78)}" stroke-width="5" fill="none"/>')
     if style == "bald": base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="SKIN" stroke="{OL}" stroke-width="{SW}"/><path d="M270,320 Q300,420 400,430 Q500,420 530,320 Q500,380 400,388 Q300,380 270,320 Z" fill="{col}"/>'
     return base
 
@@ -310,7 +323,7 @@ def torso(c, body):
 
 def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
     skin = c["skin"]
-    s = hair_behind(c["hair"], c["hcol"])
+    s = hair_behind(c["hair"], c.get("turban", c["hcol"]) if c["hair"] == "turban" else c["hcol"])
     s += (f'<path d="M372,420 L372,486 Q400,500 428,486 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
          f'<path d="M373,456 Q400,476 427,456 L427,470 Q400,488 373,470 Z" fill="{_dark(skin, 0.86)}"/>')
     # ears + earrings
@@ -322,7 +335,7 @@ def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
     s += f'<path d="M272,300 Q268,180 400,176 Q532,180 528,300 Q534,402 470,438 Q400,470 330,438 Q266,402 272,300 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
     if c.get("beard"):
         s += f'<path d="M282,340 Q292,446 400,470 Q508,446 518,340 Q500,410 452,404 Q426,392 400,400 Q374,392 348,404 Q300,410 282,340 Z" fill="{c["hcol"]}" stroke="{OL}" stroke-width="2.5"/>'
-    s += hair_front(c["hair"], c["hcol"])
+    s += hair_front(c["hair"], c.get("turban", c["hcol"]) if c["hair"] == "turban" else c["hcol"])
     s += ('<ellipse cx="320" cy="364" rx="24" ry="12" fill="#E98A7A" opacity="0.4"/>'
           '<ellipse cx="480" cy="364" rx="24" ry="12" fill="#E98A7A" opacity="0.4"/>')
     s += eyes(lid, look, eye_mood, blink, c.get("glasses", False)).replace("SKIN", skin)
@@ -344,7 +357,7 @@ def person_svg(name, la=(8, 10), ra=(8, 10), lprop="", rprop="", lid=0.15, look=
         s += f'<path d="M372,420 L372,500 L428,500 L428,420 Z" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
         s += f'<path d="M352,492 Q400,520 448,492" stroke="{_dark(c["top"], 0.8)}" stroke-width="10" fill="none" stroke-linecap="round"/>'
         s += f'<ellipse cx="268" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/><ellipse cx="532" cy="322" rx="20" ry="30" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>'
-        s += hair_back(c["hair"], c["hcol"]).replace("SKIN", skin)
+        s += hair_back(c["hair"], c.get("turban", c["hcol"]) if c["hair"] == "turban" else c["hcol"]).replace("SKIN", skin)
         return f'<g transform="translate(0,{breathe:.1f})">{s}</g>'
     ls = c["kind"] != "saree"
     arm_l, _ = arm(-1, la, skin, c["top"], c["trim"], lprop, body, ls)
