@@ -113,7 +113,7 @@ Save to `media/epNN/cover.jpg`.
 5. Notify the owner for APPROVAL: title, slot, final video URL, cover URL (raw GitHub), caption, Metricool planner link,
    and the instruction: "Approve: open Metricool → Planner → this draft → Schedule. If not approved, it will not post."
 
-## 9. Ending, caption and comment rules (owner request 5 Dec, from studying talkwithnirali + dukaandidi)
+## 9. Ending, caption and comment rules (pinned comment: see section 11, A/B question) (owner request 5 Dec, from studying talkwithnirali + dukaandidi)
 **Video ending (last ~6 s):** one-line moral in a "X se nahi, Y se" shape (e.g. "Log madad se nahi, naam se darte hain"),
 then ONE direct question about the viewer's own business, and STOP. No "kal milte hain" sign-off after the question
 (it adds dead seconds and kills the replay loop). Put the comment keyword on screen in the last 3 s: `Comment: "NAAM"`.
@@ -143,3 +143,23 @@ a before/after day, a note on the wall), not "1… 2… 3…" every time. On-scr
 **Script style (owner, 5 Dec):** amounts and counts as digits (₹80,000, 50 dawaiyan, 3 din), the fix gets a DIFFERENT intro line every
 episode (never reuse "Phir X ne naya tareeka nikala" back to back; e.g. "Agli subah Mohan ne apni parchi-book badal di.",
 "Us din se Deepak ki dukaan ke 3 usool ban gaye.", "Pari ki woh khaamoshi Mohan ko 3 baatein sikha gayi."), and each step starts with an ordinal WORD: "Pehla… Doosra… Teesra… (Chautha…)".
+
+## 11. Characters and animation quality (owner request 8 Dec: "don't repeat the same character twice, don't make a character look like any previous video, resolve all character design and animation issues")
+**Characters: every person on screen is a brand-new design, every episode — heroes, customers, friends, crowd extras.**
+- Never reuse a `char2.PEOPLE` entry from an earlier episode, not even in the background. Add new entries named `eNN_<name>` (e.g. `e15_harish`, `e15_aarav`), and never reuse a first name from the Done table in IDEAS.md.
+- New designs must not look like anyone before. Change several of: hair style, hair colour, outfit kind, top colour family, skin tone, body size, accessories (beard / mustache / glasses / bindi / earrings / apron / vest / shawl / coat / turban). Age, job and region should show in the design: an old man is grey and maybe glasses + shawl, a hill vendor a sweater + muffler, a mechanic a stained shirt, a school kid smaller with a uniform.
+- If char2 has no free combination left, ADD a new variant to char2 (a new hair style such as curly/braid/cap, a new outfit kind such as jacket/hoodie/uniform/dupatta) instead of repeating an old look.
+- Mandatory gate before any preview render: `python3 engine/charcheck.py episodes/epNN/story2.py NN` must print OK. It fails on any reused key and on any look-alike (similarity score ≥ 3.0). Then make the character sheet and look at it next to the last 3 episodes' charsheet.jpg.
+
+**Animation issues to fix and check for in every preview still (from Ep14 review):**
+1. Props must match the story (Ep14 showed a plate of samosas for noodles). If the right prop does not exist in char2, draw it in the scene instead of using a wrong one, or use no prop.
+2. Nothing passes through a body or covers a face: umbrella poles, cart parts, signs, bubbles, cards, hearts, stat boxes. Speech/thought bubbles sit ABOVE heads and replace each other instead of stacking down over faces.
+3. At most 5 people in a frame, no two faces overlapping; crowds are 2 rows with a clear gap, back row smaller.
+4. Every visible person changes gesture or expression at least every 3 s (react to what is said: shock on the loss line, smile on the payoff, look at whoever is talking); only the speaker's mouth moves.
+5. Use the right body for the shot: walk people in and out with `D.walker` when someone arrives or leaves; sitting people actually sit; close-ups crop at the chest, not mid-face.
+6. Characters stand on the ground of the set (feet/waist line consistent with the floor perspective) and are sized for the distance: near people bigger, far people smaller, never floating.
+7. Different shots of the same place keep the same props in the same positions (continuity).
+8. QA: check one still per shot AND the qa1/qa2 contact sheets specifically for items 1–7; fix and re-render the affected segment before publishing.
+
+**Pinned (first) comment:** an easy either/or question the viewer can answer with one letter, tied to the story, e.g.
+"Aap kahan khaoge? 🍜\n🅰️ ₹180 wala cafe, fairy lights ke saath\n🅱️ ₹40 wali Sunset seat, apne naam ki plate ke saath\nComment mein A ya B likho 👇". Do not repeat the caption's keyword ask in the pinned comment.
