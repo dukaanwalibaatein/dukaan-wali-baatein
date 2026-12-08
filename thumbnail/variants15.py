@@ -31,6 +31,7 @@ def rays(img, cx, cy, col, n=18, a=40):
     img.alpha_composite(lay)
 
 def sticker(name, gesture, mood, scale, look=None, stroke=16):
+    C._STATE.clear()   # no pose carried over from the previous cover
     a = C.act(name, 0.6, gesture, mood, False, 0.0)
     if look is not None: a["look"] = look
     ch = C.render(name, scale, **a)
@@ -131,6 +132,40 @@ def v5(out):  # HAPPY ENDING CURIOSITY
     txt(d, (540, 330), "15 SAAL BAAD", 112, "#FFFFFF"); band(d, 540, 480, "PEHLI CHHUTTI", 108, "#2E8B57", "#FFFFFF")
     footer(img); img.convert("RGB").save(out, quality=93)
 
+def merged(out):
+    """Owner picked V3 + V4 (9 Dec): yellow 365 block on top, diagonal into blue rays, Aarav's tearful crowned face big,
+    Harish face-palm smaller, 'Papa, aaoge na?' bubble."""
+    img = grad("#FFD54A", "#F2A93B")
+    # blue rays region below a diagonal
+    blue = grad("#3E86B8", "#173B63", radial=True); rays(blue, 760, 1300, (255, 255, 255), 16, 20)
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon([(0, 1180), (W, 860), (W, H), (0, H)], fill=255)
+    img.paste(blue, (0, 0), m)
+    d = ImageDraw.Draw(img)
+    d.line([(0, 1180), (W, 860)], fill="#FFFFFF", width=14); d.line([(0, 1196), (W, 876)], fill="#111111", width=5)
+    # V3 text block
+    d.text((540, 400), "365", font=B(340), fill="#111111", anchor="mm")
+    d.text((540, 610), "DIN DUKAAN", font=B(92), fill="#111111", anchor="mm")
+    band(d, 540, 730, "0 DIN BETA", 92, "#E25D5D", "#FFFFFF")
+    # Aarav big (V4), crown + tear
+    s = 1.75; waist = 2530
+    place(img, sticker("e15_aarav", "rest", "sad", s, look=-7), 720, waist, s)
+    d = ImageDraw.Draw(img)
+    tx, ty = 720 - 400 * s + 342 * s, waist - 1000 * s + 300 * s
+    d.polygon([(tx, ty), (tx - 18, ty + 42), (tx + 18, ty + 42)], fill="#BFE6FF"); d.ellipse((tx - 18, ty + 26, tx + 18, ty + 62), fill="#BFE6FF", outline="#3E86B8", width=3)
+    crown(d, 720, waist - 910 * s + 30, 1.6)
+    # Harish smaller, left foreground (V3 face-palm)
+    place(img, sticker("e15_harish", "facepalm", "sad", 1.0), 230, 2080, 1.0)
+    d = ImageDraw.Draw(img)
+    # speech bubble from Aarav
+    bx, by, bw, bh = 50, 920, 500, 130
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), 40, fill="#FFFFFF", outline="#111111", width=7)
+    d.polygon([(bx + bw - 60, by + bh - 4), (bx + bw + 40, by + bh + 50), (bx + bw - 120, by + bh - 4)], fill="#FFFFFF", outline="#111111")
+    d.line([(bx + bw - 116, by + bh - 4), (bx + bw - 64, by + bh - 4)], fill="#FFFFFF", width=10)
+    d.text((bx + bw / 2, by + bh / 2), "Papa, aaoge na?", font=B(54), fill="#111111", anchor="mm")
+    footer(img, 1640)
+    img.convert("RGB").save(out, quality=93)
+
 if __name__ == "__main__":
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
+    if len(sys.argv) > 2 and sys.argv[2] == "merged": merged(os.path.join(od, "cover_merged.jpg")); sys.exit()
     for i, f in enumerate((v1, v2, v3, v4, v5), 1): f(os.path.join(od, f"cover_v{i}.jpg"))
