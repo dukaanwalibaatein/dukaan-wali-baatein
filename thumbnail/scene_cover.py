@@ -20,6 +20,9 @@ def scene_bg(name):
     import world5 as W5
     if name == "tailor": img = W5.tailor_room("evening", True); img.alpha_composite(W5.sewing_fg(1400, 18, True, True, "evening")); return img
     if name == "pharmacy": img = W5.pharmacy_room("day", gap=True); img.alpha_composite(W5.pharmacy_counter_fg(1420)); return img
+    if name == "hill":
+        import world6 as W6
+        img = W6.hill_view("evening", seats=True); img.alpha_composite(W6.rehdi_fg(700, 1500, 1.1, "evening")); return img
     return W2.plain()
 
 def put(img, name, gesture, mood, cx, waist, scale, prop="", lprop="", back=False):

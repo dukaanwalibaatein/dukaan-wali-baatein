@@ -24,8 +24,10 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 11 | Resin art (home studio) | Kavya, Riya, dulhan | Show Your Work! (Austin Kleon) | Show the process, pick a signature product (varmala frames) | Kavya peach/checker/light + Riya mint/terrazzo/white + lilac/peach cards |
 | 12 | Tailor shop (Diwali) | Mohan, Pari, Pari's maa | Essentialism (Greg McKeown) | Says yes to every order, Pari's only frock not ready; capacity + dates + kind "na" | Mohan Tailors lilac/planks/walnut (day, Diwali evening, night) + lilac/blush cards |
 | 13 | Medical store | Deepak, Rawat uncle, pota | The Checklist Manifesto (Atul Gawande) | ₹80,000 expired, one BP tablet missing on a rain night; top 50 + evening checklist + refill calls | Deepak Medical sky/tiles/teal (day + night), rainy shop front, living room + sky/blush cards |
+| 14 | Noodles rehdi, Mussoorie viewpoint | Kishan, Tanya + college friends | Contagious (Jonah Berger) | ₹3,000 to ₹900 after a ₹180 cafe opens; Tanya's birthday seen through the glass; Sunset wali seat + chalk name on plate + birthday butter; ₹4,200 Sundays | Mussoorie viewpoint day/evening/night (cobbles, stone parapet) + Hilltop cafe front |
 
 ## Next up (pick the first unused, mark it Done when published)
+0. (OWNER IDEA, 8 Dec) Hardware shop: Harish bhai never takes a day off, misses son Aarav's school function, BP 170; work copy + Sonu runs counter 1 hr/day + "Har Tuesday" board; Aarav's sports day front row; ₹18,000 Tuesday without him. *Clockwork* (Mike Michalowicz). Keyword CHHUTTI.
 1. (SKIP: owner said no gym, 5 Dec) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
 2. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
 3. (DONE as Ep12) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).

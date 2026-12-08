@@ -71,6 +71,12 @@ PEOPLE = {
     "driver2": dict(skin="#A8683F", hair="side", hcol="#231916", top="#C9B07A", trim="#9E8550", kind="shirt", beard=True),
     "driver3": dict(skin="#C98E66", hair="spiky", hcol="#2A1E1A", top="#C9B07A", trim="#9E8550", kind="shirt"),
     "manager": dict(skin="#C68A5E", hair="side", hcol="#3A2A22", top="#7EA6D8", trim="#5A84B8", kind="shirt", glasses=True, mustache=True, body=1.12),
+    # Ep14 noodles rehdi, Mussoorie
+    "kishan": dict(skin="#B9784A", hair="side", hcol="#231916", top="#C8323A", trim="#8E1F28", kind="sweater", apron=True, mustache=True),
+    "tanya": dict(skin="#D49A68", hair="long", hcol="#2A1E1A", top="#E9B44C", trim="#B9862C", kind="shirt", earrings=True),
+    "dost1": dict(skin="#C98652", hair="spiky", hcol="#241A17", top="#5B7FD8", trim="#3F5FB0", kind="sweater"),
+    "dost2": dict(skin="#D29A6A", hair="pony", hcol="#241A17", top="#E59AA8", trim="#C2185B", kind="kurti", earrings=True, glasses=True),
+    "dost3": dict(skin="#B47447", hair="short", hcol="#231916", top="#8DB27C", trim="#5E8A4E", kind="shirt", beard=True),
 }
 
 def _dark(h, k=0.82):
