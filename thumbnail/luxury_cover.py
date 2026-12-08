@@ -1,5 +1,5 @@
 """Luxury scene cover (owner request 9 Dec): dark cinematic set + gold spotlight, characters with gold rim light,
-Playfair serif headline (gold second line), black-glass stat card with gold border, gold-outline Kitaab pill, vignette + grain.
+Bricolage headline (gold second line), black-glass stat card with gold border, gold-outline Kitaab pill, vignette + grain.
 usage: python3 thumbnail/luxury_cover.py episodes/epNN/cover.json media/epNN/cover_lux.jpg
 cover.json may add "lux_headline": ["line 1", "gold line 2", ...]; otherwise the headline is used without [ ]."""
 import os, sys, json, re, random
@@ -12,7 +12,9 @@ from scene_cover import scene_bg
 W, H = 1080, 1920
 GOLD, GOLD2, CREAM, INK = "#E8C77A", "#B98E3E", "#F6EEDC", "#0B1220"
 FD = os.path.join(HERE, "fonts") + "/"
-def serif(n, w="900"): return ImageFont.truetype(FD + f"playfair-{w}.ttf", n)
+def serif(n, w="900"):
+    """Headline font: Bricolage (channel font; owner did not like the Playfair serif, 9 Dec)."""
+    return ImageFont.truetype(FD + "bricolage-grotesque-800.ttf", n)
 def sans(n, w="700"): return ImageFont.truetype(FD + f"dm-sans-{w}.ttf", n)
 
 def radial(size, cx, cy, r, col, a0):
