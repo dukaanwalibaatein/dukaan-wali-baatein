@@ -1,5 +1,33 @@
-{"episode": 15, "tag": "HARDWARE SHOP", "eyebrow": "15 saal, 365 din, ek bhi chhutti nahi…",
- "headline": "Dukaan chali,\n[beta]\nchhoot gaya", "stat": "₹18,000", "stat_caption": "bikri, bina malik ke",
- "book": "Clockwork", "scene": "hardware",
- "chars": [{"name": "e15_aarav", "gesture": "rest", "mood": "sad", "x": 300, "waist": 1900, "scale": 0.95},
-           {"name": "e15_harish", "gesture": "facepalm", "mood": "sad", "x": 760, "waist": 2150, "scale": 1.4}]}
+{
+ "episode": 15,
+ "tag": "HARDWARE SHOP",
+ "eyebrow": "15 saal, 365 din, ek bhi chhutti nahi…",
+ "headline": "Dukaan chali,\n[beta]\nchhoot gaya",
+ "stat": "₹18,000",
+ "stat_caption": "bikri, bina malik ke",
+ "book": "Clockwork",
+ "scene": "hardware",
+ "chars": [
+  {
+   "name": "e15_aarav",
+   "gesture": "rest",
+   "mood": "sad",
+   "x": 300,
+   "waist": 1960,
+   "scale": 0.95
+  },
+  {
+   "name": "e15_harish",
+   "gesture": "facepalm",
+   "mood": "sad",
+   "x": 740,
+   "waist": 2180,
+   "scale": 1.42
+  }
+ ],
+ "lux_headline": [
+  "Dukaan chali,",
+  "beta chhoot",
+  "gaya."
+ ]
+}
