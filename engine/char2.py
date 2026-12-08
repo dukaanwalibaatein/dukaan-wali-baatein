@@ -72,7 +72,7 @@ PEOPLE = {
     "driver3": dict(skin="#C98E66", hair="spiky", hcol="#2A1E1A", top="#C9B07A", trim="#9E8550", kind="shirt"),
     "manager": dict(skin="#C68A5E", hair="side", hcol="#3A2A22", top="#7EA6D8", trim="#5A84B8", kind="shirt", glasses=True, mustache=True, body=1.12),
     # Ep15 hardware shop (all new looks, charcheck gate)
-    "e15_harish": dict(skin="#D8A27A", hair="bald", hcol="#3A302C", top="#C9B48A", trim="#8C7A54", kind="shirt", beard=True, glasses=True, vest="#3E4A5E", body=1.2),
+    "e15_harish": dict(skin="#C68A5E", hair="puff", hcol="#1E1614", top="#2E3F66", trim="#9FB8D8", kind="checkshirt", glasses=True, body=1.1),
     "e15_aarav": dict(skin="#C9905E", hair="curly", hcol="#1E1512", top="#BFD9F2", trim="#C8323A", kind="uniform"),
     "e15_sonu": dict(skin="#8E5A36", hair="cap", hcol="#E0803E", top="#2E8B57", trim="#FFD54A", kind="tshirt"),
     "e15_doctor": dict(skin="#D8A27A", hair="curly", hcol="#4A3A34", top="#7E4A6E", trim="#C9A0C0", kind="kurti", coat=True, stetho=True, glasses=True),
@@ -170,7 +170,7 @@ def hair_behind(style, col):
     if style == "curly":
         return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>' for x, y, r in
                        ((290, 300, 52), (510, 300, 52), (300, 220, 60), (500, 220, 60), (360, 170, 64), (440, 170, 64), (400, 150, 60)))
-    if style in ("short", "side", "spiky", "greyside", "cap"):
+    if style in ("short", "side", "spiky", "greyside", "cap", "puff"):
         return f'<path d="M266,320 Q252,176 400,162 Q548,176 534,320 Q520,250 400,240 Q280,250 266,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
     return ""
 
@@ -210,6 +210,13 @@ def hair_front(style, col):
                       ((292, 262, 34), (330, 218, 38), (376, 198, 38), (424, 198, 38), (470, 218, 38), (508, 262, 34)))
         out += "".join(f'<path d="M{x-14},{y} q14,-14 28,0" stroke="{dk}" stroke-width="3.5" fill="none"/>' for x, y in ((330, 222), (376, 202), (424, 202), (470, 222)))
         return out + f'<path d="M360,190 Q390,178 420,184" stroke="{hl}" stroke-width="6" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    if style == "puff":
+        # thick hair combed up and back into a big rounded puff (no parting)
+        dk, hl = _dark(col, 0.75), _hl(col)
+        return (f'<path d="M272,320 Q258,200 320,160 Q360,120 420,124 Q500,128 528,190 Q542,236 528,320 Q512,256 470,240 Q430,226 400,232 Q360,226 330,240 Q288,256 272,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M318,200 Q380,150 470,170 M330,226 Q400,186 500,210" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<path d="M350,160 Q400,140 450,150" stroke="{hl}" stroke-width="8" fill="none" opacity="0.45" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
     if style == "greyside":
         # neat side part with grey temples (40s shop owner)
         g = "#BDB6AE"
@@ -328,6 +335,14 @@ def torso(c, body):
     elif kind == "shirt":
         s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
               f'<path d="M400,530 V1000" stroke="{trim}" stroke-width="4"/>')
+        for y in (580, 660, 740): s += f'<circle cx="412" cy="{y}" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "checkshirt":  # checked shirt: grid of thin lines + collar + buttons
+        for k in range(-5, 6):
+            s += f'<path d="M{400+k*30},505 V1000" stroke="{trim}" stroke-width="5" opacity="0.55"/>'
+        for y in range(540, 1000, 34):
+            s += f'<path d="M{400-w-10},{y} H{400+w+10}" stroke="{trim}" stroke-width="5" opacity="0.55"/>'
+        s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{top}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M400,530 V1000" stroke="{OL}" stroke-width="2.5"/>')
         for y in (580, 660, 740): s += f'<circle cx="412" cy="{y}" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
     elif kind == "tshirt":
         s += (f'<path d="M356,482 Q400,520 444,482" fill="none" stroke="{trim}" stroke-width="12"/>'
