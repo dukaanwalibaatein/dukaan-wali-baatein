@@ -181,6 +181,24 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:
                         s += quad([(x0, ty0 + 4), (x1, ty1 + 2), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                         s += quad([(x0 + 3, lerp(ty0, bot0, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.55)), (x0 + 3, lerp(ty0, bot0, 0.55))], "#FFFFFF", sw=0, op=0.75)
+                elif stock == "hardware":  # paint cans, pipe bundles, taps on cards, toolboxes
+                    kind = (j + r) % 4
+                    if kind == 0:  # paint can with drip
+                        s += quad([(x0 + 2, ty0 + 10), (x1 - 2, ty1 + 8), (x1 - 2, bot1 - 2), (x0 + 2, bot0 - 2)], "#C9CED3", sw=2)
+                        s += quad([(x0 + 2, lerp(ty0, bot0, 0.35)), (x1 - 2, lerp(ty1, bot1, 0.35)), (x1 - 2, lerp(ty1, bot1, 0.75)), (x0 + 2, lerp(ty0, bot0, 0.75))], col, sw=0)
+                        s += f'<path d="M{lerp(x0, x1, 0.3):.1f},{ty0+10:.1f} q2,10 0,16" stroke="{col}" stroke-width="3"/>'
+                    elif kind == 1:  # pipe bundle (circles = pipe ends)
+                        cy0 = lerp(lerp(ty0, bot0, 0.55), lerp(ty1, bot1, 0.55), 0.5); rr = max(2.5, (x1 - x0) * 0.14)
+                        for a_ in range(3):
+                            for b_ in range(2):
+                                s += f'<circle cx="{lerp(x0, x1, 0.25 + a_ * 0.25):.1f}" cy="{cy0 + (b_ - 0.5) * rr * 2.1:.1f}" r="{rr:.1f}" fill="{["#F4F1EA", "#8C949B", "#3E86B8"][(a_ + r) % 3]}" stroke="{OL}" stroke-width="1.5"/>'
+                    elif kind == 2:  # tap on a card
+                        s += quad([(x0 + 2, ty0 + 4), (x1 - 2, ty1 + 2), (x1 - 2, bot1 - 2), (x0 + 2, bot0 - 2)], "#FFF8EC", sw=2)
+                        cxm = lerp(x0, x1, 0.5); cym = lerp(lerp(ty0, bot0, 0.5), lerp(ty1, bot1, 0.5), 0.5); rr = max(3, (x1 - x0) * 0.18)
+                        s += f'<path d="M{cxm-rr:.1f},{cym:.1f} h{rr*2:.1f} v{rr*0.8:.1f} M{cxm:.1f},{cym:.1f} v-{rr:.1f} h-{rr*0.6:.1f}" stroke="#8C949B" stroke-width="{max(2, rr*0.5):.1f}" fill="none"/>'
+                    else:  # toolbox
+                        s += quad([(x0, ty0 + 14), (x1, ty1 + 12), (x1, bot1 - 2), (x0, bot0 - 2)], "#C8323A" if r % 2 else "#2E6FB5", sw=2)
+                        s += quad([(lerp(x0, x1, 0.3), ty0 + 6), (lerp(x0, x1, 0.7), ty1 + 6), (lerp(x0, x1, 0.7), ty1 + 14), (lerp(x0, x1, 0.3), ty0 + 14)], "#3E3A44", sw=1.5)
                 else:  # boxes / folded cloth
                     s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                     for q in (0.33, 0.66):
@@ -208,6 +226,24 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                   f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" fill="{col}"/>'
                   f'<circle cx="{x+w*0.4}" cy="{y+h*0.45}" r="{h*0.13}" fill="#C98E66"/><circle cx="{x+w*0.6}" cy="{y+h*0.45}" r="{h*0.13}" fill="#B9825E"/>'
                   f'<path d="M{x+w*0.25},{y+h-10} q{w*0.15},-{h*0.35} {w*0.3},0 Z" fill="#B5477A"/><path d="M{x+w*0.47},{y+h-10} q{w*0.14},-{h*0.35} {w*0.28},0 Z" fill="#E9B44C"/>')
+    if back_items == "pegboard":  # hardware: pegboard with hanging tools
+        s += f'<rect x="{BX0+40}" y="{BY0+180}" width="{BX1-BX0-80}" height="300" fill="#D9B98E" stroke="{OL}" stroke-width="3"/>'
+        for gx in range(BX0 + 60, BX1 - 40, 30):
+            for gy in range(BY0 + 200, BY0 + 470, 30):
+                s += f'<circle cx="{gx}" cy="{gy}" r="3" fill="#A8825C"/>'
+        tools = [("hammer", BX0 + 90), ("spanner", BX0 + 170), ("saw", BX0 + 260), ("pliers", BX0 + 360), ("screwdriver", BX0 + 430), ("spanner", BX0 + 490)]
+        for nm, tx in tools:
+            ty = BY0 + 220
+            if nm == "hammer":
+                s += f'<rect x="{tx-5}" y="{ty+20}" width="10" height="110" fill="#A8744B" stroke="{OL}" stroke-width="2"/><rect x="{tx-28}" y="{ty}" width="56" height="26" rx="4" fill="#5A5A62" stroke="{OL}" stroke-width="2"/>'
+            elif nm == "spanner":
+                s += f'<rect x="{tx-6}" y="{ty+10}" width="12" height="120" rx="5" fill="#B9C0C6" stroke="{OL}" stroke-width="2"/><circle cx="{tx}" cy="{ty+10}" r="16" fill="#B9C0C6" stroke="{OL}" stroke-width="2"/><rect x="{tx-6}" y="{ty-8}" width="12" height="14" fill="#D9B98E"/>'
+            elif nm == "saw":
+                s += f'<path d="M{tx-20},{ty} L{tx+30},{ty} L{tx+30},{ty+130} L{tx-20},{ty+110} Z" fill="#C9CED3" stroke="{OL}" stroke-width="2"/><rect x="{tx-30}" y="{ty-10}" width="40" height="34" rx="8" fill="#C8323A" stroke="{OL}" stroke-width="2"/>'
+            elif nm == "pliers":
+                s += f'<path d="M{tx-8},{ty} L{tx-14},{ty+130} M{tx+8},{ty} L{tx+14},{ty+130}" stroke="#E9B44C" stroke-width="12" stroke-linecap="round"/><circle cx="{tx}" cy="{ty+10}" r="10" fill="#8C949B" stroke="{OL}" stroke-width="2"/>'
+            else:
+                s += f'<rect x="{tx-10}" y="{ty}" width="20" height="56" rx="6" fill="#2E8B57" stroke="{OL}" stroke-width="2"/><rect x="{tx-3}" y="{ty+56}" width="6" height="80" fill="#B9C0C6" stroke="{OL}" stroke-width="1.5"/>'
     if back_items == "rail":  # rail of hanging kurtas
         s += f'<path d="M{BX0+40},{BY0+200} H{BX1-40}" stroke="#8C949B" stroke-width="8" stroke-linecap="round"/>'
         for k in range(7):

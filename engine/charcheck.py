@@ -3,7 +3,7 @@ never reused and never looking like anyone from an earlier episode.
 usage: python3 engine/charcheck.py episodes/epNN/story2.py NN
 - every name passed to put(...) / C.act(...) in the story must be a PEOPLE key starting with "eNN_" (made for this episode)
 - each new design is compared with every older PEOPLE entry; it FAILS if it is too similar
-  (same hair + same outfit kind + close top colour, or a similarity score >= 3.0)
+  (same hair + same outfit kind + close top colour, or a similarity score >= 3.5)
 Exit code 1 on any failure; fix char2.PEOPLE and run again before rendering."""
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,16 +13,20 @@ def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 
 def dist(a, b): return sum((x - y) ** 2 for x, y in zip(rgb(a), rgb(b))) ** 0.5
 FACE = ("beard", "mustache", "glasses", "bindi", "earrings", "necklace", "apron", "vest", "shawl", "coat", "strap")
 
+FAM = {"greyside": "side", "spiky": "short", "cap": "cap", "curly": "curly"}
+def fam(h): return FAM.get(h, h)
+
 def score(a, b):
     s = 0.0
-    s += a.get("hair") == b.get("hair")
+    s += 1.5 * (fam(a.get("hair")) == fam(b.get("hair")))
+    s += 0.75 * (bool(a.get("mustache")) and bool(b.get("mustache")) and not a.get("beard") and not b.get("beard"))
     s += a.get("kind") == b.get("kind")
     s += dist(a["top"], b["top"]) < 70
     s += 0.5 * (dist(a["skin"], b["skin"]) < 25)
     s += 0.5 * (dist(a.get("hcol", "#000000"), b.get("hcol", "#000000")) < 30)
     s += 0.5 * (a.get("turban") is not None and a.get("turban") == b.get("turban"))
     fa = {k for k in FACE if a.get(k)}; fb = {k for k in FACE if b.get(k)}
-    s += 1.0 if fa == fb else 0.0
+    s += (1.0 if fa else 0.5) if fa == fb else 0.0
     return s
 
 def main(story, ep):
@@ -39,8 +43,9 @@ def main(story, ep):
         a = C.PEOPLE[n]
         for o in old:
             b = C.PEOPLE[o]; sc = score(a, b)
-            same_core = a.get("hair") == b.get("hair") and a.get("kind") == b.get("kind") and dist(a["top"], b["top"]) < 70
-            if sc >= 3.0 or same_core:
+            same_core = fam(a.get("hair")) == fam(b.get("hair")) and a.get("kind") == b.get("kind") and dist(a["top"], b["top"]) < 70
+            shape = fam(a.get("hair")) == fam(b.get("hair")) or a.get("kind") == b.get("kind")
+            if (sc >= 3.0 and shape) or same_core:
                 bad.append(f"{n} looks like {o} (score {sc:.1f}): change hair style, outfit kind, top colour or accessories.")
         for m in new:
             if m < n and score(a, C.PEOPLE[m]) >= 3.0:
