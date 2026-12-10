@@ -26,11 +26,13 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 | 13 | Medical store | Deepak, Rawat uncle, pota | The Checklist Manifesto (Atul Gawande) | ₹80,000 expired, one BP tablet missing on a rain night; top 50 + evening checklist + refill calls | Deepak Medical sky/tiles/teal (day + night), rainy shop front, living room + sky/blush cards |
 | 14 | Noodles rehdi, Mussoorie viewpoint | Kishan, Tanya + college friends | Contagious (Jonah Berger) | ₹3,000 to ₹900 after a ₹180 cafe opens; Tanya's birthday seen through the glass; Sunset wali seat + chalk name on plate + birthday butter; ₹4,200 Sundays | Mussoorie viewpoint day/evening/night (cobbles, stone parapet) + Hilltop cafe front |
 | 15 | Hardware shop, Pune | e15_harish (Harish: puff hair, glasses, navy checkshirt), e15_aarav, e15_sonu, e15_doctor, e15_cust1, e15_cust2, e15_kid2 (new looks: puff/curly/cap hair, checkshirt/uniform/tshirt/jacket) | Clockwork (Mike Michalowicz) | 15 years no day off, misses son's annual day, BP 180; work copy + Sonu runs the counter + "Har Tuesday" board; sports day front row; ₹18,000 Tuesday without him | Harish Hardware sage/stone/red + pegboard; shop front; school hall; sports ground; home night |
+| 16 | AC repair, Nagpur | e16_vinod (Vinod: flat hair, orange polo with strap), e16_bhatia, e16_neigh1, e16_neigh2 | summer flat (split AC, 47° thermometer), Shanti Nagar society gate, workshop at night | Building a StoryBrand | DIKHAO |
+| 17 | Bakery, Bhopal | e17_rekha (Rekha: wavy hair, white chef coat), e17_chintu, e17_maa, e17_cust1, e17_cust2 | rose bakery, signature cake counter, tasting tray, bakery front | The ONE Thing | EK |
 
 ## Next up (pick the first unused, mark it Done when published)
 0. (DONE as Ep15) Hardware shop: Harish bhai never takes a day off, misses son Aarav's school function, BP 170; work copy + Sonu runs counter 1 hr/day + "Har Tuesday" board; Aarav's sports day front row; ₹18,000 Tuesday without him. *Clockwork* (Mike Michalowicz). Keyword CHHUTTI.
 1. (SKIP: owner said no gym, 5 Dec) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
-2. AC repair: technician Vinod shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
+2. (DONE as Ep16) AC repair: technician Vinod shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
 3. (DONE as Ep12) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
 5. Plant nursery: Ramesh bhaiya sells plants; Kavya sells "plant care kit plus WhatsApp help". *Contagious* (Jonah Berger).
@@ -38,7 +40,7 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 7. Street momo stall: one stall does everything; another times the queue and adds a token system. *The Lean Startup* (Eric Ries).
 8. Saree shop: owner talks, customer leaves; daughter asks 3 questions first. *Never Split the Difference* (Chris Voss).
 9. Mobile shop: EMI scam awareness; honest owner explains the total cost. *The Psychology of Money* (Morgan Housel).
-10. Bakery: 25 cake flavours vs "one signature cake of the week". *The ONE Thing* (Gary Keller).
+10. (DONE as Ep17) Bakery: 25 cake flavours vs "one signature cake of the week". *The ONE Thing* (Gary Keller).
 11. Auto driver turned fleet owner: saves 10% of daily earnings. *The Richest Man in Babylon* (George Clason).
 12. Pet shop: sells food once vs subscription delivery. *The Automatic Customer* (John Warrillow).
 13. Yoga classes: free class to paid community. *Tribes* (Seth Godin).
