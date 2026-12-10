@@ -181,6 +181,26 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:
                         s += quad([(x0, ty0 + 4), (x1, ty1 + 2), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                         s += quad([(x0 + 3, lerp(ty0, bot0, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.35)), (x1 - 3, lerp(ty1, bot1, 0.55)), (x0 + 3, lerp(ty0, bot0, 0.55))], "#FFFFFF", sw=0, op=0.75)
+                elif stock == "bakery":  # bread loaves, bun trays, cookie jars, cake boxes
+                    kind = (j + r) % 4
+                    cxm = lerp(x0, x1, 0.5); bot = lerp(bot0, bot1, 0.5); wd = (x1 - x0)
+                    hh = abs(bot - lerp(ty0, ty1, 0.5))
+                    if kind == 0:  # loaf (sized by shelf height so it survives the steep side perspective)
+                        lh = hh * 0.45
+                        s += f'<path d="M{x0+1:.1f},{bot0-2:.1f} L{x1-1:.1f},{bot1-2:.1f} L{x1-1:.1f},{bot1-lh*0.7:.1f} Q{cxm:.1f},{bot-lh*1.25:.1f} {x0+1:.1f},{bot0-lh*0.7:.1f} Z" fill="#D9A05B" stroke="{OL}" stroke-width="1.8"/>'
+                        s += f'<path d="M{lerp(x0,x1,0.35):.1f},{bot-lh*0.7:.1f} l{wd*0.12:.1f},{-lh*0.25:.1f} M{lerp(x0,x1,0.6):.1f},{bot-lh*0.75:.1f} l{wd*0.12:.1f},{-lh*0.25:.1f}" stroke="#A8692E" stroke-width="2"/>'
+                    elif kind == 1:  # stacked buns
+                        r_ = max(4.0, min(wd * 0.42, hh * 0.18))
+                        for b_ in range(2):
+                            s += f'<ellipse cx="{cxm:.1f}" cy="{bot - r_ - b_ * r_ * 1.5:.1f}" rx="{max(3.0, wd*0.42):.1f}" ry="{r_:.1f}" fill="#E8B866" stroke="{OL}" stroke-width="1.5"/>'
+                    elif kind == 2:  # cookie jar
+                        s += quad([(x0 + 3, ty0 + 12), (x1 - 3, ty1 + 10), (x1 - 3, bot1 - 2), (x0 + 3, bot0 - 2)], "#EAF4F6", sw=2)
+                        for b_ in range(3):
+                            s += f'<circle cx="{lerp(x0, x1, 0.3 + b_ * 0.2):.1f}" cy="{lerp(lerp(ty0,bot0,0.6), lerp(ty1,bot1,0.6), 0.5) + (b_%2)*6:.1f}" r="{wd*0.12:.1f}" fill="#B9773B" stroke="{OL}" stroke-width="1"/>'
+                        s += quad([(x0 + 1, ty0 + 6), (x1 - 1, ty1 + 4), (x1 - 1, ty1 + 14), (x0 + 1, ty0 + 16)], "#E59AA8", sw=1.5)
+                    else:  # pink cake box with ribbon
+                        s += quad([(x0, ty0 + 14), (x1, ty1 + 12), (x1, bot1 - 2), (x0, bot0 - 2)], "#F7D6DE", sw=2)
+                        s += f'<path d="M{cxm:.1f},{lerp(ty0,ty1,0.5)+13:.1f} V{bot-2:.1f}" stroke="#C2185B" stroke-width="3"/>'
                 elif stock == "hardware":  # paint cans, pipe bundles, taps on cards, toolboxes
                     kind = (j + r) % 4
                     if kind == 0:  # paint can with drip

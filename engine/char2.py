@@ -71,6 +71,16 @@ PEOPLE = {
     "driver2": dict(skin="#A8683F", hair="side", hcol="#231916", top="#C9B07A", trim="#9E8550", kind="shirt", beard=True),
     "driver3": dict(skin="#C98E66", hair="spiky", hcol="#2A1E1A", top="#C9B07A", trim="#9E8550", kind="shirt"),
     "manager": dict(skin="#C68A5E", hair="side", hcol="#3A2A22", top="#7EA6D8", trim="#5A84B8", kind="shirt", glasses=True, mustache=True, body=1.12),
+    # Ep16 AC repair, Nagpur + Ep17 bakery, Bhopal (owner rules: all new looks; no Muslim names/looks)
+    "e16_vinod": dict(skin="#9C6440", hair="flat", hcol="#2A1E1A", top="#F28C28", trim="#3E3A44", kind="polo", strap=True, body=1.05),
+    "e16_bhatia": dict(skin="#E3B48E", hair="bob", hcol="#C9C2BA", top="#8E7CC3", trim="#5E4E9A", kind="saree", glasses=True, bindi=True, earrings=True),
+    "e16_neigh1": dict(skin="#C68A5E", hair="braid", hcol="#3A2418", top="#E25D5D", trim="#FFD54A", kind="jacket"),
+    "e16_neigh2": dict(skin="#B47447", hair="receding", hcol="#8A8078", top="#3E7A5E", trim="#CFE6D2", kind="checkshirt", mustache=True, glasses=True, body=1.1),
+    "e17_rekha": dict(skin="#D49A68", hair="wavy", hcol="#3A2418", top="#FBF7EF", trim="#E9A23B", kind="chef", bindi=True),
+    "e17_chintu": dict(skin="#C98652", hair="mushroom", hcol="#1E1614", top="#F2C14E", trim="#2E6FB5", kind="tshirt", glasses=True),
+    "e17_maa": dict(skin="#B9784A", hair="long", hcol="#241A17", top="#2E8B57", trim="#F2C14E", kind="saree", bindi=True),
+    "e17_cust1": dict(skin="#E0AE86", hair="spiky", hcol="#4A3A34", top="#3E4A5E", trim="#9FB8D8", kind="checkshirt", body=1.1),
+    "e17_cust2": dict(skin="#A86B42", hair="cap", hcol="#C8323A", top="#F4F1EA", trim="#3E86B8", kind="polo"),
     # Ep15 hardware shop (all new looks, charcheck gate)
     "e15_harish": dict(skin="#C68A5E", hair="puff", hcol="#1E1614", top="#2E3F66", trim="#9FB8D8", kind="checkshirt", glasses=True, body=1.1),
     "e15_aarav": dict(skin="#C9905E", hair="curly", hcol="#1E1512", top="#BFD9F2", trim="#C8323A", kind="uniform"),
@@ -170,14 +180,25 @@ def hair_behind(style, col):
     if style == "curly":
         return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>' for x, y, r in
                        ((290, 300, 52), (510, 300, 52), (300, 220, 60), (500, 220, 60), (360, 170, 64), (440, 170, 64), (400, 150, 60)))
-    if style in ("short", "side", "spiky", "greyside", "cap", "puff"):
+    if style == "braid":   # side braid falling over the right shoulder
+        out = f'<path d="M262,330 Q246,170 400,152 Q554,170 538,330 Q540,380 520,400 L280,400 Q260,380 262,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+        for k in range(6):
+            y = 380 + k * 46; x = 520 + 10 * math.sin(k)
+            out += f'<ellipse cx="{x:.0f}" cy="{y}" rx="{30-k*2}" ry="28" fill="{col}" stroke="{OL}" stroke-width="{SW}"/><path d="M{x-18:.0f},{y-6} Q{x:.0f},{y+10} {x+18:.0f},{y-6}" stroke="{dk}" stroke-width="3" fill="none"/>'
+        return out + f'<rect x="504" y="652" width="32" height="18" rx="6" fill="#E25D5D" stroke="{OL}" stroke-width="2.5"/>'
+    if style == "wavy":    # shoulder-length waves
+        return (f'<path d="M256,330 Q238,166 400,150 Q562,166 544,330 Q566,380 548,420 Q574,460 548,500 Q520,520 500,500 L300,500 Q280,520 252,500 Q226,460 252,420 Q234,380 256,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M266,400 Q248,430 268,460 M534,400 Q552,430 532,460" stroke="{dk}" stroke-width="4" fill="none"/>')
+    if style == "bob":     # chin-length bob
+        return (f'<path d="M256,330 Q240,166 400,150 Q560,166 544,330 Q548,420 530,452 Q500,470 486,440 L314,440 Q300,470 270,452 Q252,420 256,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
+    if style in ("short", "side", "spiky", "greyside", "cap", "puff", "flat", "mushroom", "receding"):
         return f'<path d="M266,320 Q252,176 400,162 Q548,176 534,320 Q520,250 400,240 Q280,250 266,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
     return ""
 
 def hair_front(style, col):
     """Fringe / hairline drawn OVER the head: parts, strands and a soft highlight so hair never reads as a flat cap."""
     dk, hl = _dark(col, 0.78), _hl(col)
-    if style in ("bun", "pony", "long"):
+    if style in ("bun", "pony", "long", "braid", "wavy", "bob"):
         # centre parting with two soft lobes sweeping to the temples
         return (f'<path d="M398,180 Q318,176 284,236 Q266,280 276,336 Q290,272 318,246 Q352,214 398,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
                 f'<path d="M402,180 Q482,176 516,236 Q534,280 524,336 Q510,272 482,246 Q448,214 402,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
@@ -210,6 +231,16 @@ def hair_front(style, col):
                       ((292, 262, 34), (330, 218, 38), (376, 198, 38), (424, 198, 38), (470, 218, 38), (508, 262, 34)))
         out += "".join(f'<path d="M{x-14},{y} q14,-14 28,0" stroke="{dk}" stroke-width="3.5" fill="none"/>' for x, y in ((330, 222), (376, 202), (424, 202), (470, 222)))
         return out + f'<path d="M360,190 Q390,178 420,184" stroke="{hl}" stroke-width="6" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    if style == "flat":    # flat-top crew cut, squared silhouette
+        return (f'<path d="M276,312 L276,210 Q280,172 330,168 L470,168 Q520,172 524,210 L524,312 Q508,250 470,236 L330,236 Q292,250 276,312 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                + "".join(f'<path d="M{x},176 V226" stroke="{dk}" stroke-width="3"/>' for x in range(312, 500, 26)))
+    if style == "mushroom":  # kid bowl cut with straight fringe
+        return (f'<path d="M262,330 Q250,170 400,154 Q550,170 538,330 L520,330 Q512,276 492,262 L308,262 Q288,276 280,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                + "".join(f'<path d="M{x},212 L{x+6},262" stroke="{dk}" stroke-width="3"/>' for x in range(316, 490, 30))
+                + f'<path d="M340,188 Q400,170 460,186" stroke="{hl}" stroke-width="8" fill="none" opacity="0.45" stroke-linecap="round"/>')
+    if style == "receding":  # high forehead, hair at the sides and back only
+        return (f'<path d="M270,320 Q262,250 290,214 Q300,230 304,262 Q296,290 292,322 Z M530,320 Q538,250 510,214 Q500,230 496,262 Q504,290 508,322 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M350,196 Q400,186 450,196" stroke="{col}" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.7"/>')
     if style == "puff":
         # thick hair combed up and back into a big rounded puff (no parting)
         dk, hl = _dark(col, 0.75), _hl(col)
@@ -336,6 +367,18 @@ def torso(c, body):
         s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
               f'<path d="M400,530 V1000" stroke="{trim}" stroke-width="4"/>')
         for y in (580, 660, 740): s += f'<circle cx="412" cy="{y}" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "chef":  # baker's double-breasted white coat with coloured neckband
+        s += (f'<path d="M352,478 Q400,500 448,478 L448,500 Q400,520 352,500 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M430,520 L380,1000" stroke="{OL}" stroke-width="2.5"/>')
+        for y in (580, 660, 740, 820):
+            s += f'<circle cx="{372+(y-580)*0.06:.0f}" cy="{y}" r="7" fill="{trim}" stroke="{OL}" stroke-width="2"/><circle cx="{448-(y-580)*0.04:.0f}" cy="{y}" r="7" fill="{trim}" stroke="{OL}" stroke-width="2"/>'
+        s += f'<rect x="{400-w+40}" y="640" width="60" height="10" rx="4" fill="{trim}"/>'
+    elif kind == "polo":  # work polo: soft collar, 2-button placket, chest patch
+        s += (f'<path d="M350,480 L400,512 L450,480 L440,504 L400,530 L360,504 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M400,530 V610" stroke="{OL}" stroke-width="2.5"/>'
+              f'<circle cx="410" cy="552" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/><circle cx="410" cy="586" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
+              f'<rect x="{400+w-130}" y="600" width="70" height="44" rx="8" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M{400+w-118},622 h46" stroke="#FFFFFF" stroke-width="5"/>')
     elif kind == "checkshirt":  # checked shirt: grid of thin lines + collar + buttons
         for k in range(-5, 6):
             s += f'<path d="M{400+k*30},505 V1000" stroke="{trim}" stroke-width="5" opacity="0.55"/>'
