@@ -30,7 +30,7 @@ Draw inspiration from @ChaipterStories and @dukaandidi, but never copy a story: 
 ## Next up (pick the first unused, mark it Done when published)
 0. (DONE as Ep15) Hardware shop: Harish bhai never takes a day off, misses son Aarav's school function, BP 170; work copy + Sonu runs counter 1 hr/day + "Har Tuesday" board; Aarav's sports day front row; ₹18,000 Tuesday without him. *Clockwork* (Mike Michalowicz). Keyword CHHUTTI.
 1. (SKIP: owner said no gym, 5 Dec) Gym owner Vikram: January rush, February empty; buddy system and 21-day challenge. *Hooked* (Nir Eyal).
-2. AC repair: technician Salim shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
+2. AC repair: technician Vinod shows a before/after video to every customer and gets referrals. *Building a StoryBrand* (Donald Miller).
 3. (DONE as Ep12) Tailor Mohan says yes to every Diwali order; little Pari's only new frock of the year is not ready; next year he takes only what he can deliver, and Pari's frock is ready a day early. *Essentialism* (Greg McKeown).
 4. Freelance video editor Arjun takes "500 mein ho jayega" jobs; Tanvi sells a monthly retainer. *Million Dollar Weekend* (Noah Kagan).
 5. Plant nursery: Ramesh bhaiya sells plants; Kavya sells "plant care kit plus WhatsApp help". *Contagious* (Jonah Berger).

@@ -151,6 +151,8 @@ episode (never reuse "Phir X ne naya tareeka nikala" back to back; e.g. "Agli su
 - If char2 has no free combination left, ADD a new variant to char2 (a new hair style such as curly/braid/cap, a new outfit kind such as jacket/hoodie/uniform/dupatta) instead of repeating an old look.
 - Mandatory gate before any preview render: `python3 engine/charcheck.py episodes/epNN/story2.py NN` must print OK. It fails on any reused key and on any look-alike (similarity score ≥ 3.0; hair families count 1.5, a plain mustache on both 0.75). Then make the character sheet and look at it next to the last 3 episodes' charsheet.jpg.
 
+- Owner instruction (10 Dec): do not use Muslim names or Muslim-identifying looks (e.g. skullcap, hijab, burqa) for any character, hero or extra.
+
 **Animation issues to fix and check for in every preview still (from Ep14 review):**
 1. Props must match the story (Ep14 showed a plate of samosas for noodles). If the right prop does not exist in char2, draw it in the scene instead of using a wrong one, or use no prop.
 2. Nothing passes through a body or covers a face: umbrella poles, cart parts, signs, bubbles, cards, hearts, stat boxes. Speech/thought bubbles sit ABOVE heads and replace each other instead of stacking down over faces.
