@@ -86,6 +86,12 @@ PEOPLE = {
     "e18_shobha": dict(skin="#C78B5E", hair="lowbun", hcol="#8F8780", top="#D8452E", trim="#F2B632", kind="dupatta", bindi=True, nosering=True, body=1.12),
     "e18_cust1": dict(skin="#E2B08A", hair="topknot", hcol="#5A2E22", top="#F4E04D", trim="#2E7D6B", kind="kurti", earrings=True, glasses=True),
     "e18_cust2": dict(skin="#9A6142", hair="flatcap", hcol="#D9D4CC", top="#7A2E3A", trim="#D9B48A", kind="sweater", mustache=True, grey=True, body=1.08),
+    "e19_rakesh": dict(skin="#B9825A", hair="slick", hcol="#1B1512", top="#7A1F2B", trim="#E9B44C", kind="shirt", mustache=True, vest="#2B2B30", body=1.08),
+    "e19_nikhil": dict(skin="#D29D74", hair="undercut", hcol="#3A2A20", top="#BFD7EA", trim="#7A2E3A", kind="tie"),
+    "e19_joshi": dict(skin="#C8916A", hair="receding", hcol="#E8E4DE", top="#7B5A3A", trim="#F4EBD8", kind="nehru", glasses=True, grey=True, body=1.04),
+    "e19_off1": dict(skin="#B37750", hair="bob", hcol="#1E1614", top="#E8A0B4", trim="#5A3E8A", kind="tie", earrings=True),
+    "e19_off2": dict(skin="#8E5B3C", hair="curly", hcol="#2A211C", top="#C98A1B", trim="#5A3E2B", kind="sweater", glasses=True),
+    "e19_cust": dict(skin="#A86E48", hair="cap", hcol="#1F5E8C", top="#E9A23B", trim="#5A3E2B", kind="hoodie", mustache=True),
     # Ep15 hardware shop (all new looks, charcheck gate)
     "e15_harish": dict(skin="#C68A5E", hair="puff", hcol="#1E1614", top="#2E3F66", trim="#9FB8D8", kind="checkshirt", glasses=True, body=1.1),
     "e15_aarav": dict(skin="#C9905E", hair="curly", hcol="#1E1512", top="#BFD9F2", trim="#C8323A", kind="uniform"),
@@ -279,6 +285,22 @@ def hair_front(style, col):
                 f'<path d="M318,200 Q380,150 470,170 M330,226 Q400,186 500,210" stroke="{dk}" stroke-width="4" fill="none"/>'
                 f'<path d="M350,160 Q400,140 450,150" stroke="{hl}" stroke-width="8" fill="none" opacity="0.45" stroke-linecap="round"/>'
                 f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
+    if style == "undercut":  # shaved sides (stubble shade), long top swept over to the left
+        dk, hl = _dark(col, 0.72), _hl(col)
+        return (f'<path d="M276,318 Q270,252 292,226 L304,236 Q292,272 292,320 Z M524,318 Q530,252 508,226 L496,236 Q508,272 508,320 Z" fill="{_hl(col)}" opacity="0.55"/>'
+                f'<path d="M300,236 Q290,186 340,166 Q410,140 480,166 Q520,184 512,230 Q470,206 420,212 Q360,220 318,262 Q300,252 300,236 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M326,226 Q380,180 470,180 M352,240 Q410,200 494,204" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M352,176 Q400,160 452,168" stroke="{hl}" stroke-width="8" fill="none" opacity="0.5" stroke-linecap="round"/>')
+    if style == "gandhicap":  # white boat-shaped Gandhi topi over short grey hair
+        return (f'<path d="M278,312 Q272,270 290,250 L302,262 Q292,290 294,316 Z M522,312 Q528,270 510,250 L498,262 Q508,290 506,316 Z" fill="{col}" stroke="{OL}" stroke-width="2.5"/>'
+                f'<path d="M282,250 Q280,196 400,184 Q520,196 518,250 Q400,232 282,250 Z" fill="#FBFAF5" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M290,244 Q400,226 510,244" stroke="#D9D4C8" stroke-width="6" fill="none"/><path d="M400,186 V236" stroke="#D9D4C8" stroke-width="4"/>')
+    if style == "slick":   # combed straight back with volume and a glossy shine (no parting, no fringe)
+        dk, hl = _dark(col, 0.72), _hl(col)
+        return (f'<path d="M274,318 Q262,214 304,180 Q350,146 410,150 Q484,154 516,196 Q536,232 526,318 Q516,262 494,242 Q470,224 440,222 Q400,218 360,224 Q324,230 304,250 Q284,272 274,318 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M318,232 Q340,180 400,168 M352,226 Q376,180 440,172 M392,222 Q420,184 480,190 M436,222 Q470,200 506,216" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M336,196 Q380,164 446,166" stroke="{hl}" stroke-width="9" fill="none" opacity="0.55" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
     if style == "greyside":
         # neat side part with grey temples (40s shop owner)
         g = "#BDB6AE"
@@ -445,6 +467,17 @@ def torso(c, body):
               f'<path d="M386,560 V1000 M414,560 V1000" stroke="#C9CED3" stroke-width="4"/>'
               f'<rect x="{400-w+28}" y="760" width="60" height="70" rx="6" fill="none" stroke="{OL}" stroke-width="2.5"/>'
               f'<rect x="{400+w-88}" y="760" width="60" height="70" rx="6" fill="none" stroke="{OL}" stroke-width="2.5"/>')
+    elif kind == "nehru":  # kurta (trim colour) under a sleeveless Nehru jacket (top colour), mandarin collar, pocket square
+        s += (f'<path d="M372,486 L400,520 L428,486 L428,1000 L372,1000 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M370,472 Q400,486 430,472 L430,492 Q400,506 370,492 Z" fill="{_dark(top, 0.8)}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M{400-w+34},660 h64" stroke="{OL}" stroke-width="3"/><path d="M{400-w+44},660 l10,-22 l10,22 l10,-18 l8,18" fill="#F2C14E" stroke="{OL}" stroke-width="2"/>')
+        for y in (560, 630, 700, 770, 840): s += f'<circle cx="376" cy="{y}" r="6" fill="#E9D7A8" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "tie":  # office shirt with a tie and an ID card on a lanyard
+        s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{top}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M390,506 L410,506 L404,526 L418,720 L400,748 L382,720 L396,526 Z" fill="{trim}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M360,490 L{400+w-60},690 M440,490 L{400+w-40},690" stroke="#C8323A" stroke-width="5"/>'
+              f'<rect x="{400+w-86}" y="688" width="66" height="84" rx="8" fill="#FFFFFF" stroke="{OL}" stroke-width="2.5"/>'
+              f'<rect x="{400+w-74}" y="700" width="42" height="30" rx="4" fill="#9FB8D8"/><path d="M{400+w-74},746 h42 M{400+w-74},758 h30" stroke="#8A8F96" stroke-width="4"/>')
     elif kind == "sweater":
         s += (f'<path d="M352,488 L400,600 L448,488" fill="#F7F3EC" stroke="{OL}" stroke-width="2.5"/>'
               f'<path d="M{400-w},960 H{400+w}" stroke="{trim}" stroke-width="14"/>')

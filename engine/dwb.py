@@ -330,7 +330,7 @@ def finish(img, t, cut_t=None, punch_times=()):
 
 # ------------------------------------------------------------ audio bed (music + sfx, ducked under speech)
 SR = 44100
-def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98, music_gain=0.0, sfx_gain=0.5):
+def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=98, music_gain=0.0, sfx_gain=0.5, hits=()):
     """Owner rule: NO background music (music_gain=0) and SFX at half volume (sfx_gain=0.5) by default."""
     N = int((total + 0.3) * SR); rng = np.random.default_rng(seed); t = np.arange(N) / SR
     music = np.zeros(N); sfx = np.zeros(N)
@@ -369,6 +369,27 @@ def audio_bed(total, speech, pops, whooshes, out_wav, seed=3, base=146.83, bpm=9
     noise = rng.normal(0, 1, Wn); noise = np.convolve(noise, np.ones(30) / 30, "same"); whoosh = noise * np.sin(np.pi * tw / 0.28) ** 2
     for p in pops: add(sfx, popsig, p, 0.22)
     for c in whooshes: add(sfx, whoosh, max(0, c - 0.12), 0.05)
+    # dramatic hits for hooks: ("boom", t) low sub-drop, ("glass", t) smash, ("riser", t) noise swell ending at t
+    for kind, ht in hits:
+        if kind == "boom":
+            L = int(1.2 * SR); tl = np.arange(L) / SR
+            sig = np.sin(2 * np.pi * (38 + 90 * np.exp(-tl * 7)) * tl) * np.exp(-tl * 3.2) * 0.9
+            sig[:int(0.012 * SR)] += rng.normal(0, 0.6, int(0.012 * SR))
+            add(sfx, sig, ht, 1.0)
+        elif kind == "glass":
+            L = int(0.9 * SR); tl = np.arange(L) / SR
+            n = rng.normal(0, 1, L); hp = n - np.convolve(n, np.ones(6) / 6, "same")
+            sig = hp * np.exp(-tl * 6) * 0.7
+            for k in range(26):
+                f0 = rng.uniform(2500, 7500); t0 = rng.uniform(0, 0.5); i0 = int(t0 * SR); Lk = int(0.12 * SR)
+                tk = np.arange(Lk) / SR; tink = np.sin(2 * np.pi * f0 * tk) * np.exp(-tk * 40) * rng.uniform(0.15, 0.4)
+                sig[i0:i0 + Lk] += tink[:len(sig[i0:i0 + Lk])]
+            tb = np.arange(int(0.5 * SR)) / SR; sig[:len(tb)] += np.sin(2 * np.pi * (60 + 80 * np.exp(-tb * 10)) * tb) * np.exp(-tb * 7) * 0.8
+            add(sfx, sig, ht, 1.0)
+        elif kind == "riser":
+            L = int(1.0 * SR); tl = np.arange(L) / SR
+            n = rng.normal(0, 1, L); n = np.convolve(n, np.ones(8) / 8, "same")
+            add(sfx, n * (tl / tl[-1]) ** 2 * 0.35, ht - 1.0, 1.0)
     mix = 0.30 * music_gain * music + 0.55 * sfx_gain * sfx
     w = wave.open(out_wav, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()

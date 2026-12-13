@@ -220,6 +220,17 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:  # coloured file boxes (project folders)
                         s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
                         s += quad([(lerp(x0,x1,0.2), lerp(ty0,bot0,0.3)), (lerp(x0,x1,0.8), lerp(ty1,bot1,0.3)), (lerp(x0,x1,0.8), lerp(ty1,bot1,0.45)), (lerp(x0,x1,0.2), lerp(ty0,bot0,0.45))], "#FFFFFF", sw=0)
+                elif stock == "phones":  # phone boxes (white with a phone outline), cover packs, charger boxes
+                    kind = (j + r) % 3
+                    if kind == 0:
+                        s += quad([(x0 + 2, ty0 + 6), (x1 - 2, ty1 + 4), (x1 - 2, bot1 - 2), (x0 + 2, bot0 - 2)], "#FBFBF7", sw=2)
+                        s += quad([(lerp(x0, x1, 0.3), lerp(ty0, bot0, 0.22)), (lerp(x0, x1, 0.7), lerp(ty1, bot1, 0.22)), (lerp(x0, x1, 0.7), lerp(ty1, bot1, 0.82)), (lerp(x0, x1, 0.3), lerp(ty0, bot0, 0.82))], "#2B2B30", sw=0)
+                    elif kind == 1:
+                        s += quad([(x0 + 2, ty0 + 12), (x1 - 2, ty1 + 10), (x1 - 2, bot1 - 2), (x0 + 2, bot0 - 2)], col, sw=2)
+                        s += quad([(lerp(x0, x1, 0.2), lerp(ty0, bot0, 0.4)), (lerp(x0, x1, 0.8), lerp(ty1, bot1, 0.4)), (lerp(x0, x1, 0.8), lerp(ty1, bot1, 0.55)), (lerp(x0, x1, 0.2), lerp(ty0, bot0, 0.55))], "#FFFFFF", sw=0)
+                    else:
+                        s += quad([(x0 + 2, ty0 + 20), (x1 - 2, ty1 + 18), (x1 - 2, bot1 - 2), (x0 + 2, bot0 - 2)], "#3E3A44", sw=2)
+                        s += f'<circle cx="{lerp(x0, x1, 0.5):.1f}" cy="{lerp(lerp(ty0, bot0, 0.6), lerp(ty1, bot1, 0.6), 0.5):.1f}" r="{max(2, (x1-x0)*0.15):.1f}" fill="#E9B44C"/>'
                 elif stock == "hardware":  # paint cans, pipe bundles, taps on cards, toolboxes
                     kind = (j + r) % 4
                     if kind == 0:  # paint can with drip
