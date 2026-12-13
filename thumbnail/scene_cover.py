@@ -26,6 +26,9 @@ def scene_bg(name):
     if name == "hill":
         import world6 as W6
         img = W6.hill_view("evening", seats=True); img.alpha_composite(W6.rehdi_fg(700, 1500, 1.1, "evening")); return img
+    if name == "editor":
+        import world10 as W10
+        img = W10.editor_room("night"); img.alpha_composite(W10.desk_fg(1420, "messy")); return img
     return W2.plain()
 
 def put(img, name, gesture, mood, cx, waist, scale, prop="", lprop="", back=False):

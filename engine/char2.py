@@ -81,6 +81,11 @@ PEOPLE = {
     "e17_maa": dict(skin="#B9784A", hair="long", hcol="#241A17", top="#2E8B57", trim="#F2C14E", kind="saree", bindi=True),
     "e17_cust1": dict(skin="#E0AE86", hair="spiky", hcol="#4A3A34", top="#3E4A5E", trim="#9FB8D8", kind="checkshirt", body=1.1),
     "e17_cust2": dict(skin="#A86B42", hair="cap", hcol="#C8323A", top="#F4F1EA", trim="#3E86B8", kind="polo"),
+    # Ep18 freelance video editor, Indore (all new looks: messy/lowbun/topknot/flatcap hair, hoodie/dupatta outfits, headphones, nose ring)
+    "e18_arjun": dict(skin="#B07A52", hair="messy", hcol="#2B1D18", top="#6B7F3A", trim="#E8D9B0", kind="hoodie", headphones=True),
+    "e18_shobha": dict(skin="#C78B5E", hair="lowbun", hcol="#8F8780", top="#D8452E", trim="#F2B632", kind="dupatta", bindi=True, nosering=True, body=1.12),
+    "e18_cust1": dict(skin="#E2B08A", hair="topknot", hcol="#5A2E22", top="#F4E04D", trim="#2E7D6B", kind="kurti", earrings=True, glasses=True),
+    "e18_cust2": dict(skin="#9A6142", hair="flatcap", hcol="#D9D4CC", top="#7A2E3A", trim="#D9B48A", kind="sweater", mustache=True, grey=True, body=1.08),
     # Ep15 hardware shop (all new looks, charcheck gate)
     "e15_harish": dict(skin="#C68A5E", hair="puff", hcol="#1E1614", top="#2E3F66", trim="#9FB8D8", kind="checkshirt", glasses=True, body=1.1),
     "e15_aarav": dict(skin="#C9905E", hair="curly", hcol="#1E1512", top="#BFD9F2", trim="#C8323A", kind="uniform"),
@@ -191,13 +196,39 @@ def hair_behind(style, col):
                 f'<path d="M266,400 Q248,430 268,460 M534,400 Q552,430 532,460" stroke="{dk}" stroke-width="4" fill="none"/>')
     if style == "bob":     # chin-length bob
         return (f'<path d="M256,330 Q240,166 400,150 Q560,166 544,330 Q548,420 530,452 Q500,470 486,440 L314,440 Q300,470 270,452 Q252,420 256,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
-    if style in ("short", "side", "spiky", "greyside", "cap", "puff", "flat", "mushroom", "receding"):
+    if style == "lowbun":  # centre-parted hair pulled into a low bun at the nape (peeks out on the right)
+        return (f'<path d="M262,330 Q246,170 400,152 Q554,170 538,330 Q540,380 520,400 L280,400 Q260,380 262,330 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<circle cx="540" cy="404" r="44" fill="{col}" stroke="{OL}" stroke-width="{SW}"/><path d="M512,390 Q540,372 566,396" stroke="{dk}" stroke-width="4" fill="none"/>')
+    if style == "topknot":  # hair pulled up into a knot on top of the head
+        return (f'<path d="M266,320 Q252,176 400,162 Q548,176 534,320 Q520,250 400,240 Q280,250 266,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<ellipse cx="400" cy="140" rx="50" ry="40" fill="{col}" stroke="{OL}" stroke-width="{SW}"/><path d="M366,132 Q400,112 434,132" stroke="{dk}" stroke-width="4" fill="none"/>'
+                f'<rect x="372" y="168" width="56" height="14" rx="6" fill="#F2B632" stroke="{OL}" stroke-width="2.5"/>')
+    if style in ("short", "side", "spiky", "greyside", "cap", "puff", "flat", "mushroom", "receding", "messy", "flatcap"):
         return f'<path d="M266,320 Q252,176 400,162 Q548,176 534,320 Q520,250 400,240 Q280,250 266,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
     return ""
 
 def hair_front(style, col):
     """Fringe / hairline drawn OVER the head: parts, strands and a soft highlight so hair never reads as a flat cap."""
     dk, hl = _dark(col, 0.78), _hl(col)
+    if style == "messy":   # tousled fringe falling unevenly over the forehead
+        return (f'<path d="M270,318 Q258,190 340,166 Q400,148 470,168 Q542,194 530,318 Q522,270 504,250 L490,274 L470,238 L452,270 L430,234 L410,268 L390,232 L370,264 L350,236 L330,262 L310,244 Q282,262 270,318 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M330,200 Q360,186 380,214 M410,190 Q440,180 460,210 M470,200 Q500,206 506,232" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M352,180 Q400,166 448,178" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>'
+                f'<path d="M282,298 L282,326 M518,298 L518,326" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
+    if style == "topknot":  # smooth pulled-back hairline, comb lines towards the knot
+        return (f'<path d="M272,316 Q262,184 400,174 Q538,184 528,316 Q514,240 400,226 Q286,240 272,316 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M320,226 Q350,190 392,178 M480,226 Q450,190 408,178 M296,262 Q320,214 360,196" stroke="{dk}" stroke-width="3.5" fill="none"/>'
+                f'<path d="M346,196 Q376,184 404,182" stroke="{hl}" stroke-width="7" fill="none" opacity="0.45" stroke-linecap="round"/>')
+    if style == "flatcap":  # grey tweed flat cap with a short brim over short grey hair
+        return (f'<path d="M272,320 Q268,262 290,240 L304,256 Q292,290 292,326 Z M528,320 Q532,262 510,240 L496,256 Q508,290 508,326 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+                f'<path d="M266,262 Q262,180 392,166 Q520,166 546,232 Q552,256 528,262 Q400,240 266,262 Z" fill="#7A6E62" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M300,262 Q430,236 552,258 Q566,282 530,286 Q420,266 300,282 Z" fill="#5E544A" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                + "".join(f'<path d="M{x},{186+abs(x-400)//8} l14,40" stroke="#94887B" stroke-width="3"/>' for x in range(300, 520, 28)))
+    if style == "lowbun":  # centre parting, grey streak at the front
+        return (f'<path d="M398,180 Q318,176 284,236 Q266,280 276,336 Q290,272 318,246 Q352,214 398,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M402,180 Q482,176 516,236 Q534,280 524,336 Q510,272 482,246 Q448,214 402,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                f'<path d="M392,186 Q340,196 306,240" stroke="#E8E4DE" stroke-width="9" fill="none" opacity="0.85" stroke-linecap="round"/>'
+                f'<path d="M512,250 Q472,212 414,198" stroke="{dk}" stroke-width="3.5" fill="none"/>')
     if style in ("bun", "pony", "long", "braid", "wavy", "bob"):
         # centre parting with two soft lobes sweeping to the temples
         return (f'<path d="M398,180 Q318,176 284,236 Q266,280 276,336 Q290,272 318,246 Q352,214 398,206 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
@@ -277,6 +308,9 @@ def hair_back(style, col):
              f'<path d="M330,330 Q360,400 350,430 M400,300 Q410,390 400,438 M470,330 Q440,400 450,430" stroke="#000000" stroke-width="3" fill="none" opacity="0.25"/>')
     if style == "turban": base = (f'<ellipse cx="400" cy="290" rx="138" ry="146" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
                                   f'<path d="M280,250 Q400,180 520,250 M276,300 Q400,226 524,300 M290,350 Q400,290 510,350" stroke="{_dark(col, 0.78)}" stroke-width="5" fill="none"/>')
+    if style == "lowbun": base += f'<circle cx="400" cy="410" r="50" fill="{_dark(col, 0.85)}" stroke="{OL}" stroke-width="{SW}"/>'
+    if style == "topknot": base += f'<ellipse cx="400" cy="150" rx="50" ry="40" fill="{col}" stroke="{OL}" stroke-width="{SW}"/>'
+    if style == "flatcap": base += f'<path d="M266,262 Q262,170 400,160 Q538,170 534,262 Q400,236 266,262 Z" fill="#7A6E62" stroke="{OL}" stroke-width="{SW}"/>'
     if style == "bald": base = f'<ellipse cx="400" cy="300" rx="132" ry="140" fill="SKIN" stroke="{OL}" stroke-width="{SW}"/><path d="M270,320 Q300,420 400,430 Q500,420 530,320 Q500,380 400,388 Q300,380 270,320 Z" fill="{col}"/>'
     return base
 
@@ -387,6 +421,18 @@ def torso(c, body):
         s += (f'<path d="M352,482 L400,530 L448,482 L432,470 L400,500 L368,470 Z" fill="{top}" stroke="{OL}" stroke-width="2.5"/>'
               f'<path d="M400,530 V1000" stroke="{OL}" stroke-width="2.5"/>')
         for y in (580, 660, 740): s += f'<circle cx="412" cy="{y}" r="5" fill="#FFFFFF" stroke="{OL}" stroke-width="2"/>'
+    elif kind == "hoodie":  # hood rolled behind the neck, drawstrings, kangaroo pocket
+        s += (f'<path d="M318,506 Q330,456 372,452 Q400,500 428,452 Q470,456 482,506 Q400,560 318,506 Z" fill="{_dark(top, 0.85)}" stroke="{OL}" stroke-width="2.5"/>'
+              f'<path d="M384,512 L376,640 M416,512 L424,640" stroke="{trim}" stroke-width="6" stroke-linecap="round"/>'
+              f'<circle cx="376" cy="646" r="7" fill="{trim}" stroke="{OL}" stroke-width="2"/><circle cx="424" cy="646" r="7" fill="{trim}" stroke="{OL}" stroke-width="2"/>'
+              f'<path d="M{400-w+50},800 L{400+w-50},800 L{400+w-20},920 L{400-w+20},920 Z" fill="{_dark(top, 0.9)}" stroke="{OL}" stroke-width="2.5"/>')
+    elif kind == "dupatta":  # salwar kurta with a dupatta draped over both shoulders (trim colour, dotted border)
+        s += (f'<path d="M370,478 L400,530 L430,478" fill="none" stroke="{_dark(top, 0.8)}" stroke-width="8"/>'
+              f'<path d="M{400-w+6},530 Q400,700 {400+w-6},530" stroke="{OL}" stroke-width="46" fill="none"/>'
+              f'<path d="M{400-w+6},530 Q400,700 {400+w-6},530" stroke="{trim}" stroke-width="40" fill="none"/>'
+              f'<path d="M{400-w+6},530 Q400,700 {400+w-6},530" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-dasharray="4 12" opacity="0.8"/>'
+              f'<path d="M{400-w-8},540 L{400-w+60},540 L{400-w+56},1000 L{400-w-14},1000 Z" fill="{trim}" stroke="{OL}" stroke-width="{SW}"/>'
+              f'<path d="M{400-w+40},560 V1000" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="4 12" opacity="0.8"/>')
     elif kind == "tshirt":
         s += (f'<path d="M356,482 Q400,520 444,482" fill="none" stroke="{trim}" stroke-width="12"/>'
               f'<path d="M{400-w+20},700 H{400+w-20}" stroke="{trim}" stroke-width="22" opacity="0.85"/>')
@@ -422,6 +468,10 @@ def torso(c, body):
         sh = c["shawl"]
         s += (f'<path d="M{400-w-6},600 Q{400-w},515 372,490 Q400,520 428,490 Q{400+w},515 {400+w+6},600 L{400+w-30},700 Q400,640 {400-w+30},700 Z" fill="{sh}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
               f'<path d="M{400-w+30},690 Q400,632 {400+w-30},690" stroke="#F4E3C8" stroke-width="5" fill="none" stroke-dasharray="10 8"/>')
+    if c.get("headphones"):  # over-ear headphones resting around the neck
+        s += (f'<path d="M318,498 Q400,560 482,498" stroke="#2B2B33" stroke-width="14" fill="none" stroke-linecap="round"/>'
+              f'<ellipse cx="322" cy="500" rx="30" ry="36" fill="#2B2B33" stroke="{OL}" stroke-width="3"/><ellipse cx="322" cy="500" rx="16" ry="20" fill="#E25D5D"/>'
+              f'<ellipse cx="478" cy="500" rx="30" ry="36" fill="#2B2B33" stroke="{OL}" stroke-width="3"/><ellipse cx="478" cy="500" rx="16" ry="20" fill="#E25D5D"/>')
     if c.get("necklace"):
         s += '<path d="M352,486 Q400,548 448,486" stroke="#E9B44C" stroke-width="7" fill="none"/><circle cx="400" cy="532" r="9" fill="#C8323A" stroke="#E9B44C" stroke-width="3"/>'
     return s
@@ -447,6 +497,7 @@ def head(c, lid, look, mood_brow, mouth_kind, blink, tilt, eye_mood="neutral"):
     s += brows(mood_brow, c["hcol"] if c["hair"] != "bald" else "#8A847E")
     s += f'<path d="M398,322 Q388,350 404,354" stroke="{OL}" stroke-width="4" fill="none" stroke-linecap="round"/>'
     if c.get("bindi"): s += '<circle cx="400" cy="262" r="7" fill="#C8323A"/>'
+    if c.get("nosering"): s += '<circle cx="414" cy="352" r="8" fill="none" stroke="#E9B44C" stroke-width="3.5"/>'
     if c.get("mustache"):
         s += f'<path d="M362,372 Q382,360 400,368 Q418,360 438,372 Q430,384 400,378 Q370,384 362,372 Z" fill="{c["hcol"] if not c.get("grey") else "#CFCAC4"}" stroke="{OL}" stroke-width="2.5"/>'
         s += f'<g transform="translate(0,10)">{mouth(mouth_kind)}</g>'

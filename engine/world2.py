@@ -201,6 +201,25 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                     else:  # pink cake box with ribbon
                         s += quad([(x0, ty0 + 14), (x1, ty1 + 12), (x1, bot1 - 2), (x0, bot0 - 2)], "#F7D6DE", sw=2)
                         s += f'<path d="M{cxm:.1f},{lerp(ty0,ty1,0.5)+13:.1f} V{bot-2:.1f}" stroke="#C2185B" stroke-width="3"/>'
+                elif stock == "media":  # editor's shelves: hard drives with LEDs, camera boxes, film reels, cable coils
+                    kind = (j + r) % 4
+                    cxm = lerp(x0, x1, 0.5); bot = lerp(bot0, bot1, 0.5); wd = (x1 - x0); hh = abs(bot - lerp(ty0, ty1, 0.5))
+                    if kind == 0:  # stacked hard drives
+                        for b_ in range(2):
+                            yb_ = b_ * hh * 0.22
+                            s += quad([(x0 + 2, bot0 - 2 - yb_ - hh * 0.2), (x1 - 2, bot1 - 2 - yb_ - hh * 0.2), (x1 - 2, bot1 - 2 - yb_), (x0 + 2, bot0 - 2 - yb_)], "#3E3A44", sw=1.5)
+                            s += f'<circle cx="{lerp(x0, x1, 0.75):.1f}" cy="{bot - yb_ - hh * 0.1:.1f}" r="{max(1.5, wd*0.06):.1f}" fill="#7FE0A0"/>'
+                    elif kind == 1:  # camera box (cardboard with lens icon)
+                        s += quad([(x0, ty0 + 10), (x1, ty1 + 8), (x1, bot1 - 2), (x0, bot0 - 2)], "#D9B98E", sw=2)
+                        s += f'<circle cx="{cxm:.1f}" cy="{lerp(lerp(ty0,bot0,0.6), lerp(ty1,bot1,0.6), 0.5):.1f}" r="{max(2.5, wd*0.2):.1f}" fill="#3E3A44" stroke="{OL}" stroke-width="1"/>'
+                    elif kind == 2:  # film reel standing on edge
+                        rr = max(4.0, min(wd * 0.42, hh * 0.38))
+                        s += f'<circle cx="{cxm:.1f}" cy="{bot - rr - 2:.1f}" r="{rr:.1f}" fill="#8C949B" stroke="{OL}" stroke-width="1.5"/>'
+                        for a_ in range(3):
+                            s += f'<circle cx="{cxm + rr*0.5*math.cos(a_*2.1):.1f}" cy="{bot - rr - 2 + rr*0.5*math.sin(a_*2.1):.1f}" r="{rr*0.22:.1f}" fill="#4A4A52"/>'
+                    else:  # coloured file boxes (project folders)
+                        s += quad([(x0, ty0), (x1, ty1), (x1, bot1 - 2), (x0, bot0 - 2)], col, sw=2)
+                        s += quad([(lerp(x0,x1,0.2), lerp(ty0,bot0,0.3)), (lerp(x0,x1,0.8), lerp(ty1,bot1,0.3)), (lerp(x0,x1,0.8), lerp(ty1,bot1,0.45)), (lerp(x0,x1,0.2), lerp(ty0,bot0,0.45))], "#FFFFFF", sw=0)
                 elif stock == "hardware":  # paint cans, pipe bundles, taps on cards, toolboxes
                     kind = (j + r) % 4
                     if kind == 0:  # paint can with drip
@@ -246,6 +265,15 @@ def room(sign="SHOP", sign_col="#8E7CC3", stock="boxes", seed=2, mode="day", bac
                   f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" fill="{col}"/>'
                   f'<circle cx="{x+w*0.4}" cy="{y+h*0.45}" r="{h*0.13}" fill="#C98E66"/><circle cx="{x+w*0.6}" cy="{y+h*0.45}" r="{h*0.13}" fill="#B9825E"/>'
                   f'<path d="M{x+w*0.25},{y+h-10} q{w*0.15},-{h*0.35} {w*0.3},0 Z" fill="#B5477A"/><path d="M{x+w*0.47},{y+h-10} q{w*0.14},-{h*0.35} {w*0.28},0 Z" fill="#E9B44C"/>')
+    if back_items == "studio":  # editor's wall: window with city, cork board, reel posters
+        s += (f'<rect x="{BX0+300}" y="{BY0+190}" width="230" height="200" rx="8" fill="#BFD9F0" stroke="{OL}" stroke-width="5"/>'
+              f'<path d="M{BX0+330},{BY0+390} v-70 h30 v70 M{BX0+370},{BY0+390} v-110 h40 v110 M{BX0+420},{BY0+390} v-50 h30 v50 M{BX0+460},{BY0+390} v-90 h40 v90" fill="#9FB2C9" stroke="{OL}" stroke-width="2"/>'
+              f'<path d="M{BX0+415},{BY0+190} V{BY0+390}" stroke="{OL}" stroke-width="4"/>'
+              f'<rect x="{BX0+40}" y="{BY0+190}" width="220" height="170" rx="6" fill="#C9A06A" stroke="{PAL["wood2"]}" stroke-width="8"/>')
+        for k, (nx, ny) in enumerate([(60, 210), (120, 220), (180, 206), (70, 280), (140, 290), (200, 276)]):
+            s += f'<rect x="{BX0+nx}" y="{BY0+ny}" width="46" height="46" fill="{["#FFE57A", "#FFB3C1", "#B8E6C9"][k % 3]}" stroke="{OL}" stroke-width="1.5" transform="rotate({(k%3-1)*5} {BX0+nx+23} {BY0+ny+23})"/>'
+        s += (f'<rect x="{BX0+60}" y="{BY0+400}" width="110" height="80" rx="4" fill="{PAL["lav"]}" stroke="{OL}" stroke-width="3"/>'
+              f'<path d="M{BX0+100},{BY0+420} l30,20 l-30,20 Z" fill="#FFFFFF"/>')
     if back_items == "pegboard":  # hardware: pegboard with hanging tools
         s += f'<rect x="{BX0+40}" y="{BY0+180}" width="{BX1-BX0-80}" height="300" fill="#D9B98E" stroke="{OL}" stroke-width="3"/>'
         for gx in range(BX0 + 60, BX1 - 40, 30):
