@@ -103,7 +103,9 @@ Save to `media/epNN/cover.jpg`.
 2. Creative Claw `add_audio_to_video`: video_url = raw.githubusercontent.com/.../media/epNN/video_bed.mp4,
    audio_url = narration URL, audio_mode "mix", original_volume 1, added_volume 1. check_job → final URL.
 3. Metricool `createScheduledPost` (blogId 8435500) at the slot **with `"draft": true`** (the OWNER APPROVES every video + cover
-   before it goes live; never publish without approval), providers youtube + instagram + facebook,
+   before it goes live; never publish without approval) **and `"autoPublish": false`** (owner, 13 Dec: Metricool's automatic
+   publishing hits "You have reached your Metricool account limit", so posts go out in MANUAL mode: at the slot time the
+   Metricool phone app notifies the owner, who taps it to publish), providers youtube + instagram + facebook,
    media = final URL, videoThumbnailUrl = raw GitHub cover URL, youtubeData type "short", category EDUCATION,
    madeForKids false; instagramData type REEL, isAiGenerated true; facebookData type REEL only if the video is <= 89 s, otherwise type POST
    (Facebook Reels reject videos over 90 s).
@@ -129,6 +131,8 @@ Script line template: "Kyunki… <moral>. Aapki dukaan mein <specific question>?
 8. Keyword line in square brackets for search: [golgappa business, price war, customer psychology, sales strategy]
 **Keyword-for-guide** ("Comment BAKE, main guide bhejti hoon") gets the most comments (dukaandidi: 380 vs ~5), but only
 use it when the owner will actually send the guide in DMs. Otherwise use the keyword + question version.
+**YouTube base tags (8, always first):** dukaan wali baatein, business tips in hindi, small business ideas hindi,
+dukaan kaise chalaye, dukaan me grahak kaise badhaye, business kahani hindi, book summary in hindi, hinglish business.
 **Times (IST):** Instagram + Facebook 11:00; YouTube Shorts 16:00 (Metricool peak every day). Weekends ~half reach.
 
 ## 10. Story shape (owner request 5 Dec): ONE hero, emotion, no rivals
