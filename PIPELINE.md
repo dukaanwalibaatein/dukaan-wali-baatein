@@ -115,6 +115,14 @@ Save to `media/epNN/cover.jpg`.
 5. Notify the owner for APPROVAL: title, slot, final video URL, cover URL (raw GitHub), caption, Metricool planner link,
    and the instruction: "Approve: open Metricool → Planner → this draft → Schedule. If not approved, it will not post."
 
+## 9a. ENDING RULE (owner, 14 Dec — overrides the keyword ending below)
+Every video ends with: moral "X se nahi, Y se" → ONE open question to the viewer → "Comment mein likhiye!" and STOP.
+NO comment keyword any more (no DIKHAO/HISAAB). Spoken: "...? Comment mein likhiye!"
+On screen (last ~4 s), three stacked lines in the bold rounded font, white fill + thick black outline, cream grid bg:
+  line 1-2 = the question, with ONE key word in yellow (#FFC83D) caps, e.g. "Aapke customer asal / mein kaun sa KAAM / poora karwana chahte hain?"
+  line 3 = "COMMENT" in yellow + " mein likhiye!" in white.
+Captions follow the same: question + "Comment mein likhiye 💬" (no keyword).
+
 ## 9. Ending, caption and comment rules (pinned comment: see section 11, A/B question) (owner request 5 Dec, from studying talkwithnirali + dukaandidi)
 **Video ending (last ~6 s):** one-line moral in a "X se nahi, Y se" shape (e.g. "Log madad se nahi, naam se darte hain"),
 then ONE direct question about the viewer's own business, and STOP. No "kal milte hain" sign-off after the question
