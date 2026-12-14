@@ -120,11 +120,20 @@ def burst(img, t, t0, text, x, y, dur=1.0):
     img.alpha_composite(ov)
 
 # ------------------------------------------------------------------ inserts
+def _inr(n):
+    s = str(int(n))
+    if len(s) <= 3: return s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2: parts.insert(0, head[-2:]); head = head[:-2]
+    if head: parts.insert(0, head)
+    return ",".join(parts) + "," + tail
+
 def counter_card(img, t, t0, n_from, n_to, label, y, col, dur=1.4, pre="₹"):
     if t < t0: return
     p = min(1.0, (t - t0) / dur); n = int(n_from + (n_to - n_from) * ease(p))
     c = D.panel(720, 210, 30, "#FFFFFF"); d = ImageDraw.Draw(c)
-    d.text((360, 90), f"{pre}{n:,}", font=F(108), fill=col, anchor="mm"); d.text((360, 172), label, font=F(40, "Semi"), fill="#3A2C24", anchor="mm")
+    d.text((360, 90), f"{pre}{_inr(n)}", font=F(108), fill=col, anchor="mm"); d.text((360, 172), label, font=F(40, "Semi"), fill="#3A2C24", anchor="mm")
     D.paste_pop(img, c, t, t0, 540, y, -2)
 
 def rule_card(img, t, t0, label, txt, y, col, rot=-1):
