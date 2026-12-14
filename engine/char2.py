@@ -301,7 +301,7 @@ def hair_front(style, col):
                f'<circle cx="400" cy="128" r="34" fill="#FBF7EE" stroke="{OL}" stroke-width="{SW}"/>')
         for x in range(280, 540, 22): out += f'<path d="M{x},274 V312" stroke="{OL}" stroke-width="2" opacity="0.35"/>'
         out += f'<path d="M300,226 Q400,206 500,226" stroke="#FBF7EE" stroke-width="10" fill="none" stroke-dasharray="14 10"/>'
-        return out
+        return f'<g transform="translate(0,-34)">{out}</g>'
     if style == "pompadour":  # tall swept-up quiff at the front, short sides
         return (f'<path d="M276,320 Q266,214 300,196 Q300,128 380,116 Q470,108 506,150 Q536,190 526,320 Q512,244 470,236 Q420,226 380,236 Q320,232 296,262 Q282,284 276,320 Z" fill="{col}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
                 f'<path d="M318,196 Q360,140 440,134 M340,214 Q392,160 480,166" stroke="{dk}" stroke-width="3.5" fill="none"/>'
