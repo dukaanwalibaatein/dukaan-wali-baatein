@@ -1,0 +1,60 @@
+"""Ep32: Meera didi's yoga class, Rishikesh: 50 people, no fees. Tribes (Seth Godin). Voice 63.9 s (recorded once)."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "engine"))
+import ep_auto as A, world2 as W2, scenes25 as S
+
+ME, KA, ML = "e32_meera", "e32_kamini", "e32_maalik"
+CFG = dict(
+    total=64.15,
+    caps=[(0.1, 4.2, "50 log aate the… par fees koi nahi deta?"),
+          (4.24, 13.5, "Rishikesh mein Meera didi ki yoga class. Ganga kinare, subah 6 baje. Sab muft. Bheed itni, ki chatai kam pad jaati."),
+          (13.62, 22.4, "Mahine ke end mein makaan maalik aaya. Kiraya baaki tha. Aur Kamini ne hanste hue kaha: \"Didi, aap muft mein hi achhi ho.\""),
+          (22.5, 27.9, "Us raat Meera didi ne socha: log class ke liye nahi, saath ke liye aate hain."),
+          (28.0, 32.9, "Pehla: muft class sirf Sunday. Baaki din, mahine ki fees."),
+          (32.98, 38.9, "Doosra: \"6 baje wala parivaar\". Har member ka naam board pe, 21 din ki chain."),
+          (38.96, 43.3, "Teesra: har mahine ek shaam, sab saath Ganga aarti."),
+          (43.34, 47.4, "Pehli member? Kamini. Aur apni 3 saheliyan bhi saath laayi."),
+          (47.48, 50.7, "Mahine ki kamaai: zero se ₹40,000."),
+          (50.74, 56.5, "Seth Godin ki kitaab \"Tribes\" kehti hai: log cheez nahi, apna jhund dhoondhte hain."),
+          (56.54, 60.1, "Kyunki class muft se nahi… parivaar se chalti hai.")],
+    hl=["50 log", "fees", "muft.", "Kiraya baaki", "achhi ho.\"", "saath ke liye", "Sunday.", "parivaar\".", "Ganga aarti.", "Kamini.", "₹40,000.", "jhund", "parivaar"],
+    sets=dict(ghat=lambda: S.over(S.ghat("morning"), S.mats(1660, 4)), aarti=lambda: S.ghat("evening"),
+              plain=lambda: W2.plain("#F8E2D3", "#F0D3C1"), plain2=lambda: W2.plain("#ECE3F4", "#E0D4EC")),
+    shots=[
+        dict(t=0.0, set="ghat", cast=[(KA, 0.9, 300, 1880, "cheer", "happy"), (ME, 1.0, 760, 1860, [(0, "explain", "happy"), (2.08, "facepalm", "worried")], "happy")], z=(1.0, 1.1)),
+        dict(t=4.24, set="ghat", cast=[(ME, 1.0, 540, 1860, [(4.2, "wave", "happy"), (10.6, "explain", "happy")], "happy")], z=(1.06, 1.0)),
+        dict(t=13.62, set="ghat", cast=[(ML, 1.0, 300, 1860, [(13.6, "point", "angry")], "angry"), (ME, 0.95, 770, 1860, [(13.6, "rest", "worried"), (17.7, "shrug", "sad")], "worried")]),
+        dict(t=17.7, set="ghat", cast=[(KA, 1.0, 330, 1860, "explain", "happy"), (ME, 0.95, 770, 1860, "rest", "sad")]),
+        dict(t=22.5, set="plain", cast=[(ME, 1.3, 540, 2100, [(22.5, "think", "neutral"), (25.5, "explain", "happy")], "neutral")]),
+        dict(t=28.0, set="ghat", cast=[(ME, 1.0, 760, 1860, "explain", "happy")]),
+        dict(t=32.98, set="ghat", cast=[(ME, 1.0, 760, 1860, "write", "happy")]),
+        dict(t=38.96, set="aarti", cast=[(KA, 0.9, 300, 1900, "cheer", "happy"), (ME, 0.95, 760, 1880, "wave", "happy")]),
+        dict(t=43.34, set="ghat", cast=[(KA, 1.0, 540, 1860, "cheer", "happy")]),
+        dict(t=47.48, set="plain", cast=[(ME, 0.95, 540, 1880, [(47.4, "explain", "happy"), (48.9, "cheer", "happy")], "happy")]),
+        dict(t=50.74, set="plain2", cast=[]),
+        dict(t=56.54, set="aarti", cast=[(KA, 0.85, 300, 1920, "wave", "happy"), (ME, 0.9, 780, 1900, "explain", "happy")], z=(1.06, 1.0)),
+    ],
+    ov=[("red", 0.0, 4.24, 0.5),
+        ("slam", 0.1, 4.24, "50 LOG AATE THE…", 320, 92, "#FFFFFF"), ("slam", 2.08, 4.24, "FEES KOI NAHI?", 450, 96, "#FF3B30"),
+        ("name", 4.4, 7.0, "Meera didi · Yoga class, Rishikesh", 540, 420, "#E9862E"),
+        ("label", 7.12, 10.5, "GANGA KINARE · SUBAH 6 BAJE", 300),
+        ("stamp", 10.66, 13.5, "SAB MUFT", 520, 80, "#2E8B57"),
+        ("bubble", 14.5, 17.6, "Kiraya kab doge?", 360, 600),
+        ("bubble", 18.6, 22.4, "Didi, aap muft mein hi achhi ho!", 540, 600),
+        ("label", 22.6, 27.9, "LOG SAATH KE LIYE AATE HAIN", 300),
+        ("rule", 28.0, 32.98, "PEHLA", "Muft class sirf Sunday", "#2E8B57"),
+        ("card", 28.9, 32.98, "fees", lambda: A.text_card("CLASS", ["Sunday: MUFT", "Baaki din: ₹800 / mahina"], 700, "#2E8B57"), 400, 780),
+        ("rule", 32.98, 38.96, "DOOSRA", "6 baje wala parivaar: 21 din", "#2E6FB5"),
+        ("card", 34.0, 38.96, "chain", lambda: A.text_card("6 BAJE WALA PARIVAAR", ["Kamini: 21 din", "Asha: 14 din", "Ritu: 9 din"], 720, "#2E6FB5"), 400, 800),
+        ("rule", 38.96, 43.34, "TEESRA", "Har mahine: sab saath Ganga aarti", "#E9862E"),
+        ("stamp", 43.4, 47.4, "PEHLI MEMBER: KAMINI +3", 520, 60, "#2E8B57"),
+        ("counter", 47.55, 50.74, 0, 40000, "MAHINE KI KAMAAI", 470, "₹"),
+        ("book", 50.74, 56.54, "TRIBES", "", "Seth Godin", "Log cheez nahi,", "apna jhund dhoondhte hain."),
+        ("moral", 56.54, 60.24, "MUFT SE NAHI,", 58.3, "PARIVAAR SE."),
+        ("card", 56.8, 60.24, "chk", lambda: A.checklist(["Muft sirf ek din", "Members ka naam board pe", "Mahine mein ek milan"]), 540, 700)],
+    end=(60.24, ["Aap muft mein kya", "*DETE* ho jo", "bikna chahiye?"], 63.06),
+    punch=[2.08, 10.66, 14.5, 18.6, 28.0, 32.98, 38.96, 43.4, 48.9, 58.3],
+    hits=[("riser", 1.2), ("boom", 2.08)], shake=[(2.08, 18, 0.6)],
+)
+if __name__ == "__main__":
+    A.main(CFG, __file__)

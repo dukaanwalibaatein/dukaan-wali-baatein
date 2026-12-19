@@ -1,0 +1,66 @@
+"""Ep27: Vijay bhai's footwear, Nashik: the weekly-sale trap. The Psychology of Price (Leigh Caldwell). Voice 65.7 s (recorded once)."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "engine"))
+import ep_auto as A, world2 as W2, scenes25 as S
+
+V, PT = "e27_vijay", "e27_patil"
+CFG = dict(
+    total=66.0,
+    caps=[(0.1, 4.1, "Har hafte sale… par galla phir bhi khaali?"),
+          (4.2, 13.2, "Nashik mein Vijay bhai ki joote-chappal ki dukaan. Board pe hamesha likha: aadhe daam! Bheed aati thi… par munafa nahi bachta."),
+          (13.28, 16.7, "Aur grahak ne sale ka intezaar karna seekh liya."),
+          (16.8, 24.3, "Ek din Patil kaka ne joota uthaya… phir wapas rakh diya. \"Agle hafte sale lagegi na? Tab le lunga.\""),
+          (24.44, 27.1, "Us raat Vijay bhai ne 3 cheezein badli."),
+          (27.22, 31.4, "Pehla: roz ki sale band. Saal mein sirf 2 baar."),
+          (31.46, 37.3, "Doosra: daam kam nahi, uski jagah muft polish aur 1 saal ki muft silai."),
+          (37.34, 42.6, "Teesra: har joote ke 3 daam. Achha, behtar, sabse badhiya."),
+          (42.74, 48.6, "Agle hafte Patil kaka phir aaye. Beech wala joota liya. Ek baar bhi mol-bhaav nahi kiya."),
+          (48.7, 52.2, "Mahine ka munafa: ₹20,000 se ₹40,000."),
+          (52.26, 58.7, "Leigh Caldwell ki kitaab \"The Psychology of Price\" kehti hai: grahak daam nahi, faayda khareedta hai."),
+          (58.76, 62.7, "Kyunki dukaan sale se nahi… sahi daam se chalti hai.")],
+    hl=["sale…", "khaali?", "aadhe daam!", "munafa", "intezaar", "rakh diya.", "2 baar.", "muft", "3 daam.", "mol-bhaav", "₹40,000.", "faayda", "sahi daam"],
+    sets=dict(
+        shop=lambda: S.shoe_wall(),
+        sale=lambda: S.over(S.shoe_wall(), S.sale_board("AADHE DAAM!", "SALE · SALE · SALE", 540, 330)),
+        cnt=lambda: S.counter(1460),
+        plain=lambda: W2.plain("#F8E2D3", "#F0D3C1"),
+        plain2=lambda: W2.plain("#E5E9D6", "#D8DEC5"),
+    ),
+    shots=[
+        dict(t=0.0, set="sale", fg="cnt", cast=[(V, 1.05, 540, 1640, [(0, "show", "happy"), (2.0, "facepalm", "sad")], "neutral")], z=(1.0, 1.1)),
+        dict(t=4.2, set="sale", fg="cnt", cast=[(V, 0.95, 560, 1560, [(4.2, "explain", "happy"), (10.2, "shrug", "worried")], "neutral")], z=(1.08, 1.0)),
+        dict(t=16.8, set="shop", fg="cnt", cast=[(PT, 1.0, 330, 1620, [(16.8, "hold", "happy"), (19.4, "rest", "neutral"), (21.2, "point", "happy")], "neutral"), (V, 0.9, 800, 1580, [(16.8, "show", "happy"), (21.5, "facepalm", "sad")], "neutral")]),
+        dict(t=24.44, set="plain", cast=[(V, 1.3, 540, 2100, [(24.4, "think", "neutral"), (26.0, "explain", "happy")], "neutral")]),
+        dict(t=27.22, set="shop", fg="cnt", cast=[(V, 0.95, 760, 1560, "write", "neutral")]),
+        dict(t=31.46, set="shop", fg="cnt", cast=[(V, 0.95, 560, 1560, "show", "happy")]),
+        dict(t=37.34, set="shop", fg="cnt", cast=[(V, 0.95, 780, 1560, "explain", "happy")]),
+        dict(t=42.74, set="shop", fg="cnt", cast=[(PT, 1.0, 330, 1620, [(42.7, "think", "neutral"), (44.9, "point", "happy"), (46.5, "cheer", "happy")], "neutral"), (V, 0.9, 800, 1580, "show", "happy")]),
+        dict(t=48.7, set="plain", cast=[(V, 0.95, 540, 1880, [(48.7, "explain", "happy"), (50.2, "cheer", "happy")], "happy")]),
+        dict(t=52.26, set="plain2", cast=[]),
+        dict(t=58.76, set="shop", fg="cnt", cast=[(PT, 0.85, 300, 1640, "wave", "happy"), (V, 0.9, 780, 1640, "explain", "happy")], z=(1.06, 1.0)),
+    ],
+    ov=[("red", 0.0, 4.2, 0.55),
+        ("slam", 0.1, 4.2, "HAR HAFTE SALE…", 560, 92, "#FFFFFF"), ("slam", 2.0, 4.2, "GALLA KHAALI?", 690, 100, "#FF3B30"),
+        ("name", 4.3, 7.3, "Vijay bhai · Footwear, Nashik", 540, 560, "#C8323A"),
+        ("stamp", 10.3, 13.2, "BHEED HAAN, MUNAFA NAHI", 560, 58, "#3E3A44"),
+        ("label", 13.3, 16.7, "GRAHAK: \"SALE KA WAIT KARO\"", 560),
+        ("bubble", 21.2, 24.3, "Agle hafte sale lagegi na? Tab lunga.", 540, 600),
+        ("label", 24.5, 27.1, "US RAAT: 3 BADLAAV", 300),
+        ("rule", 27.22, 31.46, "PEHLA", "Roz ki sale band: saal mein 2 baar", "#2E8B57"),
+        ("card", 28.0, 31.46, "sale2", lambda: A.text_card("SALE SIRF", ["Diwali", "Gudi Padwa"], 600, "#2E8B57"), 400, 760),
+        ("rule", 31.46, 37.34, "DOOSRA", "Daam kam nahi: muft service", "#2E6FB5"),
+        ("card", 32.6, 37.34, "muft", lambda: A.text_card("SAATH MEIN MUFT", ["Polish", "1 saal ki silai"], 700, "#2E6FB5"), 400, 760),
+        ("rule", 37.34, 42.74, "TEESRA", "Har joote ke 3 daam", "#E9862E"),
+        ("card", 38.4, 42.74, "teen", lambda: A.text_card("3 DAAM", ["Achha: ₹600", "Behtar: ₹900", "Sabse badhiya: ₹1,400"], 720, "#E9862E"), 400, 780),
+        ("label", 42.8, 44.9, "AGLE HAFTE", 300),
+        ("stamp", 44.98, 48.6, "BEECH WALA · BINA MOL-BHAAV", 480, 54, "#2E8B57"),
+        ("counter", 48.75, 52.26, 20000, 40000, "MAHINE KA MUNAFA", 470, "₹"),
+        ("book", 52.26, 58.76, "THE PSYCHOLOGY", "OF PRICE", "Leigh Caldwell", "Grahak daam nahi,", "faayda khareedta hai."),
+        ("moral", 58.76, 62.74, "SALE SE NAHI,", 60.6, "SAHI DAAM SE."),
+        ("card", 59.0, 62.74, "chk", lambda: A.checklist(["Sale saal mein sirf 2 baar", "Discount nahi, muft service", "Har cheez ke 3 daam"]), 540, 700)],
+    end=(62.74, ["Aap saal mein", "kitni baar *SALE*", "lagate ho?"], 64.98),
+    punch=[2.0, 10.3, 19.4, 21.2, 27.22, 31.46, 37.34, 44.98, 50.2, 60.6],
+    hits=[("riser", 1.2), ("boom", 2.0)], shake=[(2.0, 20, 0.6)],
+)
+if __name__ == "__main__":
+    A.main(CFG, __file__)
